@@ -1,0 +1,20 @@
+{
+  "pkg.realm11.guest": {
+    "en": "Not authorized by realm: logged out and joined as guest. Log in again to play with your account.",
+    "el": "Χωρίς εξουσιοδότηση από το realm: έγινε αποσύνδεση και μπήκες ως επισκέπτης. Συνδέσου ξανά για να παίξεις με τον λογαριασμό σου.",
+    "es": "No autorizado por el realm: se cerró la sesión y entraste como invitado. Inicia sesión de nuevo para jugar con tu cuenta.",
+    "bg": "Няма разрешение от realm: излезе от акаунта и влезе като гост. Влез отново, за да играеш с акаунта си.",
+    "fr": "Non autorisé par le realm : déconnecté et rejoint en invité. Reconnecte-toi pour jouer avec ton compte.",
+    "ar": "غير مصرح به من realm: تم تسجيل الخروج والانضمام كضيف. سجّل الدخول مرة أخرى للعب بحسابك.",
+    "zh": "未獲 realm 授權：已登出並以訪客身分加入。重新登入即可使用你的帳號遊玩。",
+    "ru": "Нет авторизации от realm: выполнен выход, вход как гость. Войди снова, чтобы играть со своим аккаунтом.",
+    "de": "Vom Realm nicht autorisiert: abgemeldet und als Gast beigetreten. Melde dich erneut an, um mit deinem Konto zu spielen.",
+    "tr": "Realm tarafından yetkilendirilmedi: çıkış yapıldı ve misafir olarak katıldın. Hesabınla oynamak için tekrar giriş yap.",
+    "pl": "Brak autoryzacji realm: wylogowano i dołączono jako gość. Zaloguj się ponownie, aby grać na swoim koncie.",
+    "nl": "Niet geautoriseerd door realm: uitgelogd en als gast meegedaan. Log opnieuw in om met je account te spelen.",
+    "pt": "Não autorizado pelo realm: sessão encerrada e entrou como convidado. Entre de novo para jogar com sua conta.",
+    "id": "Tidak diizinkan oleh realm: keluar dan bergabung sebagai tamu. Masuk lagi untuk bermain dengan akunmu.",
+    "ja": "realm に認証されませんでした：ログアウトしてゲストとして参加しました。アカウントでプレイするにはもう一度ログインしてください。",
+    "it": "Non autorizzato dal realm: disconnesso ed entrato come ospite. Accedi di nuovo per giocare con il tuo account."
+  }
+}

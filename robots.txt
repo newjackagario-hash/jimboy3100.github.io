@@ -1,12 +1,20 @@
-# Legend Mod - https://www.legendmod.ml/
-# Allow all crawlers full access
-
+# Public search and AI discovery: Googlebot, Bingbot, OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, Google-Extended, PerplexityBot and CCBot.
+# Wildcard policy permits public content. Robots rules are not access control.
 User-agent: *
 Allow: /
+Disallow: /quarantine/
+Disallow: /server/
+Disallow: /LMexpress/engine/captcha.html
+Disallow: /Lc/auth/
+Disallow: /LMexpress/extension/
 
-# Sitemap location
 Sitemap: https://www.legendmod.ml/sitemap.xml
 
-# Disallow internal/dev paths
-Disallow: /server-side/
-Disallow: /.git/
+# LLM discovery (llms.txt standard)
+# https://www.legendmod.ml/llms.txt
+# https://www.legendmod.ml/llms-full.txt
+
+# Knowledge graph (structured data for AI and crawlers)
+# https://www.legendmod.ml/knowledge/
+# https://www.legendmod.ml/knowledge/graph.jsonld
+# https://www.legendmod.ml/knowledge/api.json

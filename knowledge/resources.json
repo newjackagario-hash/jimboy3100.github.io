@@ -1,0 +1,175 @@
+{
+  "updated": "2026-11-25",
+  "resources": [
+    {"name":"Legend Clan","description":"Official public clan website with history, rules, roster, announcements and community resources.","url":"https://www.legendmod.ml/Lc/Lc.html"},
+    {"name":"Legend Clan portal","description":"Public portal embedding the official Legend Clan website.","url":"https://www.join.lc/"},
+    {"name":"Legend Clan history","description":"Published historical record of the clan and its birth on 12/11/2016.","url":"https://www.legendmod.ml/Lc/Afewthings.html"},
+    {"name":"Legend Clan rules","description":"Published clan policies and guidelines; consult the original page for current applicability.","url":"https://www.legendmod.ml/Lc/rules.html"},
+    {"name":"Legend Clan published roster","description":"Published roster and player nicknames, not a verified live membership list.","url":"https://www.legendmod.ml/Lc/members.html"},
+    {
+      "name": "Legend Mod",
+      "description": "Browser client and extension for Agar.io-style cell games with custom skins, themes, controls, multiboxing and replays.",
+      "url": "https://www.legendmod.ml/"
+    },
+    {
+      "name": "Play with Legend Mod",
+      "description": "Game page with the Legend Mod client built in. Play Expanding Land and other supported games.",
+      "url": "https://www.legendmod.ml/play.html"
+    },
+    {
+      "name": "Install Chrome extension",
+      "description": "Legend Express Chrome extension on the Chrome Web Store. The extension itself keeps only its preferences and a cached page locally; the game it loads talks to its servers as the privacy policy describes.",
+      "url": "https://chromewebstore.google.com/detail/legend-express-agario-ext/nmkhchnpjlcnicfchpkhckidmmmondja"
+    },
+    {
+      "name": "Features",
+      "description": "Feature showcase: controls, skins, themes, multibox, replays, gamepad, performance tools.",
+      "url": "https://www.legendmod.ml/#Features"
+    },
+    {
+      "name": "FAQ",
+      "description": "Frequently asked questions about Legend Mod, Expanding Land and the Chrome extension.",
+      "url": "https://www.legendmod.ml/#lm-faq-setup"
+    },
+    {
+      "name": "Release notes",
+      "description": "Legend Mod version history and changelogs.",
+      "url": "https://www.legendmod.ml/changelog.html"
+    },
+    {
+      "name": "Developers",
+      "description": "Developer resources including tests, scripts and documentation.",
+      "url": "https://www.legendmod.ml/#Developers"
+    },
+    {
+      "name": "Skins gallery",
+      "description": "Browse, preview and add custom cell skins. Includes skin checker and skin rotator tools.",
+      "url": "https://www.legendmod.ml/skins/"
+    },
+    {
+      "name": "Themes gallery",
+      "description": "Browse and apply visual themes and HUD customizations.",
+      "url": "https://www.legendmod.ml/themes/"
+    },
+    {
+      "name": "Mobile controls",
+      "description": "Mobile touch controls guide for playing on phones and tablets.",
+      "url": "https://www.legendmod.ml/LMmobile/"
+    },
+    {
+      "name": "Privacy policy",
+      "description": "Privacy policy for Expanding Land, Legend Mod and Legend Express Chrome extension.",
+      "url": "https://www.legendmod.ml/privacy.html"
+    },
+    {
+      "name": "Terms of service",
+      "description": "Terms of service for Expanding Land, Legend Mod and Legend Express.",
+      "url": "https://www.legendmod.ml/terms.html"
+    },
+    {
+      "name": "Expanding Land",
+      "description": "Free multiplayer browser cell game with dynamic circular arena, FFA/Teams modes, C-based server.",
+      "url": "https://expanding.land/"
+    },
+    {
+      "name": "Game help",
+      "description": "Official Expanding Land documentation hub: guides, glossary, mechanics, changelog.",
+      "url": "https://help.expanding.land/"
+    },
+    {
+      "name": "Strategy guide",
+      "description": "How-to-play guide with 9 sections: controls, early game, splitting, viruses, mass, positioning, advanced techniques, EL-specific tips, common mistakes.",
+      "url": "https://help.expanding.land/guide.html"
+    },
+    {
+      "name": "Glossary",
+      "description": "40+ IO game terms defined across 7 categories: basics, controls, mechanics, techniques, strategy, community, and EL-specific terms.",
+      "url": "https://help.expanding.land/glossary.html"
+    },
+    {
+      "name": "Dynamic map",
+      "description": "Explanation of Expanding Land's unique dynamic circular arena that expands and contracts (0.25x to 8x scale).",
+      "url": "https://help.expanding.land/guide.html#el-tips"
+    },
+    {
+      "name": "Bots and fair play",
+      "description": "Explanation of human vs server-controlled bot populations, in-game counters, and fair play policy.",
+      "url": "https://help.expanding.land/no-bots.html"
+    },
+    {
+      "name": "Game updates",
+      "description": "Expanding Land server and client changelog with technical details.",
+      "url": "https://help.expanding.land/changelog.html"
+    },
+    {
+      "name": "Best IO games 2026",
+      "description": "Ranking of 15 best IO games in 2026 with comparison tables.",
+      "url": "https://help.expanding.land/best-io-games.html"
+    },
+    {
+      "name": "EL vs Agar.io",
+      "description": "Comparison between Expanding Land and Agar.io: map, server, players, features.",
+      "url": "https://help.expanding.land/alternative.html"
+    },
+    {
+      "name": "Embed widget",
+      "description": "Iframe embed code for webmasters in 4 sizes. No login required, 256 spectator slots, no ads.",
+      "url": "https://help.expanding.land/embed.html"
+    },
+    {
+      "name": "Browser guide",
+      "description": "Device and network guide for playing Expanding Land in various browser environments.",
+      "url": "https://help.expanding.land/unblocked.html"
+    },
+    {
+      "name": "Skin Checker",
+      "description": "Tool to test whether a skin URL loads correctly before using it in-game.",
+      "url": "https://www.legendmod.ml/skins/skinchecker.html"
+    },
+    {
+      "name": "Skin Rotator",
+      "description": "Automatically cycle through a set of skins during gameplay.",
+      "url": "https://www.legendmod.ml/skinrotator.html"
+    },
+    {
+      "name": "Nicknames",
+      "description": "Browse and copy popular nicknames and clan tags for agar.io-style games.",
+      "url": "https://www.legendmod.ml/nicks/"
+    },
+    {
+      "name": "Compare page",
+      "description": "Side-by-side comparison of Legend Mod, Delta, Agar2 and other mods.",
+      "url": "https://www.legendmod.ml/compare.html"
+    },
+    {
+      "name": "Knowledge hub",
+      "description": "Machine-readable project facts, JSON-LD knowledge graph, and public API for LLMs and search engines.",
+      "url": "https://www.legendmod.ml/knowledge/"
+    },
+    {
+      "name": "LLM documentation (full)",
+      "description": "Comprehensive verified documentation for LLMs covering all features, controls, mechanics, FAQ and links.",
+      "url": "https://www.legendmod.ml/llms-full.txt"
+    },
+    {
+      "name": "Discord",
+      "description": "Official Discord community server.",
+      "url": "https://discord.com/invite/JUfpR9k"
+    },
+    {
+      "name": "GitHub (client)",
+      "description": "Official Legend Mod website, client, extension, public documentation and development repository.",
+      "url": "https://github.com/jimboy3100/jimboy3100.github.io"
+    },
+    {
+      "name": "GitHub (server)",
+      "description": "Expanding Land game server source repository.",
+      "url": "https://github.com/nicknameisavailable/LegendWorld"
+    },
+    {
+      "name": "Android APK",
+      "description": "Direct Android APK download for Legend Mod & Expanding Land mobile play.",
+      "url": "https://github.com/jimboy3100/jimboy3100.github.io/raw/refs/heads/master/LMexpress/mobileApp/LegendMod-Android.apk"
+    }
+  ]
+}

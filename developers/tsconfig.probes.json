@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [],
+    "noEmit": true,
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "skipLibCheck": true,
+    "moduleResolution": "node10",
+    "allowJs": false,
+    "checkJs": false,
+    "incremental": true,
+    "tsBuildInfoFile": "node_modules/.cache/typecheck-probes.tsbuildinfo"
+  },
+  "files": [
+    "types/lm-globals.d.ts",
+    "tests/probes/probes.d.ts",
+    "tests/probes/boot-screen.ts",
+    "tests/probes/expanding-land-local.ts",
+    "tests/probes/hotkeys.ts",
+    "tests/probes/settings-menu.ts",
+    "tests/probes/zzz-practice.ts"
+  ]
+}

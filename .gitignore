@@ -1,6 +1,7 @@
 .agents/AGENTS.md
 AGENTS.md
-concat_mod.js
+!/AGENTS.md
+# (the root AGENTS.md is the repository's working rules, tracked on the owner's decision 2026-11-30; nested ones stay ignored)
 
 # IDE
 .idea/
@@ -9,3 +10,27 @@ concat_mod.js
 _all_skin_images.json
 _missing_lowres.json
 _missing_vanilla.json
+
+# Test output (developers/tests/run.js)
+developers/tests/out/
+
+# Generated analysis output
+graphify-out/
+developers/node_modules/
+# Local incremental build caches of build-typescript.js and build-node-typescript.js
+developers/.cache/
+
+# Rust Cargo build artifacts
+server/**/target/
+
+# Secrets and local data never go into a commit (developers/tests/secrets.js checks these patterns)
+lm.db*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+.env*
+*.pem
+*.key

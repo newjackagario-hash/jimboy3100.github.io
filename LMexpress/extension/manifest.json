@@ -1,8 +1,9 @@
 {
     "manifest_version": 3,
     "name": "Legend Express Agar.io Extension",
-    "version": "1.8.3",
-    "description": "Powerful Agar.io mod featuring Legend, Ogario, Kitty, skins, and 60+ macros/hotkeys for competitive play.",
+    "version": "1.9.1",
+    "description": "__MSG_description__",
+    "default_locale": "en",
     "author": "Jimboy3100",
     "homepage_url": "https://jimboy3100.github.io",
     "action": {
@@ -27,8 +28,7 @@
         "https://jimboy3100.github.io/*",
         "https://www.legendmod.ml/*",
         "https://*.sigmally.com/*",
-        "https://*.senpa.io/*",
-        "https://*.mi.com/*"
+        "https://*.senpa.io/*"
     ],
     "declarative_net_request": {
         "rule_resources": [
@@ -36,6 +36,11 @@
                 "id": "sigmally_origin",
                 "enabled": true,
                 "path": "rules_sigmally.json"
+            },
+            {
+                "id": "legend_page",
+                "enabled": true,
+                "path": "rules_legend.json"
             }
         ]
     },
@@ -45,6 +50,18 @@
                 "https://agar.io/*"
             ],
             "js": [
+                "writer.js"
+            ],
+            "run_at": "document_start",
+            "all_frames": true,
+            "world": "MAIN"
+        },
+        {
+            "matches": [
+                "https://agar.io/*"
+            ],
+            "js": [
+                "texts.js",
                 "content.js"
             ],
             "run_at": "document_start",

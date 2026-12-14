@@ -1,0 +1,644 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "lm": "https://www.legendmod.ml/knowledge/vocabulary.ttl#",
+    "url": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://www.legendmod.ml/#app",
+      "@type": [
+        "SoftwareApplication",
+        "WebApplication"
+      ],
+      "name": "Legend Mod",
+      "url": "https://www.legendmod.ml/",
+      "description": "Legend Mod is a browser client and extension project for Agar.io-style cell games, with custom skins, themes, configurable controls, multiboxing and replay tools.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "softwareVersion": "3.709",
+      "inLanguage": [
+        "en",
+        "ar",
+        "bg",
+        "de",
+        "el",
+        "es",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "tr",
+        "zh"
+      ],
+      "featureList": [
+        "Custom skins",
+        "Video skins",
+        "Themes",
+        "Configurable controls",
+        "Multiboxing",
+        "Replay tools",
+        "Gamepad support",
+        "Mobile touch controls",
+        "WebGL rendering",
+        "Chat system",
+        "HUD helpers",
+        "Accessibility features",
+        "Streamer mode"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isRelatedTo": {
+        "@id": "https://expanding.land/#game"
+      },
+      "lm:hasFeature": [
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-controls"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-skins"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-themes"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-multibox"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-replays"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-gamepad"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-performance"
+        },
+        {
+          "@id": "https://www.legendmod.ml/knowledge/#feature-accessibility"
+        }
+      ]
+    },
+    {
+      "@id": "https://www.legendmod.ml/#extension",
+      "@type": "SoftwareApplication",
+      "name": "Legend Express",
+      "description": "Chrome extension for Legend Mod. Adds custom skins, themes, controls and more to Agar.io-style games. The extension itself keeps only its preferences and a cached page locally; the game it loads talks to its servers as the privacy policy describes. softwareVersion is the Chrome Web Store version (public update service, 2026-12-12); the repository package can differ.",
+      "applicationCategory": "BrowserExtension",
+      "operatingSystem": "Chrome",
+      "softwareVersion": "1.9.1",
+      "installUrl": "https://chromewebstore.google.com/detail/legend-express-agario-ext/nmkhchnpjlcnicfchpkhckidmmmondja",
+      "browserRequirements": "Google Chrome",
+      "permissions": [
+        "storage",
+        "declarativeNetRequest"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://www.legendmod.ml/#app"
+      }
+    },
+    {
+      "@id": "https://expanding.land/#game",
+      "@type": [
+        "VideoGame",
+        "WebApplication"
+      ],
+      "name": "Expanding Land",
+      "url": "https://expanding.land/",
+      "description": "Expanding Land is a free multiplayer browser cell game with a dynamic circular arena that expands and contracts, FFA and Teams modes, and a C-based server. Human and server-controlled bot populations vary by arena.",
+      "genre": [
+        "Multiplayer cell game",
+        "IO game"
+      ],
+      "gamePlatform": "Web browser",
+      "operatingSystem": "Web browser",
+      "applicationCategory": "GameApplication",
+      "numberOfPlayers": {
+        "@type": "QuantitativeValue",
+        "maxValue": 3840
+      },
+      "featureList": [
+        "Dynamic circular map",
+        "FFA and Teams modes",
+        "Spectator mode",
+        "Anti-teaming system",
+        "Anti-cheat",
+        "Ghost cells",
+        "Session stats",
+        "In-game chat",
+        "Encrypted connections"
+      ],
+      "playMode": "MultiPlayer",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isRelatedTo": {
+        "@id": "https://www.legendmod.ml/#app"
+      },
+      "lm:hasMechanic": [
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-dynamic-map"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-cell-growth"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-split"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-mass"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-decay"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-virus"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-merge"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-ghost-cells"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-bots"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-spectate"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-anti-teaming"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mechanic-coordinate-scrambling"
+        }
+      ],
+      "lm:hasGameMode": [
+        {
+          "@id": "https://help.expanding.land/knowledge/#mode-ffa"
+        },
+        {
+          "@id": "https://help.expanding.land/knowledge/#mode-teams"
+        }
+      ]
+    },
+    {
+      "@id": "https://expanding.land/#android",
+      "@type": "SoftwareApplication",
+      "name": "Expanding Land",
+      "description": "Android app for Expanding Land. PWA with fullscreen landscape play.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android",
+      "isPartOf": {
+        "@id": "https://expanding.land/#game"
+      }
+    },
+    {
+      "@id": "https://www.legendmod.ml/#website",
+      "@type": "WebSite",
+      "name": "Legend Mod",
+      "url": "https://www.legendmod.ml/",
+      "about": {
+        "@id": "https://www.legendmod.ml/#app"
+      }
+    },
+    {
+      "@id": "https://expanding.land/#website",
+      "@type": "WebSite",
+      "name": "Expanding Land",
+      "url": "https://expanding.land/",
+      "about": {
+        "@id": "https://expanding.land/#game"
+      }
+    },
+    {
+      "@id": "https://help.expanding.land/#website",
+      "@type": "WebSite",
+      "name": "Expanding Land Help",
+      "url": "https://help.expanding.land/",
+      "about": {
+        "@id": "https://expanding.land/#game"
+      }
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-controls",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Configurable controls and hotkeys",
+      "description": "Fully rebindable keyboard, mouse and gamepad controls."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-skins",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Custom skins, video skins and skin tools",
+      "description": "Custom image URLs, video skins, skin checker, IndexedDB cache."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-themes",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Themes and HUD customization",
+      "description": "CSS variable-based themes, 8 presets, Theme Workshop with live preview and Compare."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-multibox",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Multibox controls",
+      "description": "Play 2 to 6 players from one tab, added and picked in the stats HUD, with a ring on the player you control and a camera that frames the players."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-replays",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Replay tools",
+      "description": "Packet recording, Replay Studio, match history, personal bests."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-gamepad",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Gamepad support",
+      "description": "Full controller support with customizable mapping, dead zone, response curve and vibration."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-performance",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "WebGL rendering",
+      "description": "PixiJS on WebGL2 (a canvas backend without WebGL2), FPS cap."
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#feature-accessibility",
+      "@type": [
+        "DefinedTerm",
+        "lm:Feature"
+      ],
+      "name": "Accessibility features",
+      "description": "Reduced motion, text scale, HUD text scale, colour-blind preset."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-dynamic-map",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Dynamic circular arena",
+      "description": "Server-controlled circular boundary that expands and contracts (0.25x to 8x).",
+      "url": "https://help.expanding.land/guide.html#el-tips"
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-cell-growth",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Cell growth",
+      "description": "Collect food pellets and consume smaller cells to grow.",
+      "url": "https://help.expanding.land/guide.html"
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-split",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Splitting",
+      "description": "Divide cell into two halves (Space key), up to 16 fragments.",
+      "url": "https://help.expanding.land/guide.html#splitting"
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-mass",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Mass ejection",
+      "description": "Eject mass toward cursor (W key), costs ~15-16 mass per press.",
+      "url": "https://help.expanding.land/guide.html#mass"
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-decay",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Mass decay",
+      "description": "Cells lose approximately 0.8% of mass every 4 seconds."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-virus",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Viruses",
+      "description": "Spiky green circles that pop big cells into ~16 pieces. Feed 7 W-presses to shoot."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-merge",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Merge timer",
+      "description": "Split cells rejoin after a timer based on mass."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-ghost-cells",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Ghost cells",
+      "description": "Transparent cells showing death location (Expanding Land exclusive)."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-bots",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Server-controlled bots",
+      "description": "Human and server-controlled bot populations vary by arena.",
+      "url": "https://help.expanding.land/no-bots.html"
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-spectate",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Spectator mode",
+      "description": "200+ spectator slots with free-roam camera.",
+      "url": "https://help.expanding.land/glossary.html"
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-anti-teaming",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Anti-teaming system",
+      "description": "Exponential multiplier decay: base × pow(1.086, multiplier)."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mechanic-coordinate-scrambling",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMechanic"
+      ],
+      "name": "Coordinate scrambling",
+      "description": "Anti-cheat: each player receives different coordinate offsets."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mode-ffa",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMode"
+      ],
+      "name": "Free-for-all",
+      "description": "Competitive individual play."
+    },
+    {
+      "@id": "https://help.expanding.land/knowledge/#mode-teams",
+      "@type": [
+        "DefinedTerm",
+        "lm:GameMode"
+      ],
+      "name": "Teams",
+      "description": "Team-based play on supported arenas."
+    },
+    {
+      "@id": "https://www.legendmod.ml/#faq",
+      "@type": "FAQPage",
+      "name": "Legend Mod and Expanding Land FAQ",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Expanding Land the official Agar.io service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Expanding Land is an independent multiplayer cell game built from scratch in C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the map change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The server controls expansion and contraction of the circular arena (0.25x to 8x)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are all opponents human?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Human and server-controlled bot counts vary by arena."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Legend Mod?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A browser client and Chrome extension that adds custom skins, themes, controls, multiboxing and replays to Agar.io-style cell games."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Legend Mod free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Legend Mod and Expanding Land are free to use with no subscription required."
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://www.legendmod.ml/#breadcrumb",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Legend Mod",
+          "item": "https://www.legendmod.ml/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Play",
+          "item": "https://www.legendmod.ml/play.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Features",
+          "item": "https://www.legendmod.ml/#Features"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Skins",
+          "item": "https://www.legendmod.ml/skins/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Themes",
+          "item": "https://www.legendmod.ml/themes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Knowledge",
+          "item": "https://www.legendmod.ml/knowledge/"
+        }
+      ]
+    },
+    {
+      "@id": "https://www.legendmod.ml/knowledge/#catalog",
+      "@type": "DataCatalog",
+      "name": "Legend Mod Knowledge API",
+      "description": "Public read-only JSON knowledge resources for Legend Mod and Expanding Land. Machine-readable facts for LLMs, search engines and developers.",
+      "url": "https://www.legendmod.ml/knowledge/",
+      "license": "https://www.legendmod.ml/terms.html",
+      "dataset": [
+        {
+          "@type": "DataDownload",
+          "name": "Features",
+          "contentUrl": "https://www.legendmod.ml/knowledge/features.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Game",
+          "contentUrl": "https://www.legendmod.ml/knowledge/game.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Mechanics",
+          "contentUrl": "https://www.legendmod.ml/knowledge/mechanics.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Controls",
+          "contentUrl": "https://www.legendmod.ml/knowledge/controls.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "FAQ",
+          "contentUrl": "https://www.legendmod.ml/knowledge/faq.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Glossary",
+          "contentUrl": "https://www.legendmod.ml/knowledge/glossary.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Techniques",
+          "contentUrl": "https://www.legendmod.ml/knowledge/techniques.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Settings",
+          "contentUrl": "https://www.legendmod.ml/knowledge/settings.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Extension",
+          "contentUrl": "https://www.legendmod.ml/knowledge/extension.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Presets",
+          "contentUrl": "https://www.legendmod.ml/knowledge/presets.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Changelog",
+          "contentUrl": "https://www.legendmod.ml/knowledge/changelog.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Modules",
+          "contentUrl": "https://www.legendmod.ml/knowledge/modules.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Resources",
+          "contentUrl": "https://www.legendmod.ml/knowledge/resources.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Knowledge Graph",
+          "contentUrl": "https://www.legendmod.ml/knowledge/graph.jsonld",
+          "encodingFormat": "application/ld+json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Consolidated Documentation",
+          "contentUrl": "https://www.legendmod.ml/llms-full.txt",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Languages",
+          "contentUrl": "https://www.legendmod.ml/knowledge/languages.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Compatibility",
+          "contentUrl": "https://www.legendmod.ml/knowledge/compatibility.json",
+          "encodingFormat": "application/json"
+        }
+      ]
+    }
+  ]
+}

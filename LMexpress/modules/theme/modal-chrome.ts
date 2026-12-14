@@ -1,0 +1,482 @@
+// @ts-check
+/* Legend Mod — Shared Modal Chrome, Theme Palette, Escaping & Overlay Routing.
+ *
+ * Consolidates shared UI/theme helpers previously duplicated across
+ * lm_extended_ui.js and storefront modals:
+ *   - getModalTheme() (using getShopTheme / lmThemeEffective + compat aliases)
+ *   - ensureModalCSS() (window._lmEnsureModalCSS, invokes lmUiKit + #lm-extended-ui-styles)
+ *   - createModalOverlay(), createStoreHeader(), formatPrice(), getWalletBalances()
+ *   - closeModalOverlay(): the one idempotent close / dispose route of a modal window (#232 ARCH-05)
+ *   - disposeModalOverlays(): every window of an id through that route, one window per id (#232 ARCH-R01)
+ *   - restoreWhenPurchaseSettled() (window._lmRestoreWhenPurchaseSettled)
+ *   - Global .lm-modal-overlay backdrop click + Escape close routing
+ *   - trapFocus(): Tab / Shift+Tab kept inside a modal window (LM.ui.trapFocus)
+ */
+(function () {
+    'use strict';
+    if (window._lmModalChromeLoaded) return;
+    window._lmModalChromeLoaded = true;
+
+    /** @type {LmModules} */
+    var LM: LmModules = window.LM = window.LM || {};
+    LM.theme = LM.theme || {};
+    LM.ui    = LM.ui    || {};
+
+    /* the translation helper, taken by name from its owner (i18n/i18n-bridge.js loads before this file
+     * in every list that has it, developers/tests/helperowners.js) */
+    var ur: typeof _lmUR = window._lmUR || String;
+
+    /* ---- Soft-purchase settle poller ------------------------------------ */
+
+    /** @param {unknown} purchaseId passed on to _lmHasPendingSoftPurchase @param {() => void} restore */
+    function restoreWhenPurchaseSettled(purchaseId: unknown, restore: () => void) {
+        var started = Date.now();
+        var timer = setInterval(function () {
+            var pending = typeof window._lmHasPendingSoftPurchase === 'function' &&
+                window._lmHasPendingSoftPurchase(purchaseId);
+            if (!pending || Date.now() - started > 30000) {
+                clearInterval(timer);
+                try { restore(); } catch (e) { }
+            }
+        }, 500);
+    }
+
+    LM.ui.restoreWhenPurchaseSettled = restoreWhenPurchaseSettled;
+    window._lmRestoreWhenPurchaseSettled = restoreWhenPurchaseSettled;
+
+    /* ---- Canonical theme palette for modals ----------------------------- */
+
+    /** @returns {LmModalTheme} */
+    function getModalTheme(): LmModalTheme {
+        var ds = (typeof window.lmThemeEffective === 'function' && window.lmThemeEffective()) ||
+                 window.defaultSettings || {};
+        /* getShopTheme(): the shop's theme (shop config, untyped), colour strings by key */
+        /** @type {Partial<LmShopTheme> & { bg?: string, panelBg?: string, tc1?: string, cardBg?: string, border?: string }} */
+        var external: Partial<LmShopTheme> & { bg?: string, panelBg?: string, tc1?: string, cardBg?: string, border?: string } = {};
+
+        if (typeof window.getShopTheme === 'function') {
+            try { external = window.getShopTheme() || {}; }
+            catch (themeError) {
+                console.warn('[LM UI] getShopTheme() failed:', themeError);
+                external = {};
+            }
+        }
+
+        /** @type {LmShopTheme} */
+        var base: LmShopTheme = {
+            mc:  external.mc  || ds.menuMainColor    || '#01d9cc',
+            pc:  external.pc  || external.bg          || ds.menuPanelColor  || '#00243e',
+            pc2: external.pc2 || external.panelBg     || ds.menuPanelColor2 || '#002f52',
+            tc:  external.tc  || external.tc1         || ds.menuTextColor   || '#ffffff',
+            tc2: external.tc2 || ds.menuTextColor2    || '#8096a7',
+            b1:  external.b1  || ds.btn1Color         || '#018cf6',
+            b1h: external.b1h || ds.btn1Color2        || '#0176ce',
+            b2:  external.b2  || ds.btn2Color         || '#00b9e8',
+            b3:  external.b3  || ds.btn3Color         || '#8d5fe6',
+            b4:  external.b4  || ds.btn4Color         || '#bf00aa',
+            b4h: external.b4h || ds.btn4Color2        || '#a80096',
+            btc: external.btc || ds.menuBtnTextColor  || '#ffffff'
+        };
+
+        /* Compatibility aliases for storefront renderers (added to the same object) */
+        return Object.assign(base, {
+            bg:      external.bg      || base.pc,
+            panelBg: external.panelBg || base.pc2,
+            cardBg:  external.cardBg  || base.pc,
+            tc1:     external.tc1     || base.tc,
+            border:  external.border  || 'rgba(255,255,255,0.12)'
+        });
+    }
+
+    LM.theme.getModalTheme = getModalTheme;
+
+    /* ---- Wallet & price formatting helpers ------------------------------ */
+
+    function getWalletBalances() {
+        var u = (LM.auth && typeof LM.auth.getAppUser === 'function' && LM.auth.getAppUser()) ||
+                (window.application && window.application.user) ||
+                (window.legendmod && window.legendmod.user) || {};
+        return {
+            dna:      u.dna !== undefined && u.dna !== null ? Number(u.dna) || 0 : (Number(window.userDna) || 0),
+            coins:    u.coins !== undefined && u.coins !== null ? Number(u.coins) || 0 : (Number(window.userCoins) || 0),
+            trophies: u.trophy !== undefined && u.trophy !== null ? Number(u.trophy) || 0 : (Number(u['trophies']) || 0)
+        };
+    }
+
+    /** @param {unknown} price @param {string} [currency] @param {string} [fallbackText] @returns {string} */
+    function formatPrice(price: unknown, currency?: string, fallbackText?: string): string {
+        if (price !== null && price !== undefined) {
+            if (typeof window.formatAgarCurrency === 'function') {
+                return window.formatAgarCurrency(price, currency);
+            }
+            return String(price) + (currency ? (' ' + currency) : '');
+        }
+        return fallbackText !== undefined ? fallbackText : '';
+    }
+
+    LM.theme.getWalletBalances = getWalletBalances;
+    LM.theme.formatPrice       = formatPrice;
+
+    /* ---- Shared Modal CSS Injection ------------------------------------- */
+
+    function ensureModalCSS() {
+        if (typeof window.lmUiKit === 'function') window.lmUiKit();
+        if (document.getElementById('lm-extended-ui-styles')) return;
+
+        var style = document.createElement('style');
+        style.id = 'lm-extended-ui-styles';
+        style.textContent = // i18n-ok: stylesheet CSS only, no UI text
+            '.lm-modal-overlay{' +
+                'position:fixed;top:0;left:0;width:100vw;height:100vh;' +
+                'background:rgba(0,5,15,0.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);' +
+                'z-index:999990;display:flex;align-items:center;justify-content:center;' +
+                'animation:lmFadeIn 0.25s ease-out;' +
+            '}' +
+            '@keyframes lmFadeIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}' +
+            '@keyframes spin{to{transform:rotate(360deg)}}' +
+            '.lm-modal-overlay .lm-modal-container{' + // i18n-ok: CSS selector/rules only
+                'width:620px;max-width:94vw;max-height:85vh;' +
+                'border-radius:var(--lm-radius,6px) !important;box-shadow:0 8px 32px rgba(0,0,0,0.5);' +
+                'border:1px solid var(--lm-pc2,rgba(255,255,255,0.12)) !important;' +
+                'border-top:3px solid var(--lm-mc,#01d9cc) !important;' +
+                /* #198: the main menu panel's look (Themes' menu picture over the panel colour, ui-kit.js
+                 * --lm-w-bg) over the plain panel colour the stores, leagues and profile put inline */
+                'background:var(--lm-w-bg,var(--lm-pc,#00243e)) !important;' +
+                'display:flex;flex-direction:column;overflow:hidden;' +
+                'font-family:var(--lm-hud-font,\'Ubuntu\',\'Inter\',sans-serif);' +
+            '}' +
+            '.lm-modal-header{' +
+                'padding:10px 20px 8px;display:flex;align-items:center;justify-content:space-between;' +
+                'border-bottom:1px solid var(--lm-pc2,rgba(255,255,255,0.1));' +
+                /* #200: the title bar of the windows (ui-kit.js --lm-w-head): panel colour 2 fading into
+                 * the window, so the menu picture shows through as on the other windows */
+                'background:var(--lm-w-head,linear-gradient(180deg,var(--lm-pc2,#002f52) 0%,var(--lm-pc,#00243e) 100%));' +
+            '}' +
+            '.lm-modal-title{' +
+                'font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;' +
+                'letter-spacing:1px;text-transform:uppercase;color:var(--lm-mc,#01d9cc);' +
+            '}' +
+            '.lm-modal-close{' +
+                'background:rgba(255,255,255,0.05);border:none;color:var(--lm-tc2,#8096a7);' +
+                'width:28px;height:28px;border-radius:var(--lm-radius-s,4px);font-size:18px;cursor:pointer;' +
+                'transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-weight:400;line-height:1;' +
+            '}' +
+            '.lm-modal-close:hover{background:rgba(255,255,255,0.12);color:var(--lm-tc,#fff);}' +
+            '.lm-modal-body{padding:20px;overflow-y:auto;flex:1;}' +
+            '.lm-modal-body::-webkit-scrollbar{width:6px;}' +
+            '.lm-modal-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:var(--lm-radius,6px);}' +
+            '.lm-modal-footer{' +
+                'padding:10px 20px;border-top:1px solid var(--lm-pc2,rgba(255,255,255,0.1));' +
+                'display:flex;align-items:center;justify-content:center;gap:8px;' +
+            '}' +
+            '.lm-league-card{' +
+                'display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:8px;' +
+                'border-radius:var(--lm-radius,6px);background:rgba(255,255,255,0.04);' +
+                'border:1px solid rgba(255,255,255,0.06);transition:transform 0.15s,background 0.15s;' +
+            '}' +
+            '.lm-league-card:hover{background:rgba(255,255,255,0.08);transform:translateX(4px);}' +
+            '.lm-rank-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}' +
+            '.lm-rank-1{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;box-shadow:0 0 10px rgba(255,215,0,0.5);}' +
+            '.lm-rank-2{background:linear-gradient(135deg,#e0e0e0,#9e9e9e);color:#000;}' +
+            '.lm-rank-3{background:linear-gradient(135deg,#cd7f32,#8c531b);color:#fff;}' +
+            '.lm-rank-other{background:rgba(255,255,255,0.1);color:#aaa;}' +
+            '.lm-friend-card{' +
+                'display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:8px;' +
+                'border-radius:var(--lm-radius,6px);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);' +
+            '}' +
+            '.lm-status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;}' +
+            '.lm-status-online{background:#00ff88;box-shadow:0 0 8px #00ff88;}' +
+            '.lm-status-offline{background:#ff3355;}' +
+            '#br-hud-banner{' +
+                'position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:99990;padding:10px 24px;pointer-events:none;' +
+                'border-radius:30px;background:rgba(20,0,10,0.85);border:2px solid #ff2255;' +
+                'box-shadow:0 0 20px rgba(255,34,85,0.4);color:#ffffff;font-weight:700;font-size:15px;' +
+                'letter-spacing:1px;display:none;align-items:center;gap:10px;animation:lmPulseBR 2s infinite ease-in-out;' +
+            '}' +
+            '@keyframes lmPulseBR{0%,100%{box-shadow:0 0 15px rgba(255,34,85,0.4);}50%{box-shadow:0 0 30px rgba(255,34,85,0.8);}}' +
+            '.lm-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}' +
+            '.lm-stat-card{' +
+                'padding:16px;border-radius:var(--lm-radius,6px);background:rgba(255,255,255,0.04);' +
+                'border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;' +
+                'align-items:center;justify-content:center;text-align:center;' +
+            '}' +
+            '.lm-stat-value{font-size:22px;font-weight:800;margin-top:6px;}' +
+            '.lm-stat-label{font-size:12px;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px;}' +
+            '#profile .agario-profile-panel .agario-exp-bar{margin-left:0 !important;transform:none !important;}';
+        (document.head || document.documentElement).appendChild(style);
+    }
+
+    /*
+     * #232 ARCH-05: the one close / dispose route of a modal window (an .lm-modal-overlay or another window root).
+     * Replacement by id, Esc, the backdrop, the store header's close and the account reset (agar-auth.js) all close
+     * through it. A window with a close callback (_lmCloseCallback, e.g. the league dialogs: their focus trap,
+     * timers, disposer and focus return) is closed by that callback, once: a second close of the same element, also
+     * one asked from inside its callback, does nothing. A callback that throws is logged and its window removed. A
+     * window without one is removed (the plain ones release their own state when taken off the page). dispose: the
+     * element is taken off the page in any case (a callback that keeps it, a confirmation, does not keep it then).
+     * Only this element is touched: a window its callback opens again (the same id) stays, and this one is then taken
+     * off the page when its callback returns (one window per id, #232 ARCH-R01: see disposeModalOverlays).
+     * Returns false when there was nothing to close (no element, already closed or closing).
+     */
+    /* the windows whose close callback runs; true once a newer window of the same id was opened from inside that
+     * callback (disposeModalOverlays met it): it is taken off the page when the callback returns */
+    var closingOverlays = new WeakMap<HTMLElement, boolean>();
+    function closeModalOverlay(el: (HTMLElement & { _lmCloseCallback?: (why: string) => void }) | null | undefined, why?: string, dispose?: boolean): boolean {
+        if (!el || closingOverlays.has(el)) return false;
+        var callback = el._lmCloseCallback;
+        if (typeof callback !== 'function') {
+            if (el.isConnected === false) return false;
+            el.remove();
+            return true;
+        }
+        closingOverlays.set(el, false);
+        var failed = false;
+        try {
+            callback.call(el, why || 'close');
+        } catch (closeError) {
+            failed = true;
+            console.error('[LM MODAL] Close callback failed:', closeError);
+        }
+        if (failed || dispose || closingOverlays.get(el) === true || !el.isConnected) {
+            /* closed (or disposed, or superseded by a reopen): its callback is not run again by a later close */
+            if (el._lmCloseCallback === callback) delete el._lmCloseCallback;
+            if (el.isConnected !== false) el.remove();
+        } else {
+            /* the callback kept its window open (a confirmation): a later close asks it again */
+            closingOverlays.delete(el);
+        }
+        return true;
+    }
+
+    /*
+     * #232 ARCH-R01: one window per id. Takes every window of this id off the page through the close route (dispose:
+     * each one's close callback once). Replacement (createModalOverlay) and the account reset (agar-auth.js) use it.
+     * A window that a retired window's close callback opens synchronously under the same id is retired too, so after
+     * a replacement the caller's new window (the one createModalOverlay returns) is the only one of the id, and after
+     * a reset none is left for the next account. Called from inside a close callback of a window of this id (the
+     * callback reopens its window): that closing window is superseded (taken off when its callback returns) and the
+     * reopened one stays. Bounded, no recursion: a nested call stops at the window whose close runs; after
+     * MODAL_RETIRE_MAX callbacks a window that keeps reopening is removed without its callback (logged).
+     * Returns how many windows were taken off.
+     */
+    var MODAL_RETIRE_MAX = 8;
+    function disposeModalOverlays(id: string, why?: string): number {
+        var n = 0;
+        var el = document.getElementById(id) as (HTMLElement & { _lmCloseCallback?: (why: string) => void }) | null;
+        while (el) {
+            if (closingOverlays.has(el)) {
+                /* its close callback runs (further up this stack): the window opened now replaces it */
+                if (el.isConnected !== false) closingOverlays.set(el, true);
+                break;
+            }
+            if (n < MODAL_RETIRE_MAX) {
+                closeModalOverlay(el, why || 'replace', true);
+            } else {
+                if (n === MODAL_RETIRE_MAX) console.warn('[LM MODAL] ' + id + ': a close callback keeps reopening its window; removed without it');
+                delete el._lmCloseCallback;
+                el.remove();
+            }
+            n++;
+            var next = document.getElementById(id) as (HTMLElement & { _lmCloseCallback?: (why: string) => void }) | null;
+            if (next === el) break; /* it could not be taken off the page */
+            el = next;
+        }
+        return n;
+    }
+
+    /**
+     * Create a fresh modal overlay by id, closing any prior instance through its close route and
+     * ensuring shared styles are active.
+     * @param {string} id
+     * @param {number | string | null} [zIndex]
+     * @returns {HTMLDivElement}
+     */
+    function createModalOverlay(id: string, zIndex?: number | string | null): HTMLDivElement {
+        ensureModalCSS();
+        /* #232 ARCH-05: an open one of this id is closed by its owner (its close callback ran zero times when removed here);
+         * ARCH-R01: also one its callback opened again meanwhile, so the window returned here is the only one of the id */
+        disposeModalOverlays(id, 'replace');
+
+        var modal = /** @type {HTMLDivElement & { _lmEsc?: boolean, _lmEscTop?: boolean, _lmCloseCallback?: (why: string) => void }} */ ((document.createElement('div')) as HTMLDivElement & { _lmEsc?: boolean, _lmEscTop?: boolean, _lmCloseCallback?: (why: string) => void });
+        modal.id = id;
+        modal.className = 'lm-modal-overlay';
+        if (zIndex !== undefined && zIndex !== null) {
+            modal.style.zIndex = String(zIndex);
+        }
+        /* it closes on Esc (the keydown.lmModal handler below): with a window open that closes on Esc,
+         * only the one in front closes (winstack.js); above the windows' tier (999992) it takes the Esc first */
+        modal._lmEsc = true;
+        if (Number(zIndex) > 999992) modal._lmEscTop = true;
+        modal.addEventListener('click', function (e) {
+            if (e.target !== modal) return;
+            /* an overlay with a close callback closes through it: the delegated click.lmModal handler
+             * below calls it. Removed here first, that handler no longer found the overlay on the page
+             * and the callback was never called (#146 LM-B85). */
+            if (typeof modal._lmCloseCallback === 'function' && modalCloseRouted) return;
+            closeModalOverlay(modal, 'backdrop');
+        });
+        return modal;
+    }
+
+    LM.ui.ensureModalCSS     = ensureModalCSS;
+    LM.ui.createModalOverlay = createModalOverlay;
+    LM.ui.closeModalOverlay  = closeModalOverlay;
+    LM.ui.disposeModalOverlays = disposeModalOverlays;
+
+    /**
+     * Build a standard store modal header element (back button, title, DNA/Coins badges, close button).
+     * @param {LmShopStoreHeaderOptions} opts
+     * @returns {HTMLDivElement}
+     */
+    function createStoreHeader(opts: LmShopStoreHeaderOptions): HTMLDivElement {
+        var t = opts.theme || getModalTheme();
+        var bal = getWalletBalances();
+
+        var header = document.createElement('div');
+        header.style.cssText =
+            'padding:16px 24px;display:flex;align-items:center;justify-content:space-between;' +
+            'border-bottom:1px solid ' + t.border + ';background:var(--lm-w-head,transparent);';
+
+        var leftBox = document.createElement('div');
+        leftBox.style.cssText = 'display:flex;align-items:center;gap:12px;';
+
+        if (typeof opts.onBack === 'function') {
+            var back = document.createElement('button');
+            back.type = 'button';
+            back.textContent = '\u2039';
+            back.title = opts.backTitle || ur('lmx.ui.backToShop');
+            back.style.cssText =
+                'width:32px;height:32px;border-radius:50%;background:' + (opts.backColor || '#00d3ff') + ';' +
+                'color:#fff;border:none;font-weight:900;font-size:18px;cursor:pointer;';
+            back.onclick = opts.onBack;
+            leftBox.appendChild(back);
+        }
+
+        var heading = document.createElement('div');
+        /* #200 review 7657309104: the live text colour over the live title bar (--lm-w-head), the snapshot only its
+         * fallback, so the title follows a theme change while the store window is open */
+        heading.style.cssText = 'font-size:22px;font-weight:900;color:var(--lm-tc,' + t.tc1 + ');';
+        heading.textContent = opts.title || '';
+        leftBox.appendChild(heading);
+
+        var rightBox = document.createElement('div');
+        rightBox.style.cssText = 'display:flex;align-items:center;gap:10px;';
+
+        if (opts.showDna !== false) {
+            var dnaEl = document.createElement('div');
+            dnaEl.style.cssText =
+                'background:' + t.cardBg + ';border:2px solid #8bc34a;padding:4px 12px;' +
+                'border-radius:20px;font-size:13px;font-weight:800;color:#558b2f;';
+            dnaEl.textContent = '\uD83E\uDDEC ' + bal.dna.toLocaleString();
+            rightBox.appendChild(dnaEl);
+        }
+
+        if (opts.showCoins !== false) {
+            var coinsEl = document.createElement('div');
+            coinsEl.style.cssText =
+                'background:' + t.cardBg + ';border:2px solid #fbc02d;padding:4px 12px;' +
+                'border-radius:20px;font-size:13px;font-weight:800;color:#f57f17;';
+            coinsEl.textContent = '\uD83D\uDCB0 ' + bal.coins.toLocaleString();
+            rightBox.appendChild(coinsEl);
+        }
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.textContent = '\u00D7';
+        closeBtn.style.cssText =
+            'background:none;border:none;font-size:24px;color:var(--lm-tc2,' + t.tc2 + ');' +
+            'cursor:pointer;font-weight:900;';
+        closeBtn.onclick = opts.onClose || function () {
+            var ov = header.closest('.lm-modal-overlay');
+            if (ov instanceof HTMLElement) closeModalOverlay(ov, 'button');
+        };
+        rightBox.appendChild(closeBtn);
+
+        header.appendChild(leftBox);
+        header.appendChild(rightBox);
+        return header;
+    }
+
+    LM.ui.createStoreHeader  = createStoreHeader;
+    window._lmEnsureModalCSS = ensureModalCSS;
+
+    /* ---- Modal keyboard confinement ------------------------------------- */
+
+    /* the controls Tab reaches (a disabled, hidden or tabindex=-1 one is left out below) */
+    var TAB_STOPS = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex], [contenteditable="true"]';
+    /** Keep Tab / Shift+Tab inside a modal window (role=dialog, aria-modal=true) while it is the window in front
+     * (LMWinStack.escFor, winstack.js): Tab on its last control goes to the first, Shift+Tab on the first to the
+     * last, and a Tab pressed while the focus is outside it (on the page, or on a control the window just removed)
+     * goes into it. The controls are read at each Tab, so a part added later (a preview, a confirmation) counts.
+     * A Tab it moves is taken (prevented, not passed on): the game's handler never sees it (Tab is a gameplay
+     * key). Returns the release (idempotent); a window taken off the page releases it at its next Tab.
+     * @param {HTMLElement} box the dialog @param {HTMLElement} [win] its window in the stack (its backdrop), the box by default
+     * @returns {() => void} */
+    function trapFocus(box: HTMLElement, win?: HTMLElement): () => void {
+        var root = win || box, done = false;
+        function release() {
+            if (done) return;
+            done = true;
+            document.removeEventListener('keydown', onTab, true);
+        }
+        /** @param {KeyboardEvent} e */
+        function onTab(e: KeyboardEvent) {
+            if (e.key !== 'Tab' && e.keyCode !== 9) return;
+            if (!box.isConnected) { release(); return; }
+            var ws = window.LMWinStack;
+            if (ws && typeof ws.escFor === 'function' && !ws.escFor(root)) return;
+            var stops = Array.prototype.filter.call(box.querySelectorAll(TAB_STOPS), function (el: HTMLElement & { disabled?: boolean }) {
+                return !el.disabled && el.tabIndex >= 0 && el.getClientRects().length > 0;
+            }) as HTMLElement[];
+            var at = document.activeElement, inside = !!at && at !== box && box.contains(at);
+            var to: HTMLElement | null = null;
+            if (!stops.length) to = box;
+            else if (e.shiftKey) { if (!inside || at === stops[0]) to = stops[stops.length - 1] as HTMLElement; }
+            else if (!inside || at === stops[stops.length - 1]) to = stops[0] as HTMLElement;
+            if (!to) return;
+            e.preventDefault();
+            e.stopPropagation();
+            try { to.focus({ preventScroll: true }); } catch (err) { }
+        }
+        document.addEventListener('keydown', onTab, true);
+        return release;
+    }
+    LM.ui.trapFocus = trapFocus;
+
+    /* ---- Global LM Modal Close Routing ---------------------------------- */
+
+    /* the delegated close handlers below are installed (createModalOverlay leaves the callbacks to them) */
+    var modalCloseRouted = typeof window.$ === 'function';
+    if (modalCloseRouted) {
+        $(document)
+            .off('click.lmModal', '.lm-modal-overlay')
+            .on('click.lmModal', '.lm-modal-overlay', /** @this {HTMLElement & { _lmCloseCallback?: (why: string) => void }} @param {{ target: unknown }} e jQuery event */ function (this: HTMLElement & { _lmCloseCallback?: (why: string) => void }, e: { target: unknown }) {
+                if (e.target !== this) return;
+                closeModalOverlay(this, 'backdrop');
+            });
+
+        $(document)
+            .off('keydown.lmModal')
+            .on('keydown.lmModal', /** @param {{ which: number, key: string, originalEvent?: Event }} e jQuery event */ function (e: { which: number, key: string, originalEvent?: Event }) {
+                /* the Hotkeys window's "Close window" key (#233), Escape without the window stack */
+                var wsk = window.LMWinStack;
+                if (!(wsk && typeof wsk.closeKey === 'function' ? wsk.closeKey((e.originalEvent || e) as Event) : e.which === 27 || e.key === 'Escape')) return;
+                var overlays: (HTMLElement & { _lmCloseCallback?: (why: string) => void })[] = $('.lm-modal-overlay').toArray().reverse();
+                /* with the window stack (winstack.js): the newest overlay whose Esc it is closes, i.e. the
+                 * one in front (an older overlay brought to the front, a store detail over its modal); a
+                 * window in front of all of them closes instead. escFor takes the key press, so only one
+                 * closes; it was asked of the newest overlay only, and then Esc closed nothing */
+                var ws = window.LMWinStack && typeof window.LMWinStack.escFor === 'function' ? window.LMWinStack : null;
+                if (ws) {
+                    for (var j = 0; j < overlays.length; j++) {
+                        var ov = overlays[j];
+                        if (!ov || !ws.escFor(ov, e.originalEvent)) continue;
+                        closeModalOverlay(ov, 'escape');
+                        return;
+                    }
+                    return;
+                }
+                closeModalOverlay(overlays[0], 'escape');
+            });
+    }
+})();

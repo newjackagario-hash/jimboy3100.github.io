@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.legendmod.ml/LMexpress/challenges/sdk/spec/schemas/evidence-message.schema.json",
+  "title": "TrophyEvidenceMessage (adapter to SDK), contract 1",
+  "description": "Structural schema. Semantic rules (seq continuity per generation, monotonic at, families only when requested, owners resolved before mutation) are in spec/evidence.md and checked by the SDK ingress.",
+  "oneOf": [
+    { "$ref": "#/$defs/status" },
+    { "$ref": "#/$defs/lifeStart" },
+    { "$ref": "#/$defs/lifeEnd" },
+    { "$ref": "#/$defs/reset" },
+    { "$ref": "#/$defs/combatSettled" },
+    { "$ref": "#/$defs/gap" },
+    { "$ref": "#/$defs/transaction" }
+  ],
+  "$defs": {
+    "token": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "mass": { "type": "number", "minimum": 0, "maximum": 1000000000 },
+    "positiveMass": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000000 },
+    "time": { "type": "number", "minimum": 0 },
+    "generation": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "seq": { "type": "integer", "minimum": 1 },
+    "status": {
+      "type": "object",
+      "required": ["kind", "generation", "seq", "at", "session", "scope", "mode", "eligible", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "status" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "session": { "$ref": "#/$defs/token" },
+        "scope": { "type": "string", "maxLength": 160 },
+        "mode": { "type": "string", "maxLength": 64 },
+        "eligible": { "type": "boolean" },
+        "reason": { "enum": ["", "idle", "source", "server", "mode", "practice", "replay", "assisted", "spectating", "account", "unsupported"] }
+      }
+    },
+    "lifeStart": {
+      "type": "object",
+      "required": ["kind", "transition", "generation", "seq", "at", "stream", "life", "spawnConfirmed"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "lifecycle" }, "transition": { "const": "life.start" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "stream": { "$ref": "#/$defs/token" }, "life": { "$ref": "#/$defs/token" }, "spawnConfirmed": { "type": "boolean" }
+      }
+    },
+    "lifeEnd": {
+      "type": "object",
+      "required": ["kind", "transition", "generation", "seq", "at", "stream", "life", "cause"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "lifecycle" }, "transition": { "const": "life.end" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "stream": { "$ref": "#/$defs/token" }, "life": { "$ref": "#/$defs/token" },
+        "cause": { "enum": ["death", "disconnect", "reset", "ineligible", "rollover", "stop"] }
+      }
+    },
+    "reset": {
+      "type": "object",
+      "required": ["kind", "transition", "generation", "seq", "at", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "lifecycle" }, "transition": { "const": "reset" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "reason": { "enum": ["world", "server", "connection"] }
+      }
+    },
+    "combatSettled": {
+      "type": "object",
+      "required": ["kind", "transition", "generation", "seq", "at", "stream", "life", "complete"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "lifecycle" }, "transition": { "const": "combat.settled" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "stream": { "$ref": "#/$defs/token" }, "life": { "$ref": "#/$defs/token" }, "complete": { "type": "boolean" }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "required": ["kind", "generation", "seq", "at", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "gap" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "reason": { "enum": ["stall", "fault", "overflow", "invalid", "clock", "capability"] }
+      }
+    },
+    "owners": {
+      "type": "object",
+      "required": ["local", "units", "complete"],
+      "additionalProperties": false,
+      "properties": {
+        "local": { "$ref": "#/$defs/token" },
+        "units": { "type": "array", "maxItems": 63, "items": { "$ref": "#/$defs/token" } },
+        "complete": { "type": "boolean" }
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": ["mass", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "mass": { "$ref": "#/$defs/mass" },
+        "count": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "births": { "type": "integer", "minimum": 0, "maximum": 4096 },
+        "cells": {
+          "type": "array", "maxItems": 16,
+          "items": { "type": "object", "required": ["id", "mass", "owner"], "additionalProperties": false,
+            "properties": { "id": { "$ref": "#/$defs/token" }, "mass": { "$ref": "#/$defs/positiveMass" }, "owner": { "$ref": "#/$defs/token" } } }
+        },
+        "intervalMs": { "type": "number", "minimum": 0 }
+      }
+    },
+    "rank": {
+      "type": "object",
+      "required": ["owner", "rank", "fresh", "population", "epoch"],
+      "additionalProperties": false,
+      "properties": {
+        "owner": { "oneOf": [{ "$ref": "#/$defs/token" }, { "type": "null" }] },
+        "rank": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+        "fresh": { "type": "boolean" },
+        "population": { "type": "integer", "minimum": 0 },
+        "epoch": { "type": "integer", "minimum": 0 },
+        "listed": { "type": "integer", "minimum": 0, "maximum": 1000, "description": "rank.fresh revision 2: rows of the fresh leaderboard, 0 when not fresh" },
+        "outside": { "type": "boolean", "description": "rank.fresh revision 2: fresh, alive and not among the listed rows (rank stays null)" }
+      }
+    },
+    "combatEat": {
+      "type": "object",
+      "required": ["victim", "eater", "victimOwner", "eaterOwner", "kind", "mass"],
+      "additionalProperties": false,
+      "properties": {
+        "victim": { "$ref": "#/$defs/token" }, "eater": { "$ref": "#/$defs/token" },
+        "victimOwner": { "$ref": "#/$defs/token" },
+        "eaterOwner": { "oneOf": [{ "$ref": "#/$defs/token" }, { "type": "null" }] },
+        "kind": { "enum": ["enemy", "loss", "merge", "unknown-loss"] },
+        "mass": { "$ref": "#/$defs/positiveMass" }
+      }
+    },
+    "splitInteraction": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": { "kind": { "enum": ["split", "loss", "virus", "capture", "unknown-loss"] } }
+    },
+    "cooperativeEvent": {
+      "type": "object",
+      "required": ["kind", "lo", "hi"],
+      "properties": {
+        "kind": { "enum": ["begin", "donor-split", "jump", "transfer", "kill", "interference"] },
+        "lo": { "$ref": "#/$defs/time" }, "hi": { "$ref": "#/$defs/time" }
+      }
+    },
+    "consumption": {
+      "type": "object",
+      "required": ["kind", "mass"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["eat", "loss", "merge", "own.added", "own.removed"] },
+        "target": { "enum": ["food", "virus", "ejected", "cell", "ownUnit"] },
+        "by": { "enum": ["cell", "virus", "ownUnit", "unknown"] },
+        "mass": { "$ref": "#/$defs/mass" }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": ["rank", "listed", "intervalMs", "worst"],
+      "additionalProperties": false,
+      "properties": {
+        "rank": { "type": "integer", "minimum": 0 },
+        "listed": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "intervalMs": { "type": "number", "minimum": 0 },
+        "worst": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "competition": {"oneOf":[{"type":"object","additionalProperties":false,"required":["mode","complete","team","share","captures","mass","count","intervalMs"],"properties":{"mode":{"const":"agario.teams"},"complete":{"const":true},"team":{"$ref":"#/$defs/token"},"share":{"type":"number","minimum":0,"maximum":1},"captures":{"type":"array","maxItems":256,"items":{"$ref":"#/$defs/mass"}},"mass":{"$ref":"#/$defs/mass"},"count":{"type":"integer","minimum":1,"maximum":16},"intervalMs":{"type":"number","minimum":0,"maximum":1000}}},{"type":"object","additionalProperties":false,"required":["mode","complete","round","phase","startPlayers","place"],"properties":{"mode":{"const":"agario.battleroyale"},"complete":{"const":true},"round":{"$ref":"#/$defs/token"},"phase":{"enum":["start","playing","result","abort"]},"startPlayers":{"type":"integer","minimum":2,"maximum":10000},"place":{"type":"integer","minimum":0,"maximum":10000}}}]},
+    "transaction": {
+      "type": "object",
+      "required": ["kind", "generation", "seq", "at", "source", "session", "scope", "server", "connection", "epoch", "packet", "stream", "life", "owners", "complete", "spawnConfirmed", "time"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "transaction" },
+        "generation": { "$ref": "#/$defs/generation" }, "seq": { "$ref": "#/$defs/seq" }, "at": { "$ref": "#/$defs/time" },
+        "source": { "enum": ["world", "board", "competition"] },
+        "session": { "$ref": "#/$defs/token" },
+        "scope": { "type": "string", "maxLength": 160 },
+        "server": { "$ref": "#/$defs/token" },
+        "connection": { "type": "integer", "minimum": 0 },
+        "epoch": { "type": "integer", "minimum": 0 },
+        "packet": { "type": "integer", "minimum": 0 },
+        "stream": { "$ref": "#/$defs/token" }, "life": { "$ref": "#/$defs/token" },
+        "owners": { "$ref": "#/$defs/owners" },
+        "complete": { "type": "boolean" },
+        "spawnConfirmed": { "type": "boolean" },
+        "time": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["lo", "hi"], "additionalProperties": false, "properties": { "lo": { "$ref": "#/$defs/time" }, "hi": { "$ref": "#/$defs/time" } } }] },
+        "world": { "$ref": "#/$defs/world" },
+        "rank": { "$ref": "#/$defs/rank" },
+        "combat": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/combatEat" } },
+        "splitInteractions": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/splitInteraction" } },
+        "cooperativeMotion": {
+          "type": "object", "required": ["events", "alive", "donorLeaves"], "additionalProperties": false,
+          "properties": {
+            "events": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/cooperativeEvent" } },
+            "alive": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/token" } },
+            "donorLeaves": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/token" } }
+          }
+        },
+        "consumption": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/consumption" } },
+        "board": { "$ref": "#/$defs/board" },
+        "assistance": { "$ref": "#/$defs/assistance" },
+        "observed": { "$ref": "#/$defs/observed" },
+        "competition": { "$ref": "#/$defs/competition" }
+      }
+    },
+    "assistance": {
+      "description": "contract 1.8.0, assistance.none: unassistedSinceSpawn true only with complete true",
+      "oneOf": [
+        { "type": "object", "required": ["complete", "unassistedSinceSpawn"], "additionalProperties": false, "properties": { "complete": { "const": true }, "unassistedSinceSpawn": { "type": "boolean" } } },
+        { "type": "object", "required": ["complete", "unassistedSinceSpawn"], "additionalProperties": false, "properties": { "complete": { "const": false }, "unassistedSinceSpawn": { "const": false } } }
+      ]
+    },
+    "coord": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+    "cellType": { "enum": ["player", "virus", "ejected", "food", "other"] },
+    "ownerOrNull": { "oneOf": [{ "$ref": "#/$defs/token" }, { "type": "null" }] },
+    "observed": {
+      "type": "object",
+      "description": "contracts 1.3.0 and 1.4.0, the observe.* families (evidence.md \"observed\"): each family only when requested; a family the adapter could not send is absent (source, party) or empty only with its gap in incomplete",
+      "required": ["incomplete"],
+      "additionalProperties": false,
+      "properties": {
+        "incomplete": {
+          "type": "array", "maxItems": 16,
+          "items": { "type": "object", "required": ["family", "reason"], "additionalProperties": false,
+            "properties": {
+              "family": { "enum": ["observe.source", "observe.units", "observe.own-cells", "observe.cell-deltas", "observe.consumption", "observe.input", "observe.party", "observe.clan-ffa", "observe.dyinglight", "observe.strategy-local"] },
+              "reason": { "enum": ["unavailable", "overflow", "missing"] } } }
+        },
+        "source": {
+          "type": "object", "required": ["revision", "game", "protocol", "mode", "cellsMax", "features", "border"], "additionalProperties": false,
+          "properties": {
+            "revision": { "type": "integer", "minimum": 1 },
+            "game": { "type": "string", "maxLength": 64 }, "protocol": { "type": "string", "maxLength": 64 }, "mode": { "type": "string", "maxLength": 64 },
+            "cellsMax": { "type": "integer", "minimum": 0 },
+            "features": { "type": "array", "maxItems": 16, "items": { "type": "string", "maxLength": 64 } },
+            "border": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["minX", "minY", "maxX", "maxY"], "additionalProperties": false,
+              "properties": { "minX": { "$ref": "#/$defs/coord" }, "minY": { "$ref": "#/$defs/coord" }, "maxX": { "$ref": "#/$defs/coord" }, "maxY": { "$ref": "#/$defs/coord" } } }] }
+          }
+        },
+        "units": {
+          "type": "array", "maxItems": 64,
+          "items": { "type": "object", "required": ["life", "earning", "state", "input", "cells", "mass"], "additionalProperties": false,
+            "properties": {
+              "life": { "$ref": "#/$defs/token" }, "earning": { "type": "boolean" },
+              "state": { "enum": ["alive", "dead", "connecting", "reconnecting", "unknown"] },
+              "input": { "type": "boolean" }, "cells": { "type": "integer", "minimum": 0 }, "mass": { "$ref": "#/$defs/mass" } } }
+        },
+        "ownCells": {
+          "type": "array", "maxItems": 16,
+          "items": { "type": "object", "required": ["id", "x", "y", "r", "mass"], "additionalProperties": false,
+            "properties": { "id": { "$ref": "#/$defs/token" }, "x": { "$ref": "#/$defs/coord" }, "y": { "$ref": "#/$defs/coord" }, "r": { "$ref": "#/$defs/mass" }, "mass": { "$ref": "#/$defs/mass" } } }
+        },
+        "cells": {
+          "type": "array", "maxItems": 512,
+          "items": { "type": "object", "required": ["id", "change", "type", "owner"], "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/token" }, "change": { "enum": ["add", "update", "removed", "eaten"] }, "type": { "$ref": "#/$defs/cellType" },
+              "owner": { "$ref": "#/$defs/ownerOrNull" },
+              "x": { "$ref": "#/$defs/coord" }, "y": { "$ref": "#/$defs/coord" }, "r": { "$ref": "#/$defs/mass" }, "mass": { "$ref": "#/$defs/mass" } } }
+        },
+        "eats": {
+          "type": "array", "maxItems": 256,
+          "items": { "type": "object", "required": ["victim", "eater", "victimType", "eaterType", "victimOwner", "eaterOwner", "mass", "eaterMass"], "additionalProperties": false,
+            "properties": {
+              "victim": { "$ref": "#/$defs/token" }, "eater": { "$ref": "#/$defs/ownerOrNull" },
+              "victimType": { "$ref": "#/$defs/cellType" }, "eaterType": { "oneOf": [{ "$ref": "#/$defs/cellType" }, { "type": "null" }] },
+              "victimOwner": { "$ref": "#/$defs/ownerOrNull" }, "eaterOwner": { "$ref": "#/$defs/ownerOrNull" },
+              "mass": { "$ref": "#/$defs/mass" }, "eaterMass": { "oneOf": [{ "$ref": "#/$defs/mass" }, { "type": "null" }] },
+              "vx": { "$ref": "#/$defs/coord" }, "vy": { "$ref": "#/$defs/coord" }, "ex": { "$ref": "#/$defs/coord" }, "ey": { "$ref": "#/$defs/coord" } } }
+        },
+        "inputs": {
+          "type": "array", "maxItems": 32,
+          "items": { "type": "object", "required": ["action", "life", "t"], "additionalProperties": false,
+            "properties": { "action": { "enum": ["split", "eject", "aim"] }, "life": { "$ref": "#/$defs/token" }, "t": { "$ref": "#/$defs/time" }, "x": { "$ref": "#/$defs/coord" }, "y": { "$ref": "#/$defs/coord" }, "device": { "enum": ["touch", "mouse", "pen", "keyboard", "unknown"], "description": "observe.input revision 2 (contract 1.11.0)" } } }
+        },
+        "party": {
+          "type": "object", "required": ["mode", "token", "relayClaims", "membership"], "additionalProperties": false,
+          "properties": { "mode": { "type": "string", "maxLength": 64 }, "token": { "type": "boolean" }, "relayClaims": { "type": "integer", "minimum": 0 }, "membership": { "enum": ["claimed", "unknown"] } }
+        },
+        "dyingLight": {
+          "type": "object", "description": "contract 1.6.0, observe.dyinglight: the local scenery cycle of this committed update",
+          "required": ["active", "generation", "clockMs"], "additionalProperties": false,
+          "properties": { "active": { "type": "boolean" }, "generation": { "type": "integer", "minimum": 0 }, "clockMs": { "$ref": "#/$defs/time" } }
+        },
+        "localStrategy": {
+          "type": "object", "description": "contract 1.7.0, observe.strategy-local: sampled local Full Map coverage, voice readiness and outgoing audio energy",
+          "required": ["sampleAt", "mapReady", "voiceConnected", "audioActive"], "additionalProperties": false,
+          "properties": { "sampleAt": { "$ref": "#/$defs/time" }, "mapReady": { "type": "boolean" }, "voiceConnected": { "type": "boolean" }, "audioActive": { "type": "boolean" } }
+        },
+        "clanFfa": {
+          "type": "object", "description": "contract 1.4.0, observe.clan-ffa: relay-claimed same-room clan participants, exactly one of them the localParticipant",
+          "required": ["mode", "provenance", "scope", "localParticipant", "serial", "at", "intervalMs", "complete", "members"], "additionalProperties": false,
+          "properties": {
+            "mode": { "type": "string", "maxLength": 64 }, "provenance": { "enum": ["relay-claimed"] },
+            "scope": { "$ref": "#/$defs/token" }, "localParticipant": { "$ref": "#/$defs/token" },
+            "serial": { "type": "integer", "minimum": 1 }, "at": { "$ref": "#/$defs/time" },
+            "intervalMs": { "type": "number", "minimum": 0, "maximum": 2000 }, "complete": { "type": "boolean" },
+            "members": {
+              "type": "array", "maxItems": 32,
+              "items": { "type": "object", "required": ["participant", "life", "primary", "eligible", "alive", "mass", "ageMs", "rank", "rankAgeMs", "listed"], "additionalProperties": false,
+                "properties": {
+                  "participant": { "$ref": "#/$defs/token" }, "life": { "$ref": "#/$defs/token" },
+                  "primary": { "type": "boolean" }, "eligible": { "type": "boolean" }, "alive": { "type": "boolean" },
+                  "mass": { "type": "integer", "minimum": 0, "maximum": 1000000000 },
+                  "ageMs": { "type": "integer", "minimum": 0, "maximum": 86400000 },
+                  "rank": { "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 100 }, { "type": "null" }] },
+                  "rankAgeMs": { "type": "integer", "minimum": 0, "maximum": 86400000 },
+                  "listed": { "type": "integer", "minimum": 0, "maximum": 100 } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "pkg.skcol.moved": {
+    "en": "Skin collections are part of the player profiles now: {0} of your kept skins became profiles.",
+    "el": "Οι συλλογές skin είναι πλέον μέρος των προφίλ παίκτη: {0} από τα skin σου έγιναν προφίλ.",
+    "es": "Las colecciones de skins ahora son parte de los perfiles: {0} de tus skins guardadas son ahora perfiles.",
+    "bg": "Колекциите със скинове вече са част от профилите: {0} от запазените ти скинове станаха профили.",
+    "fr": "Les collections de skins font maintenant partie des profils : {0} de tes skins gardés sont devenus des profils.",
+    "ar": "أصبحت مجموعات السكنات جزءًا من ملفات اللاعب: {0} من سكناتك المحفوظة أصبحت ملفات.",
+    "zh": "造型收藏已併入玩家設定檔：你保存的 {0} 個造型已成為設定檔。",
+    "ru": "Коллекции скинов теперь часть профилей игрока: {0} сохранённых скинов стали профилями.",
+    "de": "Skin-Sammlungen sind jetzt Teil der Spielerprofile: {0} deiner gespeicherten Skins sind jetzt Profile.",
+    "tr": "Skin koleksiyonları artık oyuncu profillerinin parçası: kayıtlı {0} skin profil oldu.",
+    "pl": "Kolekcje skinów są teraz częścią profili gracza: {0} zapisanych skinów stało się profilami.",
+    "nl": "Skincollecties zijn nu deel van de spelersprofielen: {0} van je bewaarde skins zijn nu profielen.",
+    "pt": "As coleções de skins agora fazem parte dos perfis: {0} das tuas skins guardadas viraram perfis.",
+    "id": "Koleksi skin sekarang jadi bagian profil pemain: {0} skin simpananmu kini jadi profil.",
+    "ja": "スキンコレクションはプレイヤープロフィールに統合されました：保存していた {0} 個のスキンがプロフィールになりました。",
+    "it": "Le collezioni di skin ora fanno parte dei profili: {0} delle tue skin salvate sono diventate profili."
+  },
+  "pkg.skcol.movedHidden": {
+    "en": "Skin collections are part of the player profiles now: {0} of your kept skins became profiles, {1} of them beyond the profile count (raise Number of profiles in Settings to see them).",
+    "el": "Οι συλλογές skin είναι πλέον μέρος των προφίλ παίκτη: {0} από τα skin σου έγιναν προφίλ, {1} πέρα από τον αριθμό προφίλ (αύξησε τον Αριθμό προφίλ στις Ρυθμίσεις για να τα δεις).",
+    "es": "Las colecciones de skins ahora son parte de los perfiles: {0} de tus skins guardadas son ahora perfiles, {1} más allá del número de perfiles (sube el Número de perfiles en Ajustes para verlas).",
+    "bg": "Колекциите със скинове вече са част от профилите: {0} от запазените ти скинове станаха профили, {1} над броя профили (увеличи Брой профили в Настройки, за да ги видиш).",
+    "fr": "Les collections de skins font maintenant partie des profils : {0} de tes skins gardés sont devenus des profils, dont {1} au-delà du nombre de profils (augmente le Nombre de profils dans les Paramètres pour les voir).",
+    "ar": "أصبحت مجموعات السكنات جزءًا من ملفات اللاعب: {0} من سكناتك أصبحت ملفات، منها {1} فوق عدد الملفات (ارفع عدد الملفات في الإعدادات لرؤيتها).",
+    "zh": "造型收藏已併入玩家設定檔：你保存的 {0} 個造型已成為設定檔，其中 {1} 個超出設定檔數量（在設定中提高設定檔數量即可看到）。",
+    "ru": "Коллекции скинов теперь часть профилей игрока: {0} сохранённых скинов стали профилями, {1} из них сверх числа профилей (увеличьте Количество профилей в Настройках, чтобы их увидеть).",
+    "de": "Skin-Sammlungen sind jetzt Teil der Spielerprofile: {0} deiner gespeicherten Skins sind jetzt Profile, {1} davon über der Profilanzahl (erhöhe die Anzahl der Profile in den Einstellungen, um sie zu sehen).",
+    "tr": "Skin koleksiyonları artık oyuncu profillerinin parçası: kayıtlı {0} skin profil oldu, {1} tanesi profil sayısının üstünde (görmek için Ayarlar’da profil sayısını artır).",
+    "pl": "Kolekcje skinów są teraz częścią profili gracza: {0} zapisanych skinów stało się profilami, {1} ponad liczbę profili (zwiększ Liczbę profili w Ustawieniach, aby je zobaczyć).",
+    "nl": "Skincollecties zijn nu deel van de spelersprofielen: {0} van je bewaarde skins zijn nu profielen, {1} boven het aantal profielen (verhoog het Aantal profielen in Instellingen om ze te zien).",
+    "pt": "As coleções de skins agora fazem parte dos perfis: {0} das tuas skins guardadas viraram perfis, {1} além do número de perfis (aumenta o Número de perfis nas Definições para as ver).",
+    "id": "Koleksi skin sekarang jadi bagian profil pemain: {0} skin simpananmu kini jadi profil, {1} di atas jumlah profil (naikkan Jumlah profil di Pengaturan untuk melihatnya).",
+    "ja": "スキンコレクションはプレイヤープロフィールに統合されました：保存していた {0} 個のスキンがプロフィールになり、うち {1} 個はプロフィール数を超えています（設定でプロフィール数を増やすと表示されます）。",
+    "it": "Le collezioni di skin ora fanno parte dei profili: {0} delle tue skin salvate sono diventate profili, {1} oltre il numero di profili (aumenta il Numero di profili nelle Impostazioni per vederle)."
+  }
+}

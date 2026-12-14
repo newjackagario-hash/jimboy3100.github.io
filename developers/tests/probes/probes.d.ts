@@ -1,0 +1,245 @@
+/* Declarations for browser verification probes (developers/tsconfig.probes.json only).
+ * All types here avoid `any` and `Function`. */
+
+interface LmEventMap {
+    _probe: LmEventBase & { v?: number };
+}
+
+interface minimapCell {
+    x: number;
+    y: number;
+    color?: string;
+    name?: string;
+    size?: number;
+}
+
+/* engine/core/world/cell-model.js: the jelly collision index (LmConnection.quadtree) */
+type LmJellyCollisionIndex = { some(box: LmJellyBox, test: (item: LmJellyPoint | null | undefined) => unknown): boolean };
+/* engine/core/world/cell-model.js: the jelly point class (LmConnection._lmJellyPointType) */
+interface LmJellyViewConstructor { new (): object; }
+
+/* the cell fields the probes read (engine/core/world/cell-model.js declares them all; LmCell, core.d.ts,
+ * has no other key) */
+interface ogarbasicassembly {
+    [key: string]: unknown;
+    x: number;
+    y: number;
+    targetX: number;
+    targetY: number;
+    color: string;
+}
+
+interface LmLabelTextContext {
+    [key: string]: unknown;
+}
+
+interface LmProbeAnalyticsCore {
+    encodeCell(x: number, y: number): string;
+}
+
+interface LmProbeAnalytics {
+    paint?: (...args: unknown[]) => void;
+    open?: unknown;
+    core: LmProbeAnalyticsCore;
+}
+
+interface LmProbeBotsWorkerSocket {
+    readyState: number;
+    onmessage: ((ev: { data: ArrayBuffer }) => void) | null;
+    _worker?: unknown;
+    send(data: ArrayBufferLike): void;
+    close(): void;
+}
+
+interface LmProbeDirectorBookmarkInput {
+    name: string;
+    x: unknown;
+    y: unknown;
+    zoom?: number;
+}
+
+/* window.LMDirector is LmDirectorApi (developers/types/modules.d.ts); the controls its UI adds, which
+ * the probe calls once the window has run */
+interface LmDirectorApi {
+    open(): void;
+    close(): void;
+    disable(): void;
+    bookmarks(): unknown[];
+    addBookmark(entry: LmProbeDirectorBookmarkInput): number;
+    isAuto(): boolean;
+    status(): unknown;
+    setBroadcast(on: boolean): void;
+    /* a copy of the settings: the probe reads the fields its controls write */
+    config(): { followMs: number; bcName: boolean; easing: string; hide: { bell: boolean } };
+    watchlist(): string[];
+    removeWatch(nick: string): boolean;
+}
+
+interface LmProbeDeathRecapTest {
+    reset(): void;
+    sample(t: number, mass: number, cells: number, killer: string): void;
+    event(type: string, t: number, mass?: number, killer?: string | null, peak?: number): void;
+    feed?: unknown;
+}
+
+interface LmProbeVideoSkinState {
+    video: HTMLVideoElement;
+    nicks: Set<string>;
+    pending?: boolean;
+    lastDraw: number;
+}
+
+interface LmProbeVideoSkinsApi {
+    state(url: string): LmProbeVideoSkinState | undefined;
+    tick(): void;
+    size(): number;
+}
+
+interface LmProbeThemeWorkshop {
+    open?(): void;
+    previewing(): boolean;
+    list(): Array<{ id: string; src?: string }>;
+    exportPackage(id: string): { format: string; theme: Record<string, unknown> } | null;
+    importText(text: string): void;
+    preview(data: { theme: Record<string, unknown> }, reason: string, ms?: number): void;
+    keep(): void;
+    revert(): void;
+}
+
+/* window.LMPractice is LmPractice (developers/types/public-api.d.ts); the probe reads a running session's state */
+interface LmPractice {
+    state(): { tick: number; on: boolean; humanCells: number; ejects: number; errors: number };
+}
+
+interface LmProbeReplayStudioStore {
+    put(meta: Record<string, unknown>, data: Record<string, unknown>): Promise<{ id: string }>;
+    list(): Promise<Array<{ id: string; key?: string }>>;
+    get(id: string): Promise<{ data?: { buf: ArrayBuffer } }>;
+    remove(id: string): Promise<void>;
+}
+
+/* window.LMReplayStudio is LmReplayStudioApi (developers/types/modules.d.ts); the members its page part
+ * adds that the probe reads once run is there */
+interface LmReplayStudioApi {
+    state(): { key: string; n: number; marks: number };
+    store: LmProbeReplayStudioStore;
+}
+
+interface LmProbeMobileLayoutEntry {
+    cx: number;
+    cy: number;
+    s: number;
+    hide?: boolean;
+}
+
+interface LmProbeMobileLayoutSide {
+    controls: Record<string, LmProbeMobileLayoutEntry>;
+}
+
+interface LmProbeMobileEditorApi {
+    close?: (save: boolean) => void;
+    reload?: () => void;
+    store(): { current: Record<string, LmProbeMobileLayoutSide | null>; named: Record<string, unknown> };
+    saveNamed(name: string): string;
+    CONTROLS?: Array<{ id: string }>;
+}
+
+interface Window {
+    __lmInput?: (payload: string) => void;
+    __lmInputDone?: ((id: string) => void) | null;
+    _lmMatchHistoryRefreshOpen?: () => void;
+    _lmRoomOpen?: () => void;
+    LMBotsWorkerSocket?: new (url: string) => LmProbeBotsWorkerSocket;
+    LMCommandCentre?: unknown;
+    LMMyThemes?: unknown;
+    LMPerf?: unknown;
+    LM_THEME_SCHEMA?: Record<string, readonly number[]>;
+    BeforeReplay?: unknown;
+    loadReplayFromWeb?: unknown;
+    connectionBots?: { connect: (...args: unknown[]) => void };
+    languagemod?: string | null;
+    setcanvasbgname?: () => void;
+    lmShowStopwatch?: unknown;
+    videoSkinPlayer: Record<string, HTMLVideoElement>;
+    videoSkinSweeper: number | null | undefined;
+}
+
+declare var ogarbasicassembly: {
+    new (...args: unknown[]): ogarbasicassembly;
+    prototype: ogarbasicassembly;
+};
+declare var Settings: {
+    setMenu?: () => void;
+    setHudScale?: () => void;
+    setHudCorners?: () => void;
+    setTheme?: () => void;
+    setMenuMainColor?: () => void;
+    [key: string]: unknown;
+};
+declare var legendmod6: {
+    setHotkey(k: string, cmd: string): void;
+    showAllKeys(): void;
+    refreshHotkeysMenu(): void;
+    loadHotkeys(): void;
+    keysText(cmd: string): string;
+};
+declare var drawRender: {
+    canvas?: HTMLCanvasElement;
+    gl?: unknown;
+    camX: number;
+    camY: number;
+    scale: number;
+    dpr?: number;
+    canvasWidth: number;
+    canvasHeight: number;
+    ctx?: CanvasRenderingContext2D;
+    backgroundCanvas?: HTMLCanvasElement;
+    gridCanvas?: HTMLCanvasElement;
+    glCanvas?: HTMLCanvasElement;
+    overlayCanvas?: HTMLCanvasElement;
+    _renderLayerZ?: unknown;
+    renderFrame(): void;
+    setView?: (...args: unknown[]) => unknown;
+    drawGhostCells?: (...args: unknown[]) => unknown;
+    drawViewport?: (c: unknown, text: string, a: number, b: number, cc: number, d: number) => unknown;
+    preDrawPellet?: () => void;
+};
+declare var profiles: LmPlayerProfile[];
+declare var LM_THEME_DEFAULTS: {
+    gameBrightness: number;
+    gameSaturation: number;
+    hudRoundedCorners: boolean;
+    [key: string]: unknown;
+};
+declare var textLanguage: {
+    showMass: string;
+    [key: string]: unknown;
+};
+declare var SpectConstructor: new (opts?: LmSpectOptions) => Spect;
+declare var LMAnalytics: LmProbeAnalytics;
+declare var LMDirector: LmDirectorApi;
+/* developers/types/public-api.d.ts */
+declare var LMLab: LmLab;
+declare var LMPlugins: LmPlugins;
+declare var LMEvents: LmEvents;
+declare var LMThemeWorkshop: LmProbeThemeWorkshop;
+declare var LM_THEME_SCHEMA: Record<string, readonly number[]>;
+declare var RecordedProtocolArenas: string[];
+declare var _lmUsGate: (slot: number, src: string, quiet?: boolean) => boolean;
+declare var _lmVideoSkins: LmProbeVideoSkinsApi;
+declare var _lmShowLanguageChooser: (() => void) | undefined;
+declare var _lmFirstLanguageChooser: (() => void) | undefined;
+declare var isMobile: boolean;
+declare var themePresets: Record<string, Record<string, unknown>>;
+declare var themeMenus: Record<string, Record<string, unknown>>;
+declare var changeModLanguage: (save?: boolean) => void;
+declare var lmApplyLanguagePack: (() => void) | undefined;
+declare var lmSkinsShown: (() => boolean) | undefined;
+declare var lmServerViewSize: ((scale: number) => [number, number]) | undefined;
+declare function lmSettingValue(k: string, v: unknown): unknown;
+declare function lmThemeValue(k: string, v: unknown): unknown;
+declare var ogario: { hudScale?: number };
+declare function checkVideos(url: string, nick: string): void;
+declare function lmSetMbUnit(n: number): void;
+declare function lmUnitCellId(id: number, slot: number): number;
+declare function lmMbSlotOf(sp: unknown): number;

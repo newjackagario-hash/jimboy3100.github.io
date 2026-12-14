@@ -1,0 +1,1931 @@
+// @ts-check
+/* map-settings.js — defaultmapsettings, LM_SETTINGS_SCHEMA, settings I/O, i18n labels, FB friend index.
+ * Extracted from LMexpress/engine/ogario.v4.js (L24325-L25280).
+ */
+/** @type {LmSettingsValues} */
+var defaultmapsettings: LmSettingsValues = {
+    /* copy of renderBackend !== 'canvas' for scripts and older versions (lmFoldLegacySettings writes
+     * it from the choice: setting it changes nothing); a save of an older version folds it once */
+    webgl2Acceleration: true,
+    /* cameraSpeed, commanderDelay, limLB, limTP, soundSplit and isAlphaChanged were removed:
+     * nothing read them and no menu showed them. Old saves and imports that still have them
+     * are fine: loadSettings and importSettings skip keys that are not listed here. The same for
+     * spawnSpecialEffects, unlockedFPS, rotateMap, textStroke and mouseInvert: no switch and no
+     * effect any more (the settings test fails for a setting nothing uses). */
+    /* copy of cellPhysicsMode === 'jelly' for scripts and older versions (lmFoldCellPhysics writes it
+     * from the choice; setting it selects Jelly or, from Jelly, Classic) */
+    jellyPhisycs: true,
+    menuSounds: false,
+    /* the cell look (Settings > Animation "Cell physics", #126): classic (round bodies), jelly (Jelly
+     * physics, cell-jelly.js) or liquid (Liquid physics, world-state.js); one at a time */
+    cellPhysicsMode: 'jelly',
+    /* Accessory physics (#208): Shop accessories swing with their cell's motion, with any cell physics
+     * (cell-model.js lmAccessoryFrame; visual only); on by default (owner 2026-12-13; an older save gets it
+     * on once: lmFoldAccessoryOn); off: drawn as before */
+    accessoryPhysics: true,
+    _accPhysOn: true,             /* no switch: the save had the one-time Accessory physics step (lmFoldAccessoryOn); a save or export without it is from before */
+    /* 3D Graphics (#222 Legend 3D): cells drawn as rolling, lit spheres by the PixiJS WebGL2 renderer
+     * (render-pixi-cells.js _lm3dPrep; visual only); off: drawn as before */
+    graphics3d: false,
+    virusSound: false,
+    virusFeedSound: false,
+    onlineStatus: true,
+    potionsDrinker: true,
+    /* any login (agar.io Facebook/Google, Expanding Land Discord/Google/Facebook): brew an obtained potion as soon as no slot is brewing
+     * (economy/potions.js newPotion / autobrew; opcode 122, free: only starts the slot's timer) */
+    autobrewing: false,
+    /* #236 item 5 (opt-in): open a ready potion when all three slots are full (uses up that potion; a new
+     * one still drops only when a game gives one) and use a free skip-brew token the wallet lists (uses up
+     * that token; never a coin-priced skip), P1 (economy/potions.js _lmPotionAuto) and each logged-in
+     * Multibox account (world/economy-handlers.js lmUnitEcoStep) */
+    autoOpenFullPotions: false,
+    autoSkipBrewTokens: false,
+    quickResp: true,
+    autoResp: false,
+    deathParticles: true,         /* particle burst when a cell is eaten */
+    eatPulse: true,               /* brief size pulse on the eater cell */
+    clanTrophyReports: false,     /* #221 opt-in: on a tracked day requiring observe.clan-ffa (January 6, Clan Warfare), send this player's Clan Warfare report to the clan room of the Agile relay (core/clan-ffa.js); its switch is in Settings > Gameplay > Team and clan (published with the day, #223) */
+    animatedRainbowColor: false,
+    autoZoom: false,
+    highDPI: true,                /* backing store at the screen's pixel ratio, at most 2x (resizeCanvas); off: CSS pixels, stretched (soft edges at 125-150 % scaling). The Battery saver preset turns it off; phones use the ratio either way */
+    _hiDpiOn: true,               /* no switch: the save had the one-time High DPI step (lmFoldHiDpiOn); a save or export without it is from before */
+    glAntialias: true,            /* WebGL anti-aliasing (MSAA); read when the GPU context is created */
+    pixiRenderer: true,           /* copy of renderBackend !== 'webgl' for scripts and older versions (lmFoldLegacySettings) */
+    renderBackend: 'auto',        /* the renderer (Settings > Animation "Renderer"; lmRenderBackendPref): auto (PixiJS), webgl, webgpu (not offered in the menu), canvas */
+    fpsLimit: 0,                  /* frames per second cap (0 = off): less heat/battery on laptops and phones */
+    reducedMotion: true,          /* no death screen shake, death particles or Expanding Land entrance spin */
+    autoHideNames: true,
+    autoHideMass: true,
+    autoHideFood: false,
+    autoHideFoodOnZoom: false,
+    noNames: false,
+    optimizedNames: true,
+    hideMyName: false,
+    hideTeammatesNames: false,
+    showMass: true,
+    showChat: true,
+    showChatMyOwn: false,
+    oneColoredSpectator: false,
+    multiBoxShadow: false,
+    /* "Inactive players": what a multibox player you do not control does (lmMbInactiveMode):
+     * 'move' keeps running in the direction of its last aim (the offset from its moving centre,
+     * so it never stops), 'target' goes to the map point it last aimed at while you controlled it
+     * and stays there, 'stay' holds where it is. It replaces the switches multiKeepMoving and
+     * mbFreeze (lmFoldMbInactive). */
+    mbInactive: 'move',
+    /* "Follow views" (#137 gap 2): where Full Map is refused (Teams, Battle Royale, a crowded server)
+     * each own living player gets 0 (off), 1 or 4 free spectators centred on it (LM._lmFollowSync) */
+    spectFollowViews: 0,
+    middleMultiView: false,
+    middleMultiViewWhenClose: true,
+    /* the most Multibox players (P1 included) Add Player may open: 2, P1 + P2, as shipped; a
+     * saved value (an old 3 as well) is the player's own and is kept as it is */
+    multiboxAmount: 2,
+    mbSwitchAfterDeath: true,
+    mbAutoRespawn: false,
+    cameraSmoothLerp: true,
+    mbSkipCameraScroll: false,
+    /* an arrow at the screen edge toward each of your other multibox players off the screen, in its
+     * slot colour (modules/hudhelpers.js, lmMbOffscreen); with mbOffscreenDistance also how far */
+    mbOffscreenArrows: true,
+    mbOffscreenDistance: false,
+    centerWeightCamera: false,    /* camera target = mass-weighted centre of the own cells (like Delta) */
+    mergeTimer: false,            /* seconds until each own cell can merge, under the cell (LMexpress/engine/mergetimer.js) */
+    shortMass: true,              /* copy of massFormat === 2 for scripts and older versions (lmFoldLegacySettings) */
+    cellContours: false,
+    cellStrokePlayer: false,
+    virMassShots: true,
+    virMassType: 2,
+    hideMyMass: false,
+    hideEnemiesMass: false,
+    vanillaSkins: true,
+    ownVanillaSkin: true,
+    customSkins: true,
+    noSkins: false,
+    noColors: false,              /* Issue #9: added so the checkbox persists via setSettings/loadSettings */
+    videoSkins: true,
+    gifSkins: true,
+    videoDestorted: false,
+    videoSkinsMusic2: true,
+    videoOthersSkinSoundLevelproportion: true,
+    imgurProxy: false,            /* i.imgur.com skins and chat pictures through wsrv.nl first (Imgur is blocked in some countries, e.g. the UK); off: no skin goes to a third party */
+    myTransparentSkin: false,
+    myCustomColor: true,
+    transparentCells: false,
+    transparentViruses: true,
+    transparentSkins: false,
+    showGrid: true,
+    showBgSectors: false,
+    showCustomMapBg: true,
+    customBgSectorsSymbol: '',
+    showMapBorders: true,
+    showGhostCells: false,
+    ghostCellsNames: true,
+    /* showGhostCellsInfo (their nick and skin, a switch of its own) is gone: ghost cells always
+     * show who they are (saved values of it are skipped on load) */
+    showCellShadows: false,
+    /* deathParticles and eatPulse live in defaultmapsettings (the gameplay
+     * settings object); removed here to avoid confusion – the theme copy
+     * was never read by game logic and could diverge from the actual value. */
+    /* Scan Trick has no settings: its key (hk-scanTrick) always works with a fixed
+     * distance and 16 directions while LMB is held (saved values of scanTrick,
+     * scanTrickRounded, scanTrickOnlyWhileLMB, scanTrickDirections and both
+     * distances are skipped on load like any unknown key). */
+    /* scanTrickStatus and lineSplitStatus (a switch for each status line) are gone: the line
+     * shows by itself while the technique is in use (saved values of them are skipped on load) */
+    /* Line split (hk-lineSplit): splits per press (2-4; 3 = x8, 4 = x16) and ms the aim stays
+     * locked after the last split. The time between its splits is the split macros' one
+     * (macroSplitDelay) and its aim line always shows while the aim is locked: saved
+     * lineSplitDelay and lineSplitGuide values are skipped on load like any unknown key. */
+    lineSplitCount: 3,
+    lineSplitHold: 1000,
+
+    stickyCell: false,
+    gamepadDeadzone: 0.2, /* stick dead zone (0.05-0.5); 0.2 was the fixed value before */
+    /* Gamepad window (LMexpress/modules/gamepad-ui.js); the button map and profiles are in localStorage 'lmGamepad' */
+    gamepadMoveRange: 0.45, /* stick at full tilt = this part of the smaller screen side (0.15-1) */
+    gamepadMoveCurve: 1, /* stick response curve (0.5-3), 1 = linear */
+    gamepadZoomSens: 1, /* right stick zoom speed multiplier (0.2-4) */
+    gamepadTrigger: 0.5, /* LT/RT count as pressed from this pull (0.1-0.95) */
+    gamepadInvertX: false, /* left stick left/right inverted */
+    gamepadInvertY: false, /* left stick up/down inverted */
+    gamepadInvertZoom: false, /* right stick zoom direction inverted */
+    gamepadVibrate: false, /* rumble on split and death where the pad supports it */
+    /* gamepadEnabled (support is always on) and touchControls (always enabled for touchscreens) are gone: saved values are skipped on load */
+    //showPartyBots: false,
+    showMiniMap: true,
+    showMiniMapGrid: false,
+    showMiniMapGuides: true,
+    showExtraMiniMapGuides: true,
+    showMiniMapGhostCells: true,
+    showMiniMapTrail: false,      /* last ~60 s of the own path on the minimap */
+    showMiniMapViews: false,      /* the server view of each connection on the minimap, faint */
+    showMiniMapDrawings: true,    /* the teammates' minimap drawings (Agile command 15) */
+    oneColoredTeammates: false,
+    //optimizedFood: true,
+    rainbowFood: true,
+    oppColors: true,
+    oppRings: true,
+    virColors: false,
+    splitRange: true,
+    mbMultiSplitRange: true,
+    qdsplitRange: true, //Sonia2
+    sdsplitRange: false, //Sonia2
+    tripleSplitRange: false,      /* rings at 3*size+760 around enemies that can triple-split onto you */
+    hudMoveDir: false,            /* HUD helpers (LMexpress/modules/hudhelpers.js): arrow toward the real movement */
+    hudMergeSound: false,         /* short sound when two own cells can merge (agar.io estimate) */
+    hudRelativeMass: false,       /* other players' mass as a ratio to your biggest cell */
+    hudEdgeTeammates: false,      /* screen-edge arrows toward teammates */
+    hudEdgeThreats: false,        /* screen-edge arrows toward big cells that just left the screen */
+    massFormat: 2,                /* mass text: 1 exact, 2 12.3k from 1000 (was Short mass), 3 auto; 0 of older versions = Short mass */
+    virusesRange: false,
+    namesStroke: true,
+    fitLongNames: false,
+    massStroke: true,
+    bubbleCursorTracker: false,
+    bubbleInd: false,
+    cursorTracking: false,
+    mbMultiCursorTracking: false,
+    spawnWaveEffect: true,
+    fakeDetector: true,
+    settingsAutoSync: true,
+    FBTracking: true,
+    //ingameSpectator2: false,
+    //fullSpectator2: false,	
+    teammatesInd: false,
+    mouseSplit: false,
+    mouseFeed: false,
+    mouseWheelClick: false,
+    mouseCommand4: false,
+    mouseCommand5: false,
+    disableChat: false,
+    coloredNicks: false,
+    hideChat: false,
+    chatSounds: true,
+    voiceMicrophone: false,
+    voiceSpeaker: true,
+    voiceShowSpeaking: true,
+    chatEmoticons: true,
+    showChatBox: false,
+    showChatTranslation: false,
+    hidecountry: false,
+    showChatImages: true,
+    showChatVideos: true,
+    showTop5: true,
+    /* Settings > HUD (#203; the Tools tab buttons before): the shortcut row on the minimap band (an older
+     * save takes the old button's stored choice once, lmFoldShortcutsRow), and the global HUD override
+     * (off hides the HUD boxes, each keeps its own setting: app-visibility.js setShowEverything) */
+    showShortcuts: true,
+    showEverything: true,
+    showTargeting: true,
+    showLbData: true,
+    showLbSectors: true,
+    showLbTotal: true,
+    showLbBots: true,
+    lbRightAlign: true,
+    lbHideBots: false,
+    lbPassToast: false,           /* small toast "#3 (passed nick)" when you climb the leaderboard */
+    showTime: false,
+    timeHudTemplate: '',
+    showDevConsole: false,        /* developer console: render time by the FPS, profiler box, packet log (Settings > Stats) */
+    //normalLb: true,
+    centeredLb: true,
+    tweenMaxEffect: false,
+    top5skins: true,
+    massUpdateInterval: 0,
+    showStats: true,
+    showStatsMass: true,
+    showStatsESTE: false,
+    showStatsEMTE: false,
+    showStatsMTE: false,
+    showStatsTTE: false,
+    showStatsPTE: false,
+    showStatsSTE: false,
+    showStatsN16: true,
+    showStatsWorldSize: true,
+    showStatsDecayInfo: true,
+    showStatsFPS: true,
+    showStatsPING: true,
+    showStatsScore: false,
+    showStatsAlive: false,        /* stats HUD: time alive in this life */
+    mergeRings: true,             /* merge progress rings on own cells (shown before this setting existed) */
+    mentionNotify: false,         /* desktop notification for chat mentions while the tab is hidden */
+    chatShowId: false,            /* chat: dim #id before the nick (relay player id) */
+    rainbowMapBorders: false,     /* map border colour cycles through the rainbow */
+    hudBlur: 0,                   /* frosted-glass blur behind HUD panels, px (0 = off) */
+    /* timeFormat (clock format) is gone: the clock always shows the browser's date and time; saved values are skipped on load */
+    showStatsPPS: true,
+    showStatsFrameTime: false,    /* the stats line shows the frame time (16.7 ms) in place of the FPS (FPS: 60) */
+    showStatsServerHz: true,
+
+    blockPopups: false,
+    /* the Game Over card with everything known about the life that ended: the stats, who ate you,
+     * the mass graph and the last 20 s (LMexpress/modules/deathrecap.js). massGraph, showKiller and
+     * deathRecap were a switch per part; they are gone (saved values of them are skipped on load). */
+    gameOverStats: true,
+    /* the Coach toast after each recorded game (its score and a tip, LMexpress/modules/analytics.js); off by
+     * default, the Coach view in the Replays window works either way */
+    coachToast: false,
+    /* personalBests is gone: the all-time personal bests are always kept (localStorage) and shown on the
+     * Game Over card, so a saved value of the old switch is skipped on load */
+    /* matchHistory, analytics and recordReplays are gone: every game is recorded with its stats (the
+     * replay, match history, Dashboard and Heatmaps in the Replays window; only the latest game's
+     * replay stays in memory, window._lmRecKeepLatest); saved values are skipped on load */
+    streamMode: false,
+    hideSkinUrl: false,
+    showQuickMenu: true,
+    showQuickBots: false,
+    showSkinsPanel: true,
+    hideUserForms: false,
+    animation: 120,
+    macroFeeding: 80,
+    macroSplitDelay: 40,          /* ms between the splits of double/triple/16 split macros */
+    macroPopSplitDelay: 200,      /* ms between the two splits of pop split */
+    /* reverseTrick (an unfinished reverse-split aid, no switch since 2020) is gone: a saved "on" took the
+     * left and right button on the game with nothing to turn it off, so saved values are skipped on load */
+    //hideSizes: 0,
+    dominationRate: 4 / 3,
+    dominatedRate: 3 / 4,
+    profileNumber: 15,
+    ////
+    suckAnimation: true,
+    virusSpikes: true,
+    virusGlow: false,
+    borderGlow: false,
+    ////
+    //'zoomSpeedValue: .87,
+    zoomSpeedValue2: -0.13,
+    /* zoomSmooth ("Zoom glide speed") is gone: the zoom always glides as originally, a saved value is skipped on load */
+    videoSkinSoundLevel: 1,
+    leaderboardlimit: 20,
+    teamboardlimit: 20,
+    messageSound: 'https://www.legendmod.ml/LMexpress/assets/sounds/notification_01.mp3',
+    //                commandSound: 'https://www.legendmod.ml/LMexpress/assets/sounds/notification_02.mp3'
+    commandSound: 'https://www.legendmod.ml/LMexpress/assets/sounds/chat-message.mp3',
+    virusSoundurl: 'https://www.legendmod.ml/LMexpress/assets/sounds/sound-gunshot.mp3',
+    notificationCentre: false,    /* bell + list of the last toasts (LMexpress/modules/notifications.js) */
+    x16Sound: false,              /* sound when the own cells reach 16 pieces */
+    non16Sound: false,            /* sound when they merge back below 16 */
+    agarToolTeam: false,          /* AgarTool players with my tag as teammates: team list, minimap, chat (LMexpress/modules/agartool.js) */
+    /* Settings > Sounds volumes, 0..1: the sound's own volume x master; 1 = unchanged */
+    volMaster: 1,
+    volChat: 1,                   /* chat message sound */
+    volCommands: 1,               /* command sound */
+    volGameplay: 1,               /* virus shot, 16 pieces, virus pop / eat, merge ready */
+    volNotifications: 1,          /* any other sound (scripts: application.playSound, LMNotifications.play) */
+    audioDucking: false,          /* chat / alert sound lowers the video skins for a moment */
+    audioProfile: 'classic',      /* classic: legacy stereo X pan; spatial: 2D distance + bounded polyphony; immersive: HRTF 3D pan */
+    audioPack: 'classic',         /* synthesized cue styling: classic, competitive, minimal, retro, dyinglight (keeps custom URLs) */
+    audioListener: 'camera',      /* listener origin in spatial/immersive modes: displayed camera vs active multibox unit */
+    audioMono: false,             /* accessibility: center spatial audio and avoid HRTF widening */
+    splitMergeSound: false,       /* confirmed own cell split and merge cues */
+    eatKillSound: false,          /* confirmed eat/kill and visible virus cues */
+    massMilestoneSound: false,    /* chimes when crossing major mass milestones */
+    teammatePingSound: false,     /* directional cue for incoming teammate tactical commands */
+    directionalTeamAlerts: true,  /* team alert sounds (commands, tactical pings) come from the teammate's side of the screen */
+    playerSwapSound: false,       /* cue when Multibox switches the controlled player */
+    mobileVibration: true,        /* physical vibration on supported mobile browsers only */
+    //
+    leftClick: 'hk-macroFeed',
+    rightClick: 'hk-split',
+    middleClick: 'hk-multiboxswap',
+    mouse4Click: 'hk-doubleSplit',
+    mouse5Click: 'hk-split16',
+    /* accessibility (LMexpress/modules/accessibility.js); 1 / false = unchanged */
+    a11yTextScale: 1,             /* menu text size */
+    a11yHudTextScale: 1,          /* HUD text size, on top of hudScale */
+    /* the Dying Light expansion (LMexpress/utils/dyinglight.js, its banner in the Tools tab); no menu switch.
+     * It replaces the old stored flag dyinglight1load (moved once by LMexpress.js) */
+    dyingLight: false,
+    /* its controls under the banner while it is on: how much happens (competitive: a fixed scene,
+     * no surprises), the level of its own sounds (times the Gameplay channel), the 10 minute day and
+     * night scenes, the rare scares (a shadow at the edge of the screen) */
+    dyingLightIntensity: 'immersive',
+    dyingLightVolume: 1,
+    dyingLightCycle: true,
+    dyingLightScares: true,
+    /* OBS statistics output (LMexpress/modules/obs-stats.js, its panel opens from the link at the end of
+     * Settings > Stats): only what its capture window shows and how. No setting starts it (only its
+     * Start button), so an import, profile, preset or cloud sync never opens or feeds a window */
+    obsStatsFields: 'mass,rank,cells,time',
+    obsStatsLayout: 'row',
+    obsStatsBg: 'green',
+    obsStatsFontSize: 32,
+    obsStatsOther: false,
+    //
+    FacebookIDs: ''
+};
+/* The shipped gameplay defaults, frozen before anything loads or changes a setting: the
+ * schema that stored and imported settings are checked against. (Comparing with
+ * defaultmapsettings itself compared with whatever had been loaded into it.) */
+/** @type {Readonly<LmSettingsValues>} */
+var LM_SETTINGS_DEFAULTS: Readonly<LmSettingsValues> = Object.freeze(Object.assign({}, defaultmapsettings));
+/* The schema of the gameplay settings: one entry per setting of defaultmapsettings, its one
+ * definition next to the default.
+ *   owner      the feature that owns the setting (its Settings section, or the module)
+ *   consumers  the files that use it at runtime (file name without .js; a path from LMexpress/
+ *              where two files share a name); developers/tests/settings.js fails for a setting
+ *              nothing uses, a listed file that no longer uses it, a file that reads it
+ *              (defaultmapsettings.x) without being listed, and a setting read but not listed here
+ *   range      [min, max, step] (step 0 = any value in the range) of a number setting
+ *   choices    the valid values of a setting that is one of a list
+ *   from       old keys folded into it once on load and import (lmFoldLegacySettings and the
+ *              other folds below; dyinglight1load: LMexpress.js; the old mouse switches:
+ *              hotkeys-setup.js migrateMouseControls)
+ *   alias      a copy kept for scripts and older versions that follows that setting
+ * range and choices are the one rule for loading, importing, profiles, the Theme Workshop, the
+ * cloud download and the sliders (application.addSliderBox builds its range from it), so a value
+ * the slider cannot show (fps limit -1, mass format 1.7) never reaches the game. Ranges and steps
+ * are those of the menu sliders (the gamepad ones: LMexpress/modules/gamepad-ui.js). Every number
+ * setting has a range or choices. */
+/** @type {Readonly<Record<LmSettingKey, LmSettingRule>>} */
+var LM_SETTINGS_SCHEMA: Readonly<Record<LmSettingKey, LmSettingRule>> = Object.freeze({
+    webgl2Acceleration: { owner: 'graphics', alias: 'renderBackend', consumers: ['render-backend-pref'] },
+    jellyPhisycs: { owner: 'graphics', alias: 'cellPhysicsMode', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-el-map', 'render-pixi-cells', 'render-scene-gate', 'render-pixi-skin-gpu', 'render-pixi-shape-pack', 'render-pixi-label-atlas', 'map-settings', 'cell-model'] },
+    menuSounds: { owner: 'sounds', consumers: ['app-audio', 'app-ui-bindings'] },
+    cellPhysicsMode: { owner: 'graphics', choices: ['classic', 'jelly', 'liquid'], from: ['jellyPhisycs'], consumers: ['app-menu', 'app-menu-build', 'map-settings', 'setting-writer', 'auto-join', 'render-2d-pixi-removed', 'render-el-map', 'render-pixi-cells', 'render-pixi-label-atlas', 'render-pixi-shape-pack', 'render-pixi-skin-gpu', 'render-scene-gate', 'cell-model', 'mergetimer'] },
+    accessoryPhysics: { owner: 'effects', consumers: ['cell-model', 'app-menu-build', 'map-settings'] },
+    _accPhysOn: { owner: 'effects', consumers: ['map-settings'] },
+    graphics3d: { owner: 'graphics', consumers: ['render-pixi-cells', 'render-pixi-init', 'app-menu-build', 'mergetimer'] },
+    virusSound: { owner: 'sounds', from: ['virusPopSound', 'virusEatSound'], consumers: ['app-core', 'app-menu-build', 'render-pixi-cell-pack', 'map-settings', 'cell-labels', 'agar-world-updates'] },
+    virusFeedSound: { owner: 'sounds', consumers: ['app-audio', 'render-pixi-cell-pack', 'cell-labels'] },
+    onlineStatus: { owner: 'helpers', consumers: ['app-menu', 'app-theme-apply'] },
+    potionsDrinker: { owner: 'mass', consumers: ['runtime-globals'] },
+    autobrewing: { owner: 'mass', consumers: ['app-menu', 'potions', 'economy-handlers'] },
+    autoOpenFullPotions: { owner: 'mass', consumers: ['app-menu', 'potions', 'economy-handlers'] },
+    autoSkipBrewTokens: { owner: 'mass', consumers: ['app-menu', 'potions', 'economy-handlers'] },
+    quickResp: { owner: 'respawn', consumers: ['app-respawn', 'gamepad', 'hotkeysCommand', 'LMmobile'] },
+    autoResp: { owner: 'respawn', consumers: ['app-menu-visibility', 'app-respawn', 'app-menu', 'app-life-events', 'mb-players', 'spect', 'unit-spawn', 'ws-spawn', 'packet-dispatcher', 'own-cell-lifecycle', 'hotkeysCommand', 'auto-join', 'proto-arena'] },
+    deathParticles: { owner: 'effects', consumers: ['render-pixi-deathfx'] },
+    eatPulse: { owner: 'effects', consumers: ['map-settings', 'render-pixi-deathfx', 'agar-world-updates'] },
+    clanTrophyReports: { owner: 'daily trophies (challenges/core/live-game, clan-ffa)', consumers: ['live-game'] },
+    animatedRainbowColor: { owner: 'cells', consumers: ['app-visual-controls', 'app-menu', 'app-menu-build', 'map-settings'] },
+    autoZoom: { owner: 'camera', consumers: ['app-visibility', 'render-frame', 'world-state'] },
+    highDPI: { owner: 'graphics', consumers: ['app-menu', 'app-minimap', 'render-scene-gate', 'map-settings'] },
+    _hiDpiOn: { owner: 'graphics', consumers: ['map-settings'] },
+    glAntialias: { owner: 'graphics', consumers: ['app-menu', 'render-pixi-init', 'map-settings', 'render-backend-pref'] },
+    pixiRenderer: { owner: 'graphics', alias: 'renderBackend', consumers: ['render-backend-pref'] },
+    /* one choice for the renderer (owner decision D7, #74 PX-09); webgpu stays out of the menu until
+     * WebGPU measurably wins, the page address (?renderer=webgpu) or an import can still ask for it */
+    renderBackend: { owner: 'graphics', choices: ['auto', 'webgl', 'webgpu', 'canvas'], from: ['pixiRenderer', 'webgl2Acceleration'], consumers: ['render-backend-pref'] },
+    fpsLimit: { owner: 'graphics', range: [0, 240, 10], consumers: ['map-settings', 'render-2d-overlays'] },
+    reducedMotion: { owner: 'expanding land', consumers: ['app-menu-build', 'render-frame-layers', 'render-pixi-deathfx', 'smalltools', 'standby-server', 'utils/dyinglight'] },
+    autoHideNames: { owner: 'names', consumers: ['render-frame', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    autoHideMass: { owner: 'mass', consumers: ['app-menu-build', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    autoHideFood: { owner: 'food', consumers: ['app-menu', 'app-play-controls', 'app-play-entry', 'render-2d-borders-food'] },
+    autoHideFoodOnZoom: { owner: 'food', consumers: ['render-2d-borders-food'] },
+    noNames: { owner: 'names', consumers: ['app-visibility', 'app-menu-panels', 'app-menu-build', 'render-frame', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    optimizedNames: { owner: 'names', consumers: ['render-frame', 'cell-labels'] },
+    hideMyName: { owner: 'names', consumers: ['render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    hideTeammatesNames: { owner: 'names', consumers: ['app-menu-build', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    showMass: { owner: 'mass', consumers: ['app-visibility', 'app-menu-panels', 'app-menu-build', 'render-2d-pixi-removed', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels', 'hotkeysCommand'] },
+    showChat: { owner: 'chat', consumers: ['app-menu-build', 'frame-step', 'render-scene-gate', 'cell-labels'] },
+    showChatMyOwn: { owner: 'chat', consumers: ['frame-step'] },
+    oneColoredSpectator: { owner: 'multibox', consumers: ['runtime-globals'] },
+    multiBoxShadow: { owner: 'multibox', consumers: ['app-menu', 'app-ui-bindings', 'app-profiles', 'app-skin-upload', 'runtime-globals', 'render-2d-pixi-removed', 'cell-model'] },
+    mbInactive: { owner: 'multibox', choices: ['target', 'move', 'stay'], from: ['multiKeepMoving', 'mbFreeze'], consumers: ['app-menu-build', 'map-settings'] },
+    spectFollowViews: { owner: 'multibox', choices: [0, 1, 4], consumers: ['app-menu-build', 'spect-controller'] },
+    middleMultiView: { owner: 'multibox', consumers: ['render-frame', 'hotkeysCommand'] },
+    middleMultiViewWhenClose: { owner: 'multibox', consumers: ['app-menu-build', 'render-frame'] },
+    /* how many players Add Player may open, the main one included (lmMbCapacity); it opens no
+     * connection itself, so a saved or imported value never does either */
+    multiboxAmount: { owner: 'multibox', range: [2, 6, 1], consumers: ['app-menu', 'mb-players'] },
+    mbSwitchAfterDeath: { owner: 'multibox', consumers: ['app-menu-build', 'app-life-events', 'mb-players', 'private-world-updates'] },
+    mbAutoRespawn: { owner: 'multibox', consumers: ['app-respawn', 'app-menu', 'app-menu-build', 'app-life-events', 'mb-players', 'spect', 'unit-spawn', 'ws-spawn'] },
+    cameraSmoothLerp: { owner: 'multibox', consumers: ['app-menu-build', 'render-frame'] },
+    mbSkipCameraScroll: { owner: 'multibox', consumers: ['render-frame'] },
+    mbOffscreenArrows: { owner: 'multibox', consumers: ['hudhelpers'] },
+    mbOffscreenDistance: { owner: 'multibox', consumers: ['hudhelpers'] },
+    centerWeightCamera: { owner: 'camera', consumers: ['render-frame'] },
+    mergeTimer: { owner: 'merge timer (engine/mergetimer)', from: ['optimizedMass'], consumers: ['anti', 'render-2d-guides', 'render-frame-layers', 'render-scene-gate', 'map-settings', 'cell-model', 'cell-labels', 'mergetimer'] },
+    shortMass: { owner: 'mass', alias: 'massFormat', consumers: ['app-menu', 'render-frame', 'render-pixi-label-atlas', 'map-settings', 'cell-labels', 'agar-world-updates', 'private-world-updates', 'senpa', 'spect', 'director', 'hudhelpers'] },
+    cellContours: { owner: 'cells', consumers: ['render-2d-pixi-removed', 'render-pixi-cell-pack', 'render-scene-gate', 'render-pixi-cells', 'cell-model'] },
+    cellStrokePlayer: { owner: 'cells', consumers: ['mb-camera-hud', 'render-scene-gate', 'render-pixi-cells', 'render-pixi-fx'] },
+    virMassShots: { owner: 'mass', alias: 'virMassType', consumers: ['app-menu', 'render-frame', 'render-pixi-label-atlas', 'cell-labels', 'map-settings', 'agar-world-updates', 'private-world-updates', 'senpa', 'spect'] },
+    virMassType: { owner: 'mass', choices: [0, 1, 2, 3], consumers: ['app-menu', 'app-menu-build', 'cell-labels', 'cell-model', 'render-pixi-label-atlas'] },
+    hideMyMass: { owner: 'mass', consumers: ['app-menu-build', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    hideEnemiesMass: { owner: 'mass', consumers: ['app-menu-build', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
+    vanillaSkins: { owner: 'skins', consumers: ['app-visibility', 'app-visual-controls', 'app-menu', 'app-profile-identity', 'app-menu-build', 'app-skin-lookup', 'runtime-globals', 'gui-context-chat'] },
+    ownVanillaSkin: { owner: 'skins', consumers: ['app-menu-build', 'app-life-events', 'app-profile-identity', 'app-skin-lookup', 'runtime-globals'] },
+    customSkins: { owner: 'skins', consumers: ['app-visibility', 'app-menu-build', 'app-skin-lookup', 'runtime-globals', 'render-2d-pixi-removed', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels', 'auto-join'] },
+    noSkins: { owner: 'skins', consumers: ['app-visibility', 'app-menu-build', 'app-ui-bindings', 'app-menu-panels'] },
+    noColors: { owner: 'cells', consumers: ['app-core', 'app-menu-build', 'runtime-globals'] },
+    gifSkins: { owner: 'skins', consumers: ['render-pixi-cell-pack', 'map-settings'] },
+    videoSkins: { owner: 'skins', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-pixi-cell-pack', 'render-pixi-skin-gpu', 'render-frame', 'map-settings', 'cell-model', 'dom-setup', 'auto-join'] },
+    videoDestorted: { owner: 'skins', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-pixi-skin-gpu', 'cell-model'] },
+    videoSkinsMusic2: { owner: 'skins', consumers: ['app-menu-build', 'render-frame', 'video-skins'] },
+    videoOthersSkinSoundLevelproportion: { owner: 'skins', consumers: ['app-menu-build', 'video-skins'] },
+    imgurProxy: { owner: 'skins', consumers: ['skinresolver', 'app-chat-upload'] },
+    myTransparentSkin: { owner: 'cells', consumers: ['render-pixi-cell-pack', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model'] },
+    myCustomColor: { owner: 'cells', consumers: ['app-menu', 'runtime-globals', 'agar-world-updates', 'own-cell-lifecycle', 'spect'] },
+    transparentCells: { owner: 'cells', consumers: ['render-pixi-cell-pack', 'render-scene-gate', 'render-pixi-cells', 'cell-model'] },
+    transparentViruses: { owner: 'cells', consumers: ['render-pixi-cell-pack', 'render-pixi-cells', 'cell-model'] },
+    transparentSkins: { owner: 'cells', consumers: ['render-pixi-cell-pack', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model'] },
+    showGrid: { owner: 'map', consumers: ['app-visibility', 'render-frame', 'render-pixi-land-pack', 'hotkeysCommand', 'hudeditor-ui'] },
+    showBgSectors: { owner: 'map', consumers: ['app-visibility', 'render-frame', 'render-pixi-land-pack', 'map-settings', 'hotkeysCommand', 'auto-join'] },
+    showCustomMapBg: { owner: 'map', consumers: ['app-visibility', 'render-frame-layers', 'render-2d-map'] },
+    customBgSectorsSymbol: { owner: 'map', type: 'string', consumers: ['render-2d-borders-food', 'render-pixi-land-pack'] },
+    showMapBorders: { owner: 'map', consumers: ['app-menu-build', 'render-frame', 'render-pixi-land-pack', 'auto-join'] },
+    showGhostCells: { owner: 'helpers', consumers: ['app-visibility', 'map-settings', 'render-2d-overlays', 'auto-join'] },
+    ghostCellsNames: { owner: 'helpers', consumers: ['render-2d-overlays'] },
+    showCellShadows: { owner: 'cells', consumers: ['render-2d-pixi-removed', 'render-scene-gate', 'render-pixi-cells', 'cell-model'] },
+    /* a single split is just the split key: a saved 1 is read as 2 */
+    lineSplitCount: { owner: 'line split', range: [2, 4, 1], consumers: ['aim-controller'] },
+    lineSplitHold: { owner: 'line split', range: [0, 3000, 100], consumers: ['aim-controller'] },
+    stickyCell: { owner: 'hotkeys', consumers: ['app-menu', 'hotkeys-setup', 'input-handlers', 'render-2d-guides', 'render-scene-gate'] },
+    gamepadDeadzone: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', range: [0.05, 0.5, 0.01], consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadMoveRange: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', range: [0.15, 1, 0.01], consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadMoveCurve: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', range: [0.5, 3, 0.1], consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadZoomSens: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', range: [0.2, 4, 0.1], consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadTrigger: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', range: [0.1, 0.95, 0.05], consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadInvertX: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadInvertY: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadInvertZoom: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', consumers: ['gamepad', 'gamepad-ui'] },
+    gamepadVibrate: { owner: 'gamepad (engine/gamepad, modules/gamepad-ui)', consumers: ['gamepad', 'gamepad-ui'] },
+    showMiniMap: { owner: 'minimap', consumers: ['app-visibility', 'app-menu', 'app-menu-build', 'app-skin-upload', 'hotkeysCommand'] },
+    showMiniMapGrid: { owner: 'minimap', consumers: ['app-menu', 'app-minimap', 'render-2d-borders-food'] },
+    showMiniMapGuides: { owner: 'minimap', consumers: ['app-visibility', 'app-menu-build', 'app-minimap', 'hotkeysCommand'] },
+    showExtraMiniMapGuides: { owner: 'minimap', consumers: ['app-menu-build', 'app-minimap', 'auto-join'] },
+    showMiniMapGhostCells: { owner: 'minimap', consumers: ['app-menu-build', 'app-minimap', 'auto-join'] },
+    showMiniMapTrail: { owner: 'minimap', consumers: ['app-menu', 'app-minimap', 'app-menu-build', 'app-skin-upload'] },
+    showMiniMapViews: { owner: 'minimap', consumers: ['app-menu-build', 'app-minimap'] },
+    showMiniMapDrawings: { owner: 'minimap', consumers: ['app-menu-build', 'app-minimap'] },
+    oneColoredTeammates: { owner: 'minimap', consumers: ['app-menu-build', 'gui-context-chat'] },
+    rainbowFood: { owner: 'food', consumers: ['render-2d-borders-food', 'render-pixi-land-pack', 'spect', 'auto-join'] },
+    oppColors: { owner: 'helpers', consumers: ['app-visibility', 'app-menu-build', 'app-minimap', 'render-2d-pixi-removed', 'render-scene-gate', 'player-metrics', 'auto-join'] },
+    oppRings: { owner: 'helpers', consumers: ['app-visibility', 'app-menu-build', 'app-minimap', 'render-2d-pixi-removed', 'render-2d-guides', 'render-scene-gate', 'player-metrics', 'auto-join'] },
+    virColors: { owner: 'helpers', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-pixi-cell-pack', 'cell-model', 'auto-join'] },
+    splitRange: { owner: 'helpers', consumers: ['app-visibility', 'app-menu-build', 'app-minimap', 'render-2d-guides', 'player-metrics', 'auto-join'] },
+    mbMultiSplitRange: { owner: 'helpers', consumers: ['render-2d-guides'] },
+    qdsplitRange: { owner: 'helpers', consumers: ['render-2d-rings', 'cell-model'] },
+    sdsplitRange: { owner: 'helpers', consumers: ['render-2d-rings'] },
+    tripleSplitRange: { owner: 'helpers', consumers: ['render-2d-guides', 'player-metrics'] },
+    hudMoveDir: { owner: 'hud helpers (modules/hudhelpers)', consumers: ['hudhelpers'] },
+    hudMergeSound: { owner: 'hud helpers (modules/hudhelpers)', consumers: ['app-menu-build', 'app-audio', 'hudhelpers', 'mergetimer'] },
+    hudRelativeMass: { owner: 'hud helpers (modules/hudhelpers)', consumers: ['app-menu-build', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-labels', 'hudhelpers'] },
+    hudEdgeTeammates: { owner: 'hud helpers (modules/hudhelpers)', consumers: ['hudhelpers'] },
+    hudEdgeThreats: { owner: 'hud helpers (modules/hudhelpers)', consumers: ['hudhelpers'] },
+    /* 0 ("as Short mass") of older versions is folded before the check (lmFoldLegacySettings) */
+    massFormat: { owner: 'mass', range: [1, 3, 1], from: ['shortMass'], consumers: ['app-menu', 'app-minimap', 'app-menu-build', 'render-scene-gate', 'render-pixi-label-atlas', 'map-settings', 'cell-labels', 'match-results', 'hudhelpers', 'setting-writer'] },
+    virusesRange: { owner: 'helpers', consumers: ['app-menu-build', 'render-frame', 'agar-world-updates', 'private-world-updates', 'senpa', 'spect', 'auto-join'] },
+    namesStroke: { owner: 'names', consumers: ['render-2d-overlays', 'render-frame', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-labels'] },
+    fitLongNames: { owner: 'names', consumers: ['render-pixi-label-atlas', 'render-2d-overlays', 'cell-labels'] },
+    massStroke: { owner: 'mass', consumers: ['render-frame', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-labels'] },
+    bubbleCursorTracker: { owner: 'helpers', consumers: ['app-menu', 'render-2d-guides', 'render-frame-layers', 'map-settings'] },
+    bubbleInd: { owner: 'helpers', consumers: ['app-menu-build', 'render-2d-guides'] },
+    cursorTracking: { owner: 'helpers', from: ['bubbleCursorTracker'], consumers: ['app-menu', 'render-2d-guides', 'render-frame-layers', 'map-settings'] },
+    mbMultiCursorTracking: { owner: 'helpers', consumers: ['render-2d-guides'] },
+    spawnWaveEffect: { owner: 'helpers', consumers: ['render-el-map'] },
+    fakeDetector: { owner: 'helpers', consumers: ['leaderboard'] },
+    settingsAutoSync: { owner: 'settings', consumers: ['settings-io', 'app-menu', 'settings-sync-frame'] },
+    FBTracking: { owner: 'helpers', consumers: ['render-2d-pixi-removed', 'render-2d-guides', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels', 'leaderboard'] },
+    teammatesInd: { owner: 'helpers', consumers: ['app-visibility', 'app-menu-build', 'render-2d-pixi-removed', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'auto-join'] },
+    mouseSplit: { owner: 'hotkeys (old mouse switches, read once)', consumers: ['hotkeys-setup'] },
+    mouseFeed: { owner: 'hotkeys (old mouse switches, read once)', consumers: ['hotkeys-setup'] },
+    mouseWheelClick: { owner: 'hotkeys (old mouse switches, read once)', consumers: ['hotkeys-setup'] },
+    mouseCommand4: { owner: 'hotkeys (old mouse switches, read once)', consumers: ['hotkeys-setup'] },
+    mouseCommand5: { owner: 'hotkeys (old mouse switches, read once)', consumers: ['hotkeys-setup'] },
+    disableChat: { owner: 'chat', consumers: ['app-chat-upload', 'app-chat-state', 'app-menu', 'packet-dispatcher'] },
+    coloredNicks: { owner: 'chat', consumers: ['app-chat-upload'] },
+    hideChat: { owner: 'chat', consumers: ['app-chat-upload', 'app-chat-state', 'app-menu', 'hotkeysCommand'] },
+    chatSounds: { owner: 'chat', consumers: ['app-chat-upload', 'app-menu', 'app-ui-bindings', 'app-audio', 'map-settings', 'auto-join'] },
+    voiceMicrophone: { owner: 'team voice', consumers: ['voice-room'] },
+    voiceSpeaker: { owner: 'team voice', consumers: ['voice-room'] },
+    voiceShowSpeaking: { owner: 'team voice', consumers: ['voice-room', 'frame-step', 'app-hud'] },
+    chatEmoticons: { owner: 'chat', consumers: ['app-chat-upload'] },
+    showChatBox: { owner: 'chat', consumers: ['app-chat-upload', 'app-chat-state', 'app-menu'] },
+    showChatTranslation: { owner: 'chat translation (modules/i18n/chat-translation)', consumers: ['chat-translation'] },
+    hidecountry: { owner: 'chat', consumers: ['app-menu-build', 'snez-relay'] },
+    showChatImages: { owner: 'chat', consumers: ['app-chat-upload', 'app-menu-build', 'auto-join'] },
+    showChatVideos: { owner: 'chat', consumers: ['app-chat-upload', 'app-menu-build', 'auto-join'] },
+    showTop5: { owner: 'hud', consumers: ['app-hud', 'app-visibility', 'app-menu', 'app-menu-build', 'hotkeysCommand'] },
+    showShortcuts: { owner: 'hud', consumers: ['app-visibility', 'app-menu', 'app-settings-storage', 'boot-state', 'server-search'] },
+    showEverything: { owner: 'hud', consumers: ['app-visibility', 'app-menu', 'chat-embeds', 'server-search'] },
+    showTargeting: { owner: 'hud', consumers: ['app-hud', 'app-visibility', 'app-menu', 'app-menu-build', 'app-ui-bindings', 'app-targeting'] },
+    showLbData: { owner: 'hud', consumers: ['app-menu-build', 'leaderboard'] },
+    showLbSectors: { owner: 'hud', consumers: ['leaderboard'] },
+    showLbTotal: { owner: 'hud', consumers: ['leaderboard'] },
+    showLbBots: { owner: 'hud', consumers: ['leaderboard'] },
+    lbRightAlign: { owner: 'hud', consumers: ['app-menu-panels'] },
+    lbHideBots: { owner: 'hud', consumers: ['leaderboard'] },
+    lbPassToast: { owner: 'hud', consumers: ['leaderboard'] },
+    showTime: { owner: 'stats', consumers: ['app-hud', 'app-visibility', 'app-menu', 'app-menu-build', 'app-skin-upload', 'hotkeysCommand', 'dom-setup'] },
+    timeHudTemplate: { owner: 'stats', choices: ['', '%H:%i:%s', '%Y-%m-%d %H:%i:%s', '%d.%m.%Y, %H:%i:%s', '%m/%d/%Y %h:%i:%s %A', '%d/%m/%Y %h:%i:%s %A'], consumers: ['app-hud', 'app-menu'] },
+    showDevConsole: { owner: 'stats', consumers: ['app-hud', 'app-menu-build', 'proto-account', 'profiler'] },
+    centeredLb: { owner: 'hud', consumers: ['app-visual-controls', 'app-menu'] },
+    tweenMaxEffect: { owner: 'hud', consumers: ['app-visual-controls', 'app-menu', 'app-menu-build'] },
+    top5skins: { owner: 'hud', consumers: ['app-hud', 'app-menu-build', 'auto-join'] },
+    massUpdateInterval: { owner: 'mass', range: [0, 700, 25], consumers: ['cell-labels', 'render-pixi-label-atlas'] },
+    showStats: { owner: 'stats', consumers: ['app-hud', 'app-visibility', 'app-menu', 'app-menu-build', 'hotkeysCommand', 'admin', 'LMmobile'] },
+    showStatsMass: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsESTE: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsEMTE: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsMTE: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsTTE: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsPTE: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsSTE: { owner: 'stats', consumers: ['app-hud', 'app-menu-build', 'app-minimap'] },
+    showStatsN16: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsWorldSize: { owner: 'expanding land', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsDecayInfo: { owner: 'expanding land', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsFPS: { owner: 'stats', consumers: ['app-hud', 'app-menu-build', 'utils/dyinglight'] },
+    showStatsPING: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsScore: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsAlive: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    mergeRings: { owner: 'merge', consumers: ['render-2d-guides', 'render-frame-layers', 'map-settings', 'mergetimer'] },
+    mentionNotify: { owner: 'chat', consumers: ['app-chat-upload', 'app-menu'] },
+    chatShowId: { owner: 'chat', consumers: ['app-chat-upload'] },
+    rainbowMapBorders: { owner: 'map', consumers: ['app-menu-build', 'private-rooms'] },
+    hudBlur: { owner: 'hud', range: [0, 8, 1], consumers: ['app-hud', 'map-settings'] },
+    showStatsPPS: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsFrameTime: { owner: 'stats', consumers: ['app-hud', 'app-menu-build'] },
+    showStatsServerHz: { owner: 'expanding land', consumers: ['app-hud', 'app-menu-build'] },
+    blockPopups: { owner: 'extras', consumers: ['app-visual-controls', 'app-menu', 'app-ui-bindings'] },
+    gameOverStats: { owner: 'death recap (modules/deathrecap)', consumers: ['app-respawn', 'app-menu', 'core-init', 'proto-arena', 'deathrecap'] },
+    coachToast: { owner: 'coach (modules/analytics)', consumers: ['analytics'] },
+    /* the one Streamer Mode's state (#195, owner decision 2026-12-12): LM.ui.streamer saves and shows it */
+    streamMode: { owner: 'Streamer Mode (modules/ui/mini-scripts)', consumers: ['mini-scripts', 'app-menu', 'app-menu-build', 'snez-relay', 'utils/dyinglight'] },
+    hideSkinUrl: { owner: 'stream mode', consumers: ['app-menu', 'app-ui-bindings', 'app-menu-panels', 'snez-relay'] },
+    showQuickMenu: { owner: 'menu', consumers: ['app-menu', 'app-menu-panels'] },
+    showQuickBots: { owner: 'menu', consumers: ['app-menu', 'app-menu-panels', 'gui-context-chat'] },
+    showSkinsPanel: { owner: 'menu', consumers: ['app-menu', 'app-ui-bindings', 'app-play-controls'] },
+    hideUserForms: { owner: 'menu', consumers: ['app-menu'] },
+    animation: { owner: 'graphics', range: [5, 200, 1], consumers: ['app-ui-bindings', 'cell-motion', 'mb-twins'] },
+    macroFeeding: { owner: 'macros', range: [1, 160, 1], consumers: ['app-input-actions'] },
+    macroSplitDelay: { owner: 'macros', range: [20, 120, 1], consumers: ['history-badges'] },
+    macroPopSplitDelay: { owner: 'macros', range: [100, 400, 10], consumers: ['history-badges'] },
+    /* no menu control: the size ratio that makes a cell edible (4/3) and its inverse */
+    dominationRate: { owner: 'helpers', range: [1, 4, 0], consumers: ['player-metrics', 'runtime-globals'] },
+    dominatedRate: { owner: 'helpers', range: [0.25, 1, 0], consumers: ['player-metrics', 'runtime-globals'] },
+    profileNumber: { owner: 'profiles', range: [10, 54, 1], consumers: ['app-menu', 'app-profiles'] },
+    suckAnimation: { owner: 'graphics', consumers: ['app-menu-build', 'map-settings', 'cell-motion'] },
+    virusSpikes: { owner: 'mass', consumers: ['render-2d-pixi-removed', 'render-pixi-cell-pack', 'render-pixi-cells', 'cell-model'] },
+    virusGlow: { owner: 'cells', consumers: ['map-settings', 'render-2d-pixi-removed', 'render-pixi-cell-pack', 'render-pixi-cells', 'render-scene-gate', 'cell-model', 'auto-join'] },
+    borderGlow: { owner: 'map', consumers: ['render-2d-borders-food', 'render-pixi-land-pack', 'render-frame', 'map-settings', 'auto-join'] },
+    zoomSpeedValue2: { owner: 'camera', range: [-0.9, 0.9, 0.01], consumers: ['world-init'] },
+    videoSkinSoundLevel: { owner: 'skins', range: [0, 1, 0.01], from: ['volVideo'], consumers: ['app-menu-build', 'map-settings', 'video-skins'] },
+    leaderboardlimit: { owner: 'leaderboard', range: [10, 30, 5], consumers: ['leaderboard'] },
+    teamboardlimit: { owner: 'leaderboard', range: [5, 40, 5], consumers: ['app-hud'] },
+    messageSound: { owner: 'sounds', consumers: ['app-chat-upload', 'app-core', 'app-menu', 'app-audio', 'themeworkshop', 'LanguagePackHandler'] },
+    commandSound: { owner: 'sounds', consumers: ['app-chat-upload', 'app-core', 'app-menu', 'app-audio', 'themeworkshop', 'LanguagePackHandler'] },
+    virusSoundurl: { owner: 'sounds', consumers: ['app-core', 'app-menu', 'app-menu-build', 'app-audio', 'render-pixi-cell-pack', 'cell-labels', 'agar-world-updates', 'themeworkshop', 'LanguagePackHandler'] },
+    notificationCentre: { owner: 'notifications (modules/notifications)', consumers: ['notifications'] },
+    x16Sound: { owner: 'sounds', consumers: ['app-menu', 'app-audio', 'mb-camera-hud'] },
+    non16Sound: { owner: 'sounds', consumers: ['app-menu', 'app-audio', 'mb-camera-hud'] },
+    agarToolTeam: { owner: 'agartool (modules/agartool)', consumers: ['agartool'] },
+    volMaster: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['notifications', 'utils/dyinglight', 'video-skins'] },
+    volChat: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-menu-build', 'app-audio', 'notifications'] },
+    volCommands: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-menu-build', 'app-audio', 'notifications'] },
+    volGameplay: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-audio', 'notifications', 'utils/dyinglight'] },
+    volNotifications: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-audio', 'notifications'] },
+    audioDucking: { owner: 'sounds', consumers: ['notifications'] },
+    audioProfile: { owner: 'sounds', choices: ['classic', 'spatial', 'immersive'], consumers: ['app-audio'] },
+    audioPack: { owner: 'sounds', choices: ['classic', 'competitive', 'minimal', 'retro', 'dyinglight'], consumers: ['app-audio'] },
+    audioListener: { owner: 'sounds', choices: ['camera', 'unit'], consumers: ['app-audio'] },
+    audioMono: { owner: 'sounds', consumers: ['app-audio'] },
+    splitMergeSound: { owner: 'sounds', consumers: ['agar-world-updates', 'player-metrics'] },
+    eatKillSound: { owner: 'sounds', consumers: ['agar-world-updates'] },
+    massMilestoneSound: { owner: 'sounds', consumers: ['player-metrics'] },
+    teammatePingSound: { owner: 'sounds', consumers: ['app-chat-upload', 'app-ppv7'] },
+    directionalTeamAlerts: { owner: 'sounds', consumers: ['app-audio'] },
+    mobileVibration: { owner: 'sounds', consumers: ['LMmobile'] },
+    playerSwapSound: { owner: 'sounds', consumers: ['app-audio'] },
+    leftClick: { owner: 'hotkeys (mouse buttons)', from: ['mouseSplit'], consumers: ['hotkeys-setup'] },
+    rightClick: { owner: 'hotkeys (mouse buttons)', from: ['mouseFeed'], consumers: ['hotkeys-setup'] },
+    middleClick: { owner: 'hotkeys (mouse buttons)', from: ['mouseWheelClick'], consumers: ['hotkeys-setup'] },
+    mouse4Click: { owner: 'hotkeys (mouse buttons)', from: ['mouseCommand4'], consumers: ['hotkeys-setup'] },
+    mouse5Click: { owner: 'hotkeys (mouse buttons)', from: ['mouseCommand5'], consumers: ['hotkeys-setup'] },
+    a11yTextScale: { owner: 'accessibility (modules/accessibility)', range: [1, 1.6, 0.05], consumers: ['accessibility'] },
+    a11yHudTextScale: { owner: 'accessibility (modules/accessibility)', range: [1, 1.6, 0.05], consumers: ['app-theme-controls', 'accessibility'] },
+    dyingLight: { owner: 'dying light (modules/dyinglight)', from: ['dyinglight1load'], consumers: ['modules/dyinglight/dyinglight', 'utils/dyinglight'] },
+    dyingLightIntensity: { owner: 'dying light (modules/dyinglight)', choices: ['competitive', 'immersive', 'nightmare'], consumers: ['modules/dyinglight/dyinglight', 'utils/dyinglight'] },
+    dyingLightVolume: { owner: 'dying light (modules/dyinglight)', range: [0, 1, 0.05], consumers: ['modules/dyinglight/dyinglight', 'utils/dyinglight'] },
+    dyingLightCycle: { owner: 'dying light (modules/dyinglight)', consumers: ['runtime-globals', 'modules/dyinglight/dyinglight', 'utils/dyinglight'] },
+    dyingLightScares: { owner: 'dying light (modules/dyinglight)', consumers: ['modules/dyinglight/dyinglight', 'utils/dyinglight'] },
+    /* the field list is checked by obs-stats.js itself (known fields only, each once) */
+    obsStatsFields: { owner: 'OBS statistics output (modules/obs-stats)', consumers: ['obs-stats'] },
+    obsStatsLayout: { owner: 'OBS statistics output (modules/obs-stats)', choices: ['row', 'stack', 'minimal'], consumers: ['obs-stats'] },
+    obsStatsBg: { owner: 'OBS statistics output (modules/obs-stats)', choices: ['green', 'magenta', 'black', 'theme'], consumers: ['obs-stats'] },
+    obsStatsFontSize: { owner: 'OBS statistics output (modules/obs-stats)', range: [12, 96, 1], consumers: ['obs-stats'] },
+    obsStatsOther: { owner: 'OBS statistics output (modules/obs-stats)', consumers: ['obs-stats'] },
+    FacebookIDs: { owner: 'social (Facebook friends)', consumers: ['app-core', 'app-targeting', 'ws-actions', 'smalltools'] }
+});
+/* the number of decimals of a step or bound (0.05 -> 2), to drop float noise after snapping */
+/** @param {number} x @returns {number} */
+function lmSchemaDecimals(x: number): number {
+    var s = String(x), e = s.indexOf('e-');
+    if (e >= 0) return parseInt(s.slice(e + 2), 10) || 0;
+    var d = s.indexOf('.');
+    return d < 0 ? 0 : s.length - d - 1;
+}
+/* A number put on its range and step the way an <input type=range> shows it: clamped,
+ * then the nearest step counted from min (never above the last step inside max). */
+/** @param {readonly [number, number, number]} r [min, max, step] @param {number} n @returns {number} */
+function lmSchemaFit(r: readonly [number, number, number], n: number): number {
+    var min = r[0], max = r[1], step = r[2];
+    if (n < min) n = min;
+    if (n > max) n = max;
+    if (!(step > 0)) return n;
+    var dec = Math.max(lmSchemaDecimals(step), lmSchemaDecimals(min));
+    var last = Math.floor((max - min) / step + 1e-9);
+    var q = Math.min(last, Math.max(0, Math.round((n - min) / step)));
+    return Number((min + q * step).toFixed(dec));
+}
+/** @param {unknown} value @returns {boolean | undefined} */
+function lmSchemaBoolean(value: unknown): boolean | undefined {
+    if (typeof value === 'boolean') return value;
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return undefined;
+}
+/** @param {unknown} value @returns {number | undefined} */
+function lmSchemaNumber(value: unknown): number | undefined {
+    var n = typeof value === 'number' ? value : (typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN);
+    return Number.isFinite(n) ? n : undefined;
+}
+/* A stored/imported value for a gameplay setting, made to fit the setting, or undefined
+ * when it cannot be used (the default stays). "true"/"false" and numeric strings from old
+ * saves are converted; NaN/Infinity and values outside a list of choices are refused; a
+ * number outside its range or between steps is brought onto it (LM_SETTINGS_SCHEMA). */
+/**
+ * @template {LmSettingKey} K
+ * @overload
+ * @param {K} key
+ * @param {unknown} value
+ * @returns {LmSettingsValues[K] | undefined}
+ */
+/**
+ * @overload
+ * @param {string} key
+ * @param {unknown} value
+ * @returns {boolean | number | string | undefined}
+ */
+/**
+ * @param {string} key
+ * @param {unknown} value
+ * @returns {unknown}
+ */
+function lmSettingValue<K extends LmSettingKey>(key: K, value: unknown): LmSettingsValues[K] | undefined;
+function lmSettingValue(key: string, value: unknown): unknown;
+function lmSettingValue(key: string, value: unknown): unknown {
+    if (!Object.prototype.hasOwnProperty.call(LM_SETTINGS_DEFAULTS, key)) return undefined;
+    /* key: an own key of LM_SETTINGS_DEFAULTS (checked just above) */
+    var def = LM_SETTINGS_DEFAULTS[/** @type {LmSettingKey} */ ((key) as LmSettingKey)];
+    var rule = Object.prototype.hasOwnProperty.call(LM_SETTINGS_SCHEMA, key) ? LM_SETTINGS_SCHEMA[/** @type {LmSettingKey} */ ((key) as LmSettingKey)] : null;
+    if (typeof def === 'boolean') return lmSchemaBoolean(value);
+    if (typeof def === 'number') {
+        var n = lmSchemaNumber(value);
+        if (n === undefined) return undefined;
+        if (rule && rule.choices) return rule.choices.indexOf(n) >= 0 ? n : undefined;
+        return rule && rule.range ? lmSchemaFit(rule.range, n) : n;
+    }
+    if (typeof def === 'string') {
+        if (typeof value !== 'string') return undefined;
+        if (rule && rule.choices) return rule.choices.indexOf(value) >= 0 ? value : undefined;
+        /* an old sound address (moved or deleted file, theme-presets.js lmAssetAddress, which loads
+         * first): where it is served now */
+        return typeof lmAssetAddress === 'function' ? lmAssetAddress(value) : value;
+    }
+    return typeof value === typeof def ? value : undefined;
+}
+/* #203: the Tools tab button Show / Hide Shortcuts (localStorage SHOSHOBtn: "true" shown, "false" hidden; never
+ * pressed: hidden) became Settings > HUD "Show Shortcuts", on by default. A stored set from before it (no
+ * showShortcuts) with a stored button value gets the row shown once (owner decision 2026-12-12): the old
+ * loader's double click at every language pack load left "false" for players who never chose it, so a stored
+ * "false" is no choice. The setting is saved then, so a later switch-off in Settings > HUD stays. The old key
+ * stays (it follows the setting: app-visibility.js setShortcutsRow), as Theme > HUD Rounded corners took MAINBTBtn.
+ * s: the stored or imported gameplay settings; legacy: SHOSHOBtn's value. True when s changed. */
+/** @param {LmStoredSettings | null | undefined} s @param {unknown} legacy @returns {boolean} */
+function lmFoldShortcutsRow(s: LmStoredSettings | null | undefined, legacy: unknown): boolean {
+    if (!s || typeof s !== 'object' || Object.prototype.hasOwnProperty.call(s, 'showShortcuts') || (legacy !== 'true' && legacy !== 'false')) return false;
+    s['showShortcuts'] = true;
+    return true;
+}
+/* Existing legacy readers accept non-null objects (including arrays in some unselected
+ * import sections). Root storage/import validation and selected-section validation decide
+ * separately whether arrays are allowed. This view grants no trusted value types. */
+function lmStoredObjectView(value: unknown): value is LmStoredSettings {
+    return !!value && typeof value === 'object';
+}
+/* "Video skins volume" (volVideo, Settings > Sounds) was a second slider for the video skin
+ * volume, multiplied with "Video skin sound level" (Settings > Skins). One slider stays: a stored
+ * or imported volVideo is folded into the level once, so the video skins keep their loudness.
+ * Returns true when the object had volVideo (it is removed). */
+/** @param {LmStoredSettings | null | undefined} s @returns {boolean} */
+function lmFoldVideoVolume(s: LmStoredSettings | null | undefined): boolean {
+    if (!s || typeof s !== 'object' || !Object.prototype.hasOwnProperty.call(s, 'volVideo')) return false;
+    var raw = s['volVideo'];
+    var f = typeof raw === 'number' ? raw : (typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN);
+    delete s['volVideo'];
+    if (!Number.isFinite(f) || f >= 1) return true;
+    var lv = lmSettingValue('videoSkinSoundLevel', s['videoSkinSoundLevel']);
+    if (lv === undefined) lv = LM_SETTINGS_DEFAULTS.videoSkinSoundLevel;
+    /* the schema gives videoSkinSoundLevel a range */
+    s['videoSkinSoundLevel'] = lmSchemaFit(/** @type {readonly [number, number, number]} */ ((LM_SETTINGS_SCHEMA.videoSkinSoundLevel.range) as readonly [number, number, number]), lv * Math.max(0, f));
+    return true;
+}
+/* the names of settings for a message (their Settings label, else the key), HTML-escaped: & < > as before (_lmG1e, " ' ` kept) */
+/** @param {string[]} keys @returns {string} */
+function lmSettingNames(keys: string[]): string {
+    return keys.map(function (k) {
+        var t = typeof textLanguage !== 'undefined' && textLanguage[k];
+        return _lmG1e(String(typeof t === 'string' && t ? t : k).replace(/<[^>]*>/g, '').trim()).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#96;/g, '`');
+    }).join(', ');
+}
+/* Settings that became one choice: "Short mass" and "Mass format" are massFormat (1 exact, 2 12.3k,
+ * 3 auto; the 0 of older versions meant "as Short mass"). The old key stays as a copy that follows
+ * the choice (scripts and older versions read it). A stored, imported or profile set from before
+ * gets its choice from the old key once, before the values are checked; then the copy is
+ * written from the choice. The same for the renderer (lmFoldRenderBackend, render-backend-pref.js).
+ * The same for the cell physics (lmFoldCellPhysics). Also folds the old video volume and the virus pop / eat sounds, and takes the one-time High DPI
+ * step (lmFoldHiDpiOn; undo: the preset Undo copy that belongs to s) and the one-time Accessory physics step
+ * (lmFoldAccessoryOn).
+ * Returns true when s changed. */
+/** @param {LmStoredSettings | null | undefined} s @param {unknown} [undo] @returns {boolean} */
+function lmFoldLegacySettings(s: LmStoredSettings | null | undefined, undo?: unknown): boolean {
+    if (!s || typeof s !== 'object') return false;
+    /** @param {string} k */
+    var has = function (k: string) { return Object.prototype.hasOwnProperty.call(s, k); };
+    var was = JSON.stringify([s['massFormat'], s['shortMass']]);
+    var changed = lmFoldVideoVolume(s);
+    // Retired transport: discard old settings on load/import.
+    if (has('relayDeltaV7')) {
+        delete s['relayDeltaV7'];
+        changed = true;
+    }
+    if (lmFoldHiDpiOn(s, undo)) changed = true;
+    if (lmFoldAccessoryOn(s)) changed = true;
+    /* the bubble tracker is the bubble look of Cursor tracking now; older versions drew it on its
+     * own: such a set gets Cursor tracking on, so the same bubble is drawn (and nothing else) */
+    if (has('bubbleCursorTracker') && lmSettingValue('bubbleCursorTracker', s['bubbleCursorTracker']) === true
+        && (!has('cursorTracking') || lmSettingValue('cursorTracking', s['cursorTracking']) !== true)) {
+        s['cursorTracking'] = true;
+        changed = true;
+    }
+    if (lmFoldClickFollow(s)) changed = true;
+    if (lmFoldMbInactive(s)) changed = true;
+    /* "Optimized mass (+/-2%) OR Merge timer" is now only the merge timer (mergeTimer): a saved
+     * optimizedMass off was the timer on */
+    if (has('optimizedMass')) {
+        if (!has('mergeTimer')) s['mergeTimer'] = s['optimizedMass'] === false || s['optimizedMass'] === 'false';
+        delete s['optimizedMass'];
+        changed = true;
+    }
+    /* the seconds merge timer and the merge progress rings are one or the other: an older set
+     * with both on (they ran together before) keeps the timer, which is what is drawn */
+    if (has('mergeTimer') && lmSettingValue('mergeTimer', s['mergeTimer']) === true
+        && (!has('mergeRings') || lmSettingValue('mergeRings', s['mergeRings']) !== false)) {
+        s['mergeRings'] = false;
+        changed = true;
+    }
+    /* the virus pop / eat sounds are part of the virus sound: either one on turns it on, once
+     * (older saves kept "true" / "false" strings) */
+    if (has('virusPopSound') || has('virusEatSound')) {
+        if (s['virusPopSound'] === true || s['virusPopSound'] === 'true' || s['virusEatSound'] === true || s['virusEatSound'] === 'true') s['virusSound'] = true;
+        delete s['virusPopSound'];
+        delete s['virusEatSound'];
+        changed = true;
+    }
+    if (has('massFormat') || has('shortMass')) {
+        var mf = has('massFormat') ? (typeof s['massFormat'] === 'number' ? s['massFormat'] : (typeof s['massFormat'] === 'string' && s['massFormat'].trim() !== '' ? Number(s['massFormat']) : NaN)) : NaN;
+        /* no mode or 0 ("as Short mass", also what an unusable value fell back to): the switch decides */
+        if (!Number.isFinite(mf) || mf < 0.5) {
+            var sm = has('shortMass') ? lmSettingValue('shortMass', s['shortMass']) : undefined;
+            s['massFormat'] = (sm === undefined ? LM_SETTINGS_DEFAULTS.shortMass : sm) ? 2 : 1;
+        }
+        var mfOk = lmSettingValue('massFormat', s['massFormat']);
+        if (mfOk !== undefined) s['shortMass'] = mfOk === 2;
+    }
+    if (has('virMassShots') || has('virMassType')) {
+        if (!has('virMassType')) {
+            var vs = lmSettingValue('virMassShots', s['virMassShots']);
+            if (vs !== undefined) {
+                s['virMassType'] = vs ? 2 : 1;
+                changed = true;
+            }
+        }
+        var vtOk = lmSettingValue('virMassType', s['virMassType']);
+        if (vtOk !== undefined && s['virMassShots'] !== (vtOk === 2)) {
+            s['virMassShots'] = vtOk === 2;
+            changed = true;
+        }
+    }
+    if (lmFoldRenderBackend(s)) changed = true;
+    if (lmFoldCellPhysics(s)) changed = true;
+    return changed || JSON.stringify([s['massFormat'], s['shortMass']]) !== was;
+}
+/* Cell physics (#126): "Jelly physics" (jellyPhisycs) became one choice of three, cellPhysicsMode
+ * (classic, jelly, liquid). The choice a stored, imported, profile or Undo set s holds: a valid
+ * cellPhysicsMode, else its old switch (true or "true" jelly, false or "false" classic), else
+ * undefined (neither key, or neither usable). */
+/** @param {LmStoredSettings} s @returns {LmSettingsValues['cellPhysicsMode'] | undefined} */
+function lmCellPhysicsOf(s: LmStoredSettings): LmSettingsValues['cellPhysicsMode'] | undefined {
+    var own = Object.prototype.hasOwnProperty;
+    var m = own.call(s, 'cellPhysicsMode') ? lmSettingValue('cellPhysicsMode', s['cellPhysicsMode']) : undefined;
+    if (m !== undefined || !own.call(s, 'jellyPhisycs')) return m;
+    var j = lmSchemaBoolean(s['jellyPhisycs']);
+    return j === undefined ? undefined : j ? 'jelly' : 'classic';
+}
+/* The cell physics part of lmFoldLegacySettings: a set with either key gets the choice (a valid
+ * cellPhysicsMode wins over the old switch; neither usable: jelly, the default) and the old switch as
+ * its copy (cellPhysicsMode === 'jelly'). A set without both keys (a partial import, an Undo copy of
+ * other settings) is left as it is. Returns true when s changed. */
+/** @param {LmStoredSettings} s @returns {boolean} */
+function lmFoldCellPhysics(s: LmStoredSettings): boolean {
+    var own = Object.prototype.hasOwnProperty;
+    if (!own.call(s, 'cellPhysicsMode') && !own.call(s, 'jellyPhisycs')) return false;
+    var m = lmCellPhysicsOf(s) || LM_SETTINGS_DEFAULTS.cellPhysicsMode, j = m === 'jelly';
+    if (s['cellPhysicsMode'] === m && s['jellyPhisycs'] === j) return false;
+    s['cellPhysicsMode'] = m;
+    s['jellyPhisycs'] = j;
+    return true;
+}
+/* The choice a write of the old switch jellyPhisycs gives (setSettings, lmSettingSet: a script, an older
+ * import or Undo copy; now: the choice in effect): true selects Jelly, false Classic while Jelly is the
+ * choice and else changes nothing (Classic and Liquid both have it false, so it never turns Liquid into
+ * Classic). undefined: not a switch value (refused). */
+/** @param {unknown} value @param {LmSettingsValues['cellPhysicsMode']} now @returns {LmSettingsValues['cellPhysicsMode'] | undefined} */
+function lmCellPhysicsFromJelly(value: unknown, now: LmSettingsValues['cellPhysicsMode']): LmSettingsValues['cellPhysicsMode'] | undefined {
+    var j = lmSchemaBoolean(value);
+    if (j === undefined) return undefined;
+    return j ? 'jelly' : now === 'jelly' ? 'classic' : now;
+}
+/* Rolling the settings history back (settings-io.js rollbackHistory) over an entry from before the
+ * choice: it changed only the old switch, so the choice it restores is the one that switch gave (true
+ * Jelly, false Classic), not the default or a later Liquid. diff: the entry's changes ([before, after]
+ * per key); cur: the gameplay settings being rolled back; del: their keys going back to the default. */
+/** @param {Record<string, unknown>} diff @param {Record<string, unknown>} cur @param {Record<string, boolean>} del */
+function lmCellPhysicsRollback(diff: Record<string, unknown>, cur: Record<string, unknown>, del: Record<string, boolean>): void {
+    var own = Object.prototype.hasOwnProperty, pair = own.call(diff, 'jellyPhisycs') ? diff['jellyPhisycs'] : undefined;
+    if (!Array.isArray(pair) || own.call(diff, 'cellPhysicsMode')) return;
+    var j = lmSchemaBoolean(pair[0]);
+    if (j === undefined) return;
+    cur['cellPhysicsMode'] = j ? 'jelly' : 'classic';
+    delete del['cellPhysicsMode'];
+}
+/* An imported settings set (app-menu.js _lmImportLive) from before the choice has only the old switch:
+ * it is followed literally (owner decision): false gives Classic, also while Liquid is selected, true
+ * Jelly. Returns a folded copy (the import keeps its own object), else s itself. */
+/** @param {LmStoredSettings} s @returns {LmStoredSettings} */
+function lmCellPhysicsImport(s: LmStoredSettings): LmStoredSettings {
+    var own = Object.prototype.hasOwnProperty;
+    if (!own.call(s, 'jellyPhisycs') || own.call(s, 'cellPhysicsMode') || lmSchemaBoolean(s['jellyPhisycs']) === undefined) return s;
+    var c: LmStoredSettings = Object.assign({}, s);
+    lmFoldCellPhysics(c);
+    return c;
+}
+/* the old switch follows the choice (after a write of cellPhysicsMode) */
+/** @param {LmSettingsValues} s */
+function lmCellPhysicsSync(s: LmSettingsValues): void {
+    s.jellyPhisycs = s.cellPhysicsMode === 'jelly';
+}
+/* The cell physics a frame runs (#126, render-frame.js _lmFrameJelly): the choice, Liquid for every
+ * player who picks it (owner decision); the old switch decides Jelly or Classic otherwise, as it
+ * always did for scripts and tests that set it directly. */
+/** @param {LmSettingsValues} s @returns {'classic' | 'jelly' | 'liquid'} */
+function lmCellPhysicsLive(s: LmSettingsValues): 'classic' | 'jelly' | 'liquid' {
+    if (s.cellPhysicsMode === 'liquid') return 'liquid';
+    return s.jellyPhisycs ? 'jelly' : 'classic';
+}
+/* The values of the Battery saver preset (Settings > Presets: application.lmPresets.battery, app-menu.js
+ * takes them from here), read by lmFoldHiDpiOn on load and import as well. */
+/** @type {Readonly<Record<string, boolean | number | string>>} */
+var LM_PRESET_BATTERY: Readonly<Record<string, boolean | number | string>> = Object.freeze({ fpsLimit: 60, cellPhysicsMode: 'classic', videoSkins: false, gifSkins: false, animatedRainbowColor: false, rainbowMapBorders: false, borderGlow: false, virusGlow: false, suckAnimation: false, showGhostCells: false, hudBlur: 0, highDPI: false, showBgSectors: false });
+/* High DPI (highDPI) was off by default and is on now; every save holds every setting, so an older
+ * save has it off mostly because that was the default. Once per stored or imported set (one without
+ * the mark _hiDpiOn; the step sets it, and every save writes it after, as defaultmapsettings has it
+ * on, so a High DPI the player turns off later stays off), a saved off (false or "false") is turned
+ * on, unless:
+ *   - Performance mode was on in it: performanceMode on (an import), or the mark lmEndPerfMode set
+ *     on load when its backup put High DPI back (or left it as the mode saved it);
+ *   - a preset Undo copy (undo: the copy that belongs to s; omitted: the stored lmPresetUndo) holds
+ *     highDPI: only the Battery saver preset sets it, so the off is the preset's, whatever it was before;
+ *   - it has the Battery saver look: more than half of the preset's keys whose preset value differs
+ *     from the shipped default (fpsLimit 60, jelly physics, video skins and suck animation off; High
+ *     DPI itself not counted) are stored with the preset's value.
+ * A set with High DPI on or without it is left as it is (without it, the default, on, applies).
+ * Returns true when s changed (the mark is set whenever the step decides). */
+/** @param {LmStoredSettings | null | undefined} s @param {unknown} [undo] @returns {boolean} */
+function lmFoldHiDpiOn(s: LmStoredSettings | null | undefined, undo?: unknown): boolean {
+    if (!s || typeof s !== 'object' || Object.prototype.hasOwnProperty.call(s, '_hiDpiOn') || !(s['highDPI'] === false || s['highDPI'] === 'false')) return false;
+    s['_hiDpiOn'] = true;
+    if (s['performanceMode'] === true || s['performanceMode'] === 'true') return true;
+    if (undo === undefined) { try { undo = JSON.parse(window.localStorage.getItem('lmPresetUndo') || 'null'); } catch (e) { undo = null; } }
+    if (undo && typeof undo === 'object' && Object.prototype.hasOwnProperty.call(undo, 'highDPI')) return true;
+    var n = 0, same = 0;
+    for (var k in LM_PRESET_BATTERY) {
+        var v = LM_PRESET_BATTERY[k];
+        if (k === 'highDPI' || !Object.prototype.hasOwnProperty.call(LM_SETTINGS_DEFAULTS, k) || /** @type {Record<string, unknown>} */ ((LM_SETTINGS_DEFAULTS) as Record<string, unknown>)[k] === v) continue;
+        n++;
+        /* the cell physics as the set holds it: its choice, or the old Jelly physics switch of an older save */
+        if (k === 'cellPhysicsMode' ? lmCellPhysicsOf(s) === v : Object.prototype.hasOwnProperty.call(s, k) && lmSettingValue(k, s[k]) === v) same++;
+    }
+    if (!(n > 0 && same * 2 > n)) s['highDPI'] = true;
+    return true;
+}
+/* Accessory physics (accessoryPhysics, #208) was off by default and is on now (owner 2026-12-13); every save
+ * holds every setting, so an older save has it off because that was the default. Once per stored or imported
+ * set (one without the mark _accPhysOn; the step sets it, and every save writes it after, as defaultmapsettings
+ * has it on, so an Accessory physics the player turns off later stays off), a saved off (false or "false") is
+ * turned on. A set with it on or without it is left as it is (without it, the default, on, applies).
+ * Returns true when s changed. */
+/** @param {LmStoredSettings | null | undefined} s @returns {boolean} */
+function lmFoldAccessoryOn(s: LmStoredSettings | null | undefined): boolean {
+    if (!s || typeof s !== 'object' || Object.prototype.hasOwnProperty.call(s, '_accPhysOn') || !(s['accessoryPhysics'] === false || s['accessoryPhysics'] === 'false')) return false;
+    s['_accPhysOn'] = true;
+    s['accessoryPhysics'] = true;
+    return true;
+}
+/* "Inactive unit keeps moving" (multiKeepMoving, on by default) and "Freeze inactive multibox unit"
+ * (mbFreeze, off) are one choice now, mbInactive. An inactive player kept moving only with the
+ * first on and the second off; any other combination (both on as well) held it where it was. A
+ * stored, imported or profile set (or a preset's Undo copy) gets the choice it had, a missing old
+ * key counting as its default, unless it already has a valid mbInactive; the old keys go.
+ * Returns true when s had one of them. */
+/** @param {LmStoredSettings | null | undefined} s @returns {boolean} */
+function lmFoldMbInactive(s: LmStoredSettings | null | undefined): boolean {
+    if (!s || typeof s !== 'object') return false;
+    /** @param {string} k */
+    var has = function (k: string) { return Object.prototype.hasOwnProperty.call(s, k); };
+    if (!has('multiKeepMoving') && !has('mbFreeze')) return false;
+    if (!has('mbInactive') || lmSettingValue('mbInactive', s['mbInactive']) === undefined) {
+        var keep = !(s['multiKeepMoving'] === false || s['multiKeepMoving'] === 'false');
+        var freeze = s['mbFreeze'] === true || s['mbFreeze'] === 'true';
+        s['mbInactive'] = keep && !freeze ? 'move' : 'stay';
+    }
+    delete s['multiKeepMoving'];
+    delete s['mbFreeze'];
+    return true;
+}
+/* Whether a multibox player you do not control moves at all (Keep moving or Move to last target)
+ * or holds where it is (Stay still); lmMbInactiveMode below says which. */
+function lmMbInactiveMoves() {
+    return lmMbInactiveMode() !== 'stay';
+}
+/* "Inactive players", the one rule for the inactive main player (LM.sendPosition) and the inactive
+ * units (spect.js sendCursor); read on every send, so a change applies at once. 'move' (Keep moving,
+ * the shipped choice, also for any other value): runs on by the offset of its last aim from its
+ * centre; 'target' (Move to last target): goes to the map point of its last aim while you controlled
+ * it and stays there; 'stay' (Stay still): holds on its centre.
+ * @returns {'target' | 'move' | 'stay'} */
+function lmMbInactiveMode() {
+    var v = typeof defaultmapsettings !== 'undefined' && defaultmapsettings ? defaultmapsettings.mbInactive : undefined;
+    return v === 'target' || v === 'stay' ? v : 'move';
+}
+/* The HUD editor (Theme > HUD > Edit HUD, LMexpress/modules/hudeditor.js) is the one place for HUD
+ * positions: Settings > HUD "Game stats position" (statsPosition; before it the switches fpsAtTop
+ * and statsAtCenter) and Theme > Chat "Chat Position" (chatPos, the corner of the popups) are gone.
+ * A saved place other than the default goes once into the active HUD layout: it is left in
+ * lmHudAdopt as { box: entry as the editor stores it } and hudeditor.js takes it. The old keys are
+ * removed from the stored set s (theme: the theme settings). Returns true when s had one. */
+var LM_HUD_ADOPT_KEY = 'lmHudAdopt';
+/** @param {LmStoredSettings | null | undefined} s @param {boolean} [theme] @param {boolean} [strict] @param {{get: (key: string) => string | null, set: (key: string, value: string) => void}} [transaction] @returns {boolean} */
+function lmHudAdoptOld(s: LmStoredSettings | null | undefined, theme?: boolean, strict?: boolean, transaction?: { get: (key: string) => string | null; set: (key: string, value: string) => void }): boolean {
+    if (!s || typeof s !== 'object') return false;
+    /** @param {string} k */
+    var has = function (k: string) { return Object.prototype.hasOwnProperty.call(s, k); };
+    var keys = theme ? ['chatPos'] : ['statsPosition', 'fpsAtTop', 'statsAtCenter'];
+    if (!keys.some(has)) return false;
+    var id = theme ? 'popups' : 'stats', e = null;
+    if (theme) {
+        /* the toastr corners (lib/toastr.min.css): 12 px from both edges; bottom left was the default */
+        if (s['chatPos'] === 'topleft') e = { h: 'l', x: 12, v: 't', y: 12, s: 1 };
+        else if (s['chatPos'] === 'topright') e = { h: 'r', x: 12, v: 't', y: 12, s: 1 };
+        else if (s['chatPos'] === 'bottomright') e = { h: 'r', x: 12, v: 'b', y: 12, s: 1 };
+    } else {
+        var pos = s['statsPosition'];
+        if (pos !== 'top' && pos !== 'bottom' && pos !== 'center') {
+            /* older sets: the two switches (the centre won over the top) */
+            var top = !(s['fpsAtTop'] === false || s['fpsAtTop'] === 'false');
+            var cen = s['statsAtCenter'] === true || s['statsAtCenter'] === 'true';
+            pos = cen ? 'center' : top ? 'top' : 'bottom';
+        }
+        /* 10 px from the left (or centred) and from the bottom (as the old #stats-hud and .hud-bottom styles did);
+         * a touch-only phone (LMmobile.js, loaded as play.html decides) draws the line 4 px from the
+         * left at 0.75 */
+        var ph = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-hover: hover)').matches);
+        var sx = ph ? 4 : 10, sc = ph ? 0.75 : 1;
+        if (pos === 'bottom') e = { h: 'l', x: sx, v: 'b', y: 10, s: sc };
+        else if (pos === 'center') e = { h: 'c', x: 0, v: 'b', y: 10, s: sc };
+    }
+    if (e) {
+        try {
+            var qText = transaction ? transaction.get(LM_HUD_ADOPT_KEY) : window.localStorage.getItem(LM_HUD_ADOPT_KEY);
+            /* a refused read throws (strict: the caller pauses the save); damaged text is replaced, as
+             * the editor drops it (hudeditor.js adoptPending): it paused the gameplay or theme save
+             * of the session and refused an import of an older export */
+            var q: { [id: string]: unknown } | null = null;
+            try { q = JSON.parse(qText || '{}'); } catch (eP) { q = null; }
+            if (!q || typeof q !== 'object' || Array.isArray(q)) q = {};
+            q[id] = e;
+            if (transaction) transaction.set(LM_HUD_ADOPT_KEY, JSON.stringify(q));
+            else window.localStorage.setItem(LM_HUD_ADOPT_KEY, JSON.stringify(q));
+        } catch (eQ) { if (strict || transaction) throw eQ; }
+        if (!transaction && window.LMHudEditor && typeof window.LMHudEditor.adoptPending === 'function') { try { window.LMHudEditor.adoptPending(); } catch (eA) { } }
+    }
+    keys.forEach(function (k) { delete s[k]; });
+    return true;
+}
+/* The spectate follows (a player cell, a leaderboard mass, the Expanding Land minimap) are always
+ * on: the old "Click to follow" switch (clickSpectate) and the two before it (lbClickSpectate,
+ * minimapClickSpectate) are dropped quietly from a stored, imported or profile set.
+ * Returns true when the object had one of them. */
+/** @param {LmStoredSettings | null | undefined} s @returns {boolean} */
+function lmFoldClickFollow(s: LmStoredSettings | null | undefined): boolean {
+    if (!s || typeof s !== 'object') return false;
+    var had = false;
+    ['clickSpectate', 'lbClickSpectate', 'minimapClickSpectate'].forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(s, k)) { delete s[k]; had = true; }
+    });
+    return had;
+}
+/* Performance mode, its automatic choice (Adaptive performance) and the Performance diagnostics
+ * window are gone. A stored set saved with the mode on had the effects it turns off saved as off,
+ * their earlier values kept in lmPerfBackup: they are put back once, as turning the mode off did.
+ * The stored keys of the three (that copy, the window's place, the old network history) are
+ * removed. s: the stored gameplay settings or null. Runs before lmFoldLegacySettings on load: a set
+ * with the mode on gets the High DPI mark (_hiDpiOn), so the one-time High DPI step
+ * (lmFoldHiDpiOn) keeps the High DPI put back from the copy, or left as the mode saved it.
+ * Returns true when s changed. */
+/** @param {LmStoredSettings | null | undefined} s @returns {boolean} */
+function lmEndPerfMode(s: LmStoredSettings | null | undefined): boolean {
+    /* bak: the parsed lmPerfBackup (JSON boundary, checked below) */
+    var bak = /** @type {unknown} */ ((null) as unknown), changed = false;
+    var rawBackup = window.localStorage.getItem('lmPerfBackup');
+    try { bak = JSON.parse(rawBackup || 'null'); } catch (e) { bak = null; }
+    if (s && typeof s === 'object' && !Array.isArray(s)) {
+        /* older saves kept "true" / "false" strings */
+        if ((s['performanceMode'] === true || s['performanceMode'] === 'true') && !Object.prototype.hasOwnProperty.call(s, '_hiDpiOn')) s['_hiDpiOn'] = true;
+        if ((s['performanceMode'] === true || s['performanceMode'] === 'true') && bak && typeof bak === 'object' && !Array.isArray(bak)) {
+            ['jellyPhisycs', 'videoSkins', 'highDPI', 'showBgSectors', 'animatedRainbowColor', 'borderGlow', 'suckAnimation', 'eatPulse', 'glAntialias'].forEach(function (k) {
+                if (!Object.prototype.hasOwnProperty.call(bak, k)) return;
+                var bv = (bak as Record<string, unknown>)[k] === 'true' ? true : (bak as Record<string, unknown>)[k] === 'false' ? false : (bak as Record<string, unknown>)[k];
+                if (typeof bv === 'boolean') s[k] = bv;
+            });
+        }
+        ['performanceMode', 'adaptivePerf'].forEach(function (k) {
+            if (Object.prototype.hasOwnProperty.call(s, k)) { delete s[k]; changed = true; }
+        });
+    }
+    // loadSettings owns cleanup, after the migrated primary record is saved.
+    return changed;
+}
+/* Hotkey commands merged into others: "Go to zoom bookmark 1-3" are the zoom level hotkeys 1-3,
+ * "Screenshot mode" is Show/hide HUD. An old command's key goes to the new one when that has no
+ * key of its own, else it is free again; the key of a removed command (Hotkey conflicts; Save the
+ * current zoom as zoom level 1-5; Skin collections, part of the
+ * player profiles now; the Command Centre, deleted; next / previous profile and Undo profile, deleted
+ * with the settings profiles; the instant replay; Switch server [public/private], whose private relay never had an address; Show/hide quest, whose box nothing filled; the old Multibox toggle back;
+ * Open the Lab; the keys that only opened a window or a panel or switched a rarely changed setting
+ * (their window, panel or switch stays); Reconnect to the previous server and the later Previous / Next server; the Settings profiles
+ * window, deleted with the settings profiles; Show / hide performance diagnostics and the net graph
+ * before it, deleted with the diagnostics window; Open the notification centre, whose bell
+ * stays; the director, ping, enlarge minimap, screenshot, precision zoom, practice and
+ * command 31-50 keys; In-game spectator, private minimap, the targeting keys, quit game,
+ * hide teammates' names and transparent skins, whose buttons and switches stay) is free.
+ * For the stored hotkeys (loadHotkeys). Returns true when map changed. */
+/** @param {Record<string, unknown> | null | undefined} map the stored hotkeys (key -> command) @returns {boolean} */
+function lmRenameOldHotkeys(map: Record<string, unknown> | null | undefined): boolean {
+    if (!map || typeof map !== 'object' || Array.isArray(map)) return false;
+    var gone = /^hk-(?:lmLab|analytics|performanceMode|perfDiag|netGraph|mergeRings|el(?:Leagues|Shop|Challenges|Potions|ClaimAll)|replay(?:Pause|Faster|Slower|Fwd|Back|Studio)|gamepadWindow|lmProfilesWindow|copyServerLink|chatSounds|lmPlugins|hudEditor|prevServer|server(?:Prev|Next)|notifCentre|bigMinimap|ping(?:Help|Danger|GoHere|Virus)|director|dir(?:Auto|Broadcast|WatchNext|WatchPrev|WatchAdd|MarkSave|Mark[1-5])|screenshot(?:Capture|Tool)|precisionZoom|practice|comm(?:3[1-9]|4[0-9]|50)|show(?:IngameSpectator|Targeting)|privateMiniMap|(?:set|cancel)Targeting|changeTarget|quitGame|hideTeammatesNames|transparentSkins)$/;
+    /** @param {string} k */
+    var own = function (k: string) { return Object.prototype.hasOwnProperty.call(map, k); };
+    /** @param {string} cmd */
+    var bound = function (cmd: string) {
+        for (var x in map) if (own(x) && x !== 'spec-messageKey' && x !== 'spec-freeSpectate' && map[x] === cmd) return true;
+        return false;
+    };
+    var changed = false;
+    /* Clean non-string values and Object.prototype keys before scanning for command collisions. */
+    for (var ck in map) {
+        if (!own(ck)) continue;
+        if (typeof map[ck] !== 'string' || Object.prototype.hasOwnProperty.call(Object.prototype, ck)) {
+            delete map[ck];
+            changed = true;
+        }
+    }
+    for (var k in map) {
+        if (!own(k) || k === 'spec-messageKey' || k === 'spec-freeSpectate') continue;
+        var v = map[k], to = '', z;
+        if (typeof v !== 'string') continue;
+        if (v === 'hk-hotkeyConflicts' || v === 'hk-skinCollections' || v === 'hk-commandCentre' || v === 'hk-mbRings' || /^hk-zoomSave[1-5]$/.test(v) || /^hk-(lmProfile(Next|Prev|Undo)|instantReplay|switchServerMode|showQuest|multiboxback)$/.test(v) || gone.test(v)) { delete map[k]; changed = true; continue; }
+        /* camera lock (removed) */
+        if (v === 'hk-cameraLock') { delete map[k]; changed = true; continue; }
+        /* removed: the custom macros */
+        if (/^hk-customMacro[1-3]$/.test(v)) { delete map[k]; changed = true; continue; }
+        /* the Theme workshop hotkey (removed: the window opens from its button in the Theme tab) */
+        if (v === 'hk-lmThemeWorkshop') { delete map[k]; changed = true; continue; }
+        if ((z = /^hk-zoomRecall([1-3])$/.exec(v))) to = 'hk-zoom' + z[1];
+        else if (v === 'hk-screenshotMode') to = 'hk-showHUD';
+        if (!to) continue;
+        if (bound(to)) delete map[k]; else map[k] = to;
+        changed = true;
+    }
+    return changed;
+}
+/* The killer shown by the Game Over card ("Eaten by") and kept in the match history: while the
+ * death recap records eats (_lmDROn), its rule (deathrecap.js killerNow: the server's
+ * report, else who took the most mass in the last 2 s), so the card row and the recap's death step
+ * name the same player; else legendmod._lmKiller (at most 15 s old). The mass
+ * is the eater's, known only for _lmKiller's player. "Watch killer" keeps _lmKiller.cellId. */
+/** @param {number} [now] @returns {LmKillerShown | null} */
+function lmKillerShown(now?: number): LmKillerShown | null {
+    now = now || Date.now();
+    var k = window.legendmod && legendmod._lmKiller;
+    if (!(k && now - (k.at || 0) < 15000)) k = null;
+    var r = null;
+    try { r = window._lmDROn && window.LMDeathRecap && typeof LMDeathRecap.killer === 'function' ? LMDeathRecap.killer() : null; } catch (e) { r = null; }
+    if (r && r.exact) {
+        var same = !!(k && !!k.virus === !!r.virus && (r.virus || String(k.nick || '') === String(r.nick || '')));
+        return { nick: String(r.nick || ''), virus: !!r.virus, mass: same && k ? Number(k.mass) || 0 : null };
+    }
+    return k ? { nick: String(k.nick || ''), virus: !!k.virus, mass: Number(k.mass) || 0 } : null;
+}
+/* S5: one place announces gameplay setting changes. Every path that changes one (switch,
+ * slider, text box, select, hotkey toggle, preset, gamepad, import of a part) saves
+ * through application.saveSettings(defaultmapsettings, 'ogarioSettings'); the save compares
+ * the player's values with the last saved ones and sends one 'settingsChange' per changed key. A slider is announced
+ * when its debounced save runs (it rests or is released), not on every step; an unchanged
+ * value is not announced. */
+/** @type {Record<string, unknown> | null} */
+var _lmSettingsSeen: Record<string, unknown> | null = null, _lmSettingsBy = /** @type {Record<string, number>} */ (({}) as Record<string, number>), _lmSettingsRun = 0;
+/* true while a change is in effect but the browser storage refused to keep it (the next save
+ * writes every setting again) */
+var _lmSettingsUnsaved = false;
+function lmSettingsUserView(): LmSettingsValues {
+    return typeof lmSettingsOverrideView === 'function' ? lmSettingsOverrideView() : defaultmapsettings; /* STATE-10: setting-writer.js */
+}
+/** @param {LmSettingsValues} view */
+function lmSettingsCommit(view: LmSettingsValues) {
+    var seen = _lmSettingsSeen, k, v;
+    if (!seen) {
+        seen = _lmSettingsSeen = {};
+        /* k: a key of LM_SETTINGS_DEFAULTS, here and below */
+        for (k in LM_SETTINGS_DEFAULTS) seen[k] = view[/** @type {LmSettingKey} */ ((k) as LmSettingKey)];
+        return;
+    }
+    /* keys and values are taken before any listener runs: one that changes a setting saves
+     * again, and that save announces its own change. _lmSettingsBy names the save that took a
+     * key's value last, so this one skips a key a listener's save announced anew meanwhile
+     * (its last event is then the value now, not this save's older one) */
+    /* pairs: key, value */
+    var changed = /** @type {(string | number | boolean)[] | null} */ ((null) as (string | number | boolean)[] | null), run = ++_lmSettingsRun;
+    for (k in LM_SETTINGS_DEFAULTS) {
+        v = view[/** @type {LmSettingKey} */ ((k) as LmSettingKey)];
+        if (seen[k] !== v && (v === v || seen[k] === seen[k])) { seen[k] = v; _lmSettingsBy[k] = run; (changed || (changed = [])).push(k, v); }
+    }
+    if (!changed || !window.LMEvents || !window.LMEvents._has('settingsChange')) return;
+    for (var i = 0; i < changed.length; i += 2) {
+        v = changed[i + 1];
+        /* the even places hold the keys */
+        if (_lmSettingsBy[/** @type {string} */ ((changed[i]) as string)] !== run) continue;
+        /* text is cut to 500 characters for plugins (LMEvents.md); Legend Mod's own listeners
+         * read the whole value from the settings */
+        if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'string') {
+            window.LMEvents.emit('settingsChange', { key: /** @type {LmSettingKey} */ ((changed[i]) as LmSettingKey), value: typeof v === 'string' ? v.slice(0, 500) : v });
+        }
+    }
+}
+/* #212 two tabs of the site: the stores written as one whole object (ogarioSettings, ogarioThemeSettings,
+ * ogarioHotkeys) were written whole by each tab, so the tab that saved last put its older copy over every
+ * change of the other. Their save owners (saveSettings, saveThemeSettings, _lmCommitBindings) note the
+ * stored text and this tab's rows (a value's JSON text; a command's keys for the hotkeys) when they read
+ * or write the store (lmBagNote), read the store again on a save and write lmBagText: the whole object as
+ * before while the store still holds the text the tab noted (one tab: the same bytes), else the stored copy
+ * with only the rows this tab changed since then put over it, so the tab that changes a row last wins that
+ * row. Synchronous: one more read of the key, nothing waits; a refused write notes nothing, so the next
+ * save still writes this tab's changes. Review: a stored key this tab does not know stays (extra) unless
+ * its load retired it (drop, lmBagLoad); an explicit replacement marks its rows as this tab's (touch,
+ * lmBagTouch); a merged save's history counts from the stored copy (lmBagHistory). */
+/** @type {Record<string, LmBagSeen>} the store as this tab last read or wrote it */
+var _lmBagSeen: Record<string, LmBagSeen> = Object.create(null) as Record<string, LmBagSeen>;
+/** the rows of a flat object: each key's JSON text (a value JSON leaves out has none) */
+function lmBagRows(obj: object | null): Record<string, string> {
+    var rows = Object.create(null) as Record<string, string>;
+    if (!obj) return rows;
+    /* any plain object: its own keys are read only */
+    var o = obj as Readonly<Record<string, unknown>>, keys = Object.keys(o);
+    for (var i = 0; i < keys.length; i++) {
+        var j = JSON.stringify(o[keys[i]]);
+        if (j !== undefined) rows[keys[i]] = j;
+    }
+    return rows;
+}
+/** raw: the store's text now (null: none); rows: this tab's rows; kept: the store holds rows of another tab
+ * (a whole write would put this tab's over them); gone: rows a removal elsewhere took away (a Restore);
+ * extra: the unknown keys the write put back (undefined: as before). What the load retired stays retired;
+ * an explicit action's rows (lmBagTouch) were written. */
+function lmBagNote(name: string, raw: string | null, rows: Record<string, string>, kept?: boolean, gone?: Record<string, true> | null, extra?: Record<string, unknown> | null) {
+    var prev = _lmBagSeen[name];
+    _lmBagSeen[name] = { raw: raw, rows: rows, kept: !!kept, gone: gone || null, extra: extra !== undefined ? extra : prev ? prev.extra : null, drop: prev ? prev.drop : null, touch: null };
+}
+/* #212 review (finding 1): the note of a load. raw: the exact text the load read (or its migration wrote), never a
+ * second read: another tab's write in between would be taken for the one this tab's values came from (finding 3);
+ * loaded: the stored object as the owner kept it after its own folds (null: none or not an object); its keys that
+ * this tab's view lacks are a newer version's and are written back as they are (lmBagText), unless the owner retired
+ * them: retired, its static list (LM_THEME_RETIRED), and the keys its folds took out of the stored object (gone from
+ * loaded but in the text). */
+function lmBagLoad(name: string, raw: string | null, rows: Record<string, string>, loaded: object | null, retired?: ReadonlyArray<string> | null) {
+    var drop: Record<string, true> | null = null, extra: Record<string, unknown> | null = null, k: string, i: number;
+    var mark = function (key: string) { (drop || (drop = Object.create(null) as Record<string, true>))[key] = true; };
+    if (retired) for (i = 0; i < retired.length; i++) mark(retired[i]);
+    var was: unknown = null;
+    if (raw !== null) { try { was = JSON.parse(raw); } catch (e) { was = null; } }
+    var have = loaded as Readonly<Record<string, unknown>> | null;
+    if (was && typeof was === 'object' && !Array.isArray(was)) {
+        for (k in was) if (Object.prototype.hasOwnProperty.call(was, k) && !(have && Object.prototype.hasOwnProperty.call(have, k)) && !Object.prototype.hasOwnProperty.call(rows, k)) mark(k);
+    }
+    if (have && typeof have === 'object' && !Array.isArray(have)) {
+        for (k in have) {
+            if (!Object.prototype.hasOwnProperty.call(have, k) || Object.prototype.hasOwnProperty.call(rows, k) || (drop && drop[k]) || JSON.stringify(have[k]) === undefined) continue;
+            (extra || (extra = Object.create(null) as Record<string, unknown>))[k] = have[k];
+        }
+    }
+    _lmBagSeen[name] = { raw: raw, rows: rows, kept: false, gone: null, extra: extra, drop: drop, touch: null };
+}
+/* #212 review (finding 4): an explicit action (a reset, a preset, an import, a Theme Workshop theme) replaced these
+ * rows (none given: every row); the next save writes them as this tab has them even when they equal what it last read
+ * (a merge would otherwise keep another tab's newer row the action meant to replace). Kept until a save is written. */
+function lmBagTouch(name: string, keys?: ReadonlyArray<string> | null) {
+    var seen = _lmBagSeen[name];
+    if (!seen || seen.touch === true) return;
+    if (!keys) { seen.touch = true; return; }
+    var t = seen.touch || (seen.touch = Object.create(null) as Record<string, true>);
+    for (var i = 0; i < keys.length; i++) t[keys[i]] = true;
+}
+/* #212: the row is this tab's: changed since it last read or wrote the store, or written by an explicit action */
+function lmBagMine(seen: LmBagSeen, rows: Readonly<Record<string, string>>, k: string): boolean {
+    return rows[k] !== seen.rows[k] || seen.touch === true || (!!seen.touch && seen.touch[k] === true);
+}
+/** The text a save writes (null: nothing to write). raw: the store as just read; view: this tab's object and
+ * rows its rows; merge: the owner's own (the hotkeys), else the flat one: a row this tab changed is its own,
+ * another the stored one; a key the stored copy lacks (a version without it) this tab's, unless a removal
+ * took it away; a stored key this tab does not know (a newer version's) stays as it is unless this tab
+ * retired it. A store that is gone (a Restore in another tab) gets this tab's changed rows only, a damaged
+ * one this tab's object. */
+function lmBagText(name: string, raw: string | null, viewObj: object, rows: Record<string, string>, merge?: LmBagMerge): LmBagWrite {
+    var seen = _lmBagSeen[name];
+    /* any plain object: its own keys are read only */
+    var view = viewObj as Readonly<Record<string, unknown>>, own = Object.prototype.hasOwnProperty, k: string, i: number;
+    if (!seen || (raw === seen.raw && !seen.kept)) {
+        var ex = seen && !merge ? seen.extra : null;
+        if (!ex) return { text: JSON.stringify(viewObj), kept: false, gone: null, extra: null };
+        /* the unknown keys the store holds after this tab's, as the store had them */
+        var whole = Object.create(null) as Record<string, unknown>;
+        for (k in view) if (own.call(view, k)) whole[k] = view[k];
+        for (k in ex) if (!own.call(view, k)) whole[k] = ex[k];
+        return { text: JSON.stringify(whole), kept: false, gone: null, extra: ex };
+    }
+    var stored: Record<string, unknown> | null = null;
+    if (raw !== null) {
+        var parsed: unknown = null;
+        try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+        stored = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {};
+    }
+    if (merge) {
+        var mw = merge(stored, seen);
+        if (stored) mw.base = stored;
+        return mw;
+    }
+    var out = Object.create(null) as Record<string, unknown>, kept = false, n = 0;
+    /* the history's view of the write: this tab's keys only (lmBagHistory) */
+    var base = Object.create(null) as Record<string, unknown>, obj = Object.create(null) as Record<string, unknown>;
+    var gone = stored === null || seen.gone ? Object.create(null) as Record<string, true> : null;
+    var keys = Object.keys(view);
+    for (i = 0; i < keys.length; i++) {
+        k = keys[i];
+        var j = rows[k];
+        if (stored && own.call(stored, k)) base[k] = stored[k];
+        if (lmBagMine(seen, rows, k)) {
+            if (j !== undefined) { out[k] = view[k]; n++; }
+        } else if (stored && own.call(stored, k)) {
+            out[k] = stored[k]; n++;
+            if (!kept && JSON.stringify(stored[k]) !== j) kept = true;
+        } else if (gone && (stored === null || (seen.gone && seen.gone[k]))) {
+            if (j !== undefined) { gone[k] = true; kept = true; }
+        } else if (j !== undefined) { out[k] = view[k]; n++; }
+        if (own.call(out, k)) obj[k] = out[k];
+    }
+    /* #212 review (finding 1): a stored key this tab does not know stays, after this tab's keys */
+    var extra: Record<string, unknown> | null = null;
+    if (stored) {
+        for (k in stored) {
+            if (!own.call(stored, k) || own.call(view, k) || (seen.drop && seen.drop[k])) continue;
+            out[k] = stored[k];
+            (extra || (extra = Object.create(null) as Record<string, unknown>))[k] = stored[k];
+        }
+    }
+    /* the keys in this tab's order, as JSON.stringify(view) has them */
+    var text = stored === null && !n ? null : JSON.stringify(out);
+    var w: LmBagWrite = { text: text, kept: kept, gone: gone, extra: extra };
+    if (stored) { w.base = base; w.obj = obj; }
+    return w;
+}
+/* #212 review (finding 5): the settings history of a save (settings-io.js recordHistory): a write that merged another
+ * tab's rows records the change from the stored object it was put over to the object written, so an entry's "before"
+ * is what was really stored and another tab's rows are no change of this one; any other write this tab's view, as
+ * before. */
+function lmBagHistory(bag: LmSettingsHistoryBag, w: LmBagWrite, view: object) {
+    var io = window.LM && window.LM.settings;
+    if (!io || typeof io.recordHistory !== 'function') return;
+    if (w.base && w.text !== null) {
+        var cur: unknown = w.obj;
+        if (!cur) { try { cur = JSON.parse(w.text); } catch (e) { cur = null; } }
+        if (cur && typeof cur === 'object') { io.recordHistory(bag, cur, true, w.base); return; }
+    }
+    io.recordHistory(bag, view, true);
+}
+/** The rows of a collection (the named HUD and touch layouts), for an owner's merge of lmBagText: stored and view
+ * map a row's key to its value (a layout under its name, a field under its own key), storedRows / rows their rows,
+ * seen the store as this tab last read or wrote it, tomb the rows this tab deleted this session (key: the row it
+ * had then; kept in memory only), touched the rows an explicit action of this save wrote (a Save of a layout, a
+ * choice of the active one), which are its own even when they equal what this tab had (a Save of the old content
+ * after another tab changed it). A row this tab changed, added or deleted since then is its own; any other row is
+ * the stored one, so a row this tab has unchanged that the store lacks was deleted in another tab and stays
+ * deleted. A stored row this tab deleted earlier this session that is back unchanged (an older version's whole
+ * save) stays deleted too; changed there since, it is the other tab's. The stored rows keep their order, this
+ * tab's new ones follow. */
+function lmBagMergeRows(stored: Record<string, unknown>, storedRows: Record<string, string>, view: Record<string, unknown>, rows: Record<string, string>, seen: LmBagSeen, tomb: Record<string, string> | null, touched?: ReadonlyArray<string>): Record<string, unknown> {
+    var out = Object.create(null) as Record<string, unknown>, sk = Object.keys(stored), vk = Object.keys(view), i, k;
+    var mine = function (key: string) { return lmBagMine(seen, rows, key) || (!!touched && touched.indexOf(key) >= 0); };
+    for (i = 0; i < sk.length; i++) {
+        k = sk[i];
+        if (mine(k)) { if (rows[k] !== undefined) out[k] = view[k]; }
+        else if (rows[k] !== undefined || !tomb || tomb[k] !== storedRows[k]) out[k] = stored[k];
+    }
+    for (i = 0; i < vk.length; i++) {
+        k = vk[i];
+        if (!Object.prototype.hasOwnProperty.call(stored, k) && mine(k)) out[k] = view[k];
+    }
+    return out;
+}
+/* The settings export carries these stored keys with the gameplay settings: the configuration of
+ * the phone controls, the gamepad and the add-on windows. Configuration only: never game history,
+ * statistics, recordings, backups, secrets or plugin code; the exceptions the owner chose (#212,
+ * 2026-12-12) are the Director's watch list, the chosen special effect and the Practice bests. type: 'o' an object, 'a' an
+ * array, 's' plain text (not JSON; max: its longest length, re: its form); clear: the import removes it when the export has none (it described the settings being
+ * replaced). Each module checks the value again when it reads it. need (#212): the fields without which
+ * its owner reads the value as empty (the owner's own check, cleanConfig, cleanStore, cleanRadial ...:
+ * the feature scripts load on demand, so the registry carries it); an import that lacks one is refused
+ * for that key alone, before anything is written, and the device keeps its data. check (#212): the
+ * owner's own rule for the whole value, at the import (refused alone as need) and the export; lax: a
+ * stored value that does not fit is left out of the export instead of failing it (keys that an export
+ * never carried before, so a damaged one never stops the others). entries (#212 review): the owner's rule for
+ * each entry of a collection, at the import only (lmTwThemesFit ...): a value with an entry its owner drops is
+ * refused for that key alone; the export carries the stored value as before. */
+/** @type {LmExportKey[]} */
+var LM_EXPORT_KEYS: LmExportKey[] = [
+    { key: 'lmPresetUndo', type: 'o', clear: true },
+    { key: 'lm-mobile-prefs', type: 'o' },
+    { key: 'lmGamepad', type: 'o', need: { map: 'o' }, entries: lmPadMapFits },
+    { key: 'lm-mobile-layouts', type: 'o', entries: lmTouchLayoutsFit },
+    { key: 'lmHudLayouts', type: 'o', need: { list: 'a' }, entries: lmHudLayoutsFit },
+    { key: 'lmThemeWorkshop', type: 'o', need: { themes: 'a' }, entries: lmTwThemesFit },     /* the Theme workshop's saved themes (LMexpress/modules/themeworkshop.js) */
+    { key: 'lm-director', type: 'o' },
+    { key: 'lm-director-bookmarks', type: 'a', entries: lmMarksFit },
+    { key: 'lmPracticeCfg', type: 'o' },
+    /* Analytics: the Coach's objectives (LMexpress/modules/analytics.js) */
+    { key: 'lmAnalyticsGoals', type: 'o', need: { v: 1 } },
+    /* the small tools (LMexpress/modules/smalltools.js): the radial menu's commands and the
+     * screenshot options */
+    { key: 'lmRadialMenu', type: 'o', need: { items: 'a' }, entries: lmRadialFits },
+    /* importOnly: the old skin collections are player profiles now (lmMergeSkinCollections after
+     * the import's reload); an older export still brings its skins in, a new one has none */
+    { key: 'lmSkinCollections', type: 'o', importOnly: true, need: { items: 'o' } },
+    { key: 'lmSmallTools', type: 'o', need: { shot: 'o' } },
+    /* the muted notification categories (the read mark and the list filter stay on the device) */
+    { key: 'lmNotificationPrefs', type: 'o', only: ['muted'], need: { muted: 'o' } },
+    /* Settings > Voice (LMexpress/modules/voice/voice-chat.js): the chat prefix and the speech language */
+    { key: 'prefix', type: 's', max: 32 },
+    { key: 'lang', type: 's', max: 16, re: /^(?:default|[A-Za-z]{2,3}(?:-[A-Za-z]{2,4})?)$/ },
+    /* the Multibox players' profiles (P1..P6, lmMbSlotsPack): profile numbers only, never a
+     * connection, a login or a game; an older export has none and the device keeps its own */
+    { key: 'lmMbProfileSlots', type: 'o', only: ['v', 'slots'], need: { slots: 'a' }, entries: lmMbSlotsFit },
+    /* #212 portability (owner decision 2026-12-12). The Director's watch list (LMexpress/modules/director.js
+     * parseWatch: nicks of at most 60 characters, at most 20, read once at its load) */
+    { key: 'lm-director-watch', type: 'a', lax: true, check: lmWatchFits },
+    /* the special effect chosen in the Shop (shopscript.js; one or two effect names, as
+     * application._lmIsSpfxFormatValid): whether this account may use it is checked again when it is
+     * read (team-panels.js), so an import never grants one */
+    { key: 'isActualUsingSpecialEffectsSkin', type: 's', max: 65, re: /^[A-Za-z0-9_]{1,32}(?:;[A-Za-z0-9_]{1,32})?$/, lax: true },
+    /* the Practice bests (practice-sim.js validateStore: { v: 1, best: { arena: record }, hist }): the
+     * records and their ghosts; the run history stays on the device */
+    { key: 'lmPracticeStore', type: 'o', only: ['v', 'best'], need: { v: 1, best: 'o' }, lax: true, check: lmPracticeBestsFit }
+];
+/* #212: an imported or stored watch list the Director keeps (parseWatch drops what is not a nick) */
+/** @param {unknown} v @returns {boolean} */
+function lmWatchFits(v: unknown): boolean {
+    return Array.isArray(v) && v.length <= 20 && v.every(function (n) { return typeof n === 'string' && n.trim() !== '' && n.length <= 60; });
+}
+/* #212 review (finding 2): the owners' rules for a collection's entries, at the import boundary. Each check refuses a
+ * value with an entry its owner drops as unusable when it reads the store (themeworkshop.js cleanEntry, hudeditor.js
+ * and LMmobile-editor.js cleanStore, smalltools.js cleanRadial, gamepad.js cleanAction, director.js validBookmark,
+ * lmMbSlotsPack): written, such an import replaced the saved collection with fewer entries or none (the review's
+ * { v: 1, themes: [null] }). The feature scripts load on demand, so the registry carries the rules; settings.js
+ * runs each one against its owner's real cleaner. An empty collection is a legitimate replacement; entries the
+ * owner only merges (a repeated name) or leaves out past its limit are not refused. */
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
+function lmIsRec(v: unknown): v is Record<string, unknown> { return !!v && typeof v === 'object' && !Array.isArray(v); }
+/* a saved Theme Workshop theme: its id, and a theme with a value the theme schema takes */
+/** @param {unknown} v @returns {boolean} */
+function lmTwThemesFit(v: unknown): boolean {
+    var list = lmIsRec(v) ? v['themes'] : null;
+    return Array.isArray(list) && list.every(function (e) {
+        if (!lmIsRec(e) || typeof e['id'] !== 'string' || !/^[a-z0-9]{1,24}$/.test(e['id'])) return false;
+        var body = e['body'], th = lmIsRec(body) ? body['theme'] : null;
+        if (!lmIsRec(th)) return false;
+        const t: Record<string, unknown> = th, keys = Object.keys(t);
+        return keys.length <= 600 && keys.some(function (k) { return typeof lmThemeValue !== 'function' || lmThemeValue(k, t[k]) !== undefined; });
+    });
+}
+/* a layout name as the HUD editor keeps it (cleanName: not empty once control characters, < > and repeated spaces go) */
+/** @param {unknown} n @returns {boolean} */
+function lmLayoutNameFits(n: unknown): boolean {
+    return typeof n === 'string' && n.replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim() !== '';
+}
+/** @param {unknown} v @returns {boolean} */
+function lmHudLayoutsFit(v: unknown): boolean {
+    var list = lmIsRec(v) ? v['list'] : null;
+    return Array.isArray(list) && list.every(function (l) { return lmIsRec(l) && lmLayoutNameFits(l['name']); });
+}
+/* the touch controls of LMmobile-editor.js CONTROLS (1: the joystick, a zone with a size); settings.js keeps them equal */
+var LM_TOUCH_CONTROL_IDS: Record<string, number> = { joystick: 1, split: 0, feed: 0, x4: 0, x16: 0, multibox: 0, q1: 0, q2: 0, q3: 0, q4: 0, chat: 0, ping: 0, tactical: 0, voiceTactical: 0,
+    wave: 0, minimapDraw: 0, autoplay: 0, pause: 0, rewind: 0, forward: 0, zoomIn: 0, zoomOut: 0, freeSpec: 0, respawn: 0, menu: 0 };
+/* a number as the editor's num() reads it: a finite number or a numeric string */
+/** @param {unknown} v @returns {boolean} */
+function lmTouchNum(v: unknown): boolean {
+    v = typeof v === 'string' && v.trim() !== '' ? Number(v) : v;
+    return typeof v === 'number' && isFinite(v);
+}
+/* one orientation as the editor's cleanLayout keeps it: none (null or absent), or controls of which at least one is kept
+ * (a known control with cx and cy, the joystick also w and h); anything else reads as no layout and would replace a saved one */
+/** @param {unknown} l @returns {boolean} */
+function lmTouchLayoutFits(l: unknown): boolean {
+    if (l === null || l === undefined) return true;
+    var c = lmIsRec(l) ? l['controls'] : null;
+    if (!lmIsRec(c)) return false;
+    const ctl: Record<string, unknown> = c;
+    return Object.keys(ctl).some(function (id) {
+        var e = ctl[id];
+        return Object.prototype.hasOwnProperty.call(LM_TOUCH_CONTROL_IDS, id) && lmIsRec(e) && lmTouchNum(e['cx']) && lmTouchNum(e['cy']) &&
+            (!LM_TOUCH_CONTROL_IDS[id] || (lmTouchNum(e['w']) && lmTouchNum(e['h'])));
+    });
+}
+/* the named touch layouts the editor keeps (LMmobile-editor.js MAX_NAMED; settings.js keeps them equal) */
+var LM_TOUCH_MAX_NAMED = 12;
+/* a named layout's name as the editor's cleanName keeps it (at most 24 characters, no __proto__ / constructor / prototype), or null */
+/** @param {string} k @returns {string | null} */
+function lmTouchLayoutName(k: string): string | null {
+    var n = k.replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim();
+    return !n || n.length > 24 || n === '__proto__' || n === 'constructor' || n === 'prototype' ? null : n;
+}
+/* the named touch layouts as the editor's cleanStore keeps every one of them (#212 F04): at most 12, a name it keeps
+ * that no other entry also cleans to, and each orientation kept; the current layout too (#212 F06): none (absent or null,
+ * an orientation null: the default controls) or an object whose every orientation the editor keeps */
+/** @param {unknown} v @returns {boolean} */
+function lmTouchLayoutsFit(v: unknown): boolean {
+    if (!lmIsRec(v)) return false;
+    var cur = v['current'];
+    if (cur !== undefined && cur !== null && (!lmIsRec(cur) || !lmTouchLayoutFits(cur['landscape']) || !lmTouchLayoutFits(cur['portrait']))) return false;
+    var named = v['named'];
+    if (named === undefined) return true;
+    if (!lmIsRec(named)) return false;
+    const nm: Record<string, unknown> = named, keys = Object.keys(nm), seen: Record<string, number> = {};
+    return keys.length <= LM_TOUCH_MAX_NAMED && keys.every(function (k) {
+        var n = lmTouchLayoutName(k), e = nm[k];
+        if (n === null || !lmIsRec(e)) return false;
+        if (Object.prototype.hasOwnProperty.call(seen, n)) return false;
+        seen[n] = 1;
+        return lmTouchLayoutFits(e['landscape']) && lmTouchLayoutFits(e['portrait']);
+    });
+}
+/* how many named layouts of a set the editor's cleanStore keeps when it has room (#212 F03): the entries that are objects
+ * under a name it keeps, the first of the names that clean to one; a set over LM_TOUCH_MAX_NAMED loses the rest */
+/** @param {unknown} named @returns {number} */
+function lmTouchNamedKept(named: unknown): number {
+    if (!lmIsRec(named)) return 0;
+    const nm: Record<string, unknown> = named, seen: Record<string, number> = {};
+    var kept = 0;
+    Object.keys(nm).forEach(function (k) {
+        var n = lmTouchLayoutName(k);
+        if (n === null || !lmIsRec(nm[k]) || Object.prototype.hasOwnProperty.call(seen, n)) return;
+        seen[n] = 1;
+        kept++;
+    });
+    return kept;
+}
+/* the radial menu's commands: hotkey ids, never the ring itself */
+/** @param {unknown} v @returns {boolean} */
+function lmRadialFits(v: unknown): boolean {
+    var items = lmIsRec(v) ? v['items'] : null;
+    return Array.isArray(items) && items.every(function (id) { return typeof id === 'string' && /^hk-[A-Za-z0-9_-]{1,40}$/.test(id) && id !== 'hk-radialMenu'; });
+}
+/* the gamepad buttons: an action gamepad.js cleanAction stores (an older version's own action names too) */
+/** @param {unknown} v @returns {boolean} */
+function lmPadMapFits(v: unknown): boolean {
+    var map = lmIsRec(v) ? v['map'] : null;
+    if (!lmIsRec(map)) return false;
+    const m: Record<string, unknown> = map, old = { split: 1, feed: 1, doubleSplit: 1, split16: 1, multiboxSwap: 1, respawn: 1 };
+    return Object.keys(m).every(function (k) {
+        var a = m[k];
+        return typeof a === 'string' && (a === 'none' || a === 'menu' || Object.prototype.hasOwnProperty.call(old, a) || /^hk-[A-Za-z0-9_-]{1,40}$/.test(a));
+    });
+}
+/* the Director's bookmarks (director.js validBookmark: a place, a zoom of 0 or 0.01 to 40, an orientation 0 to 3) */
+/** @param {unknown} v @returns {boolean} */
+function lmMarksFit(v: unknown): boolean {
+    var fin = function (x: unknown): x is number { return typeof x === 'number' && isFinite(x); };
+    return Array.isArray(v) && v.every(function (b) {
+        if (!lmIsRec(b) || !fin(b['x']) || !fin(b['y']) || Math.abs(b['x']) > 1e6 || Math.abs(b['y']) > 1e6) return false;
+        var z = b['zoom'] == null ? 0 : b['zoom'], r = b['vnr'];
+        return fin(z) && (z === 0 || (z >= 0.01 && z <= 40)) && (r == null || r === 0 || r === 1 || r === 2 || r === 3);
+    });
+}
+/* the Multibox players' profiles: a profile's place (a whole number below 1000) or none */
+/** @param {unknown} v @returns {boolean} */
+function lmMbSlotsFit(v: unknown): boolean {
+    var slots = lmIsRec(v) ? v['slots'] : null;
+    return Array.isArray(slots) && slots.every(function (x) { return x === null || (typeof x === 'number' && x >= 0 && x < 1000 && x === Math.floor(x)); });
+}
+/* #212: Practice bests whose every record validateStore keeps (a score and a time; at most 24) */
+/** @param {unknown} v @returns {boolean} */
+function lmPracticeBestsFit(v: unknown): boolean {
+    var best = v && typeof v === 'object' ? (v as Record<string, unknown>)['best'] : null;
+    if (!best || typeof best !== 'object' || Array.isArray(best)) return false;
+    var keys = Object.keys(best);
+    return keys.length <= 24 && keys.every(function (k) {
+        var b = (best as Record<string, unknown>)[k];
+        if (!b || typeof b !== 'object' || Array.isArray(b)) return false;
+        var s = (b as Record<string, unknown>)['s'], t = (b as Record<string, unknown>)['t'];
+        return typeof s === 'number' && isFinite(s) && s >= 0 && s <= 1e7 && typeof t === 'number' && isFinite(t) && t >= 0;
+    });
+}
+/* The profile of each Multibox player, kept as 'lmMbProfileSlots': { v: 1, slots: [P1, P2 ... P6] },
+ * a profile's place in the profile list or null (none chosen). The players have no other identity
+ * than their slot and the profiles none than their place (the list only grows or shrinks at its
+ * end: a lower profile count moves the last ones aside and a higher one brings them back there).
+ * Preferences only: no socket, life, mass or generation, and loading it opens nothing. P1 and P2
+ * are also the saved pair (ogarioSelectedProfile / ogarioSelectedOldProfile) older versions read. */
+/** @param {unknown} slots @returns {{ v: number, slots: (number | null)[] }} */
+function lmMbSlotsPack(slots: unknown): { v: number, slots: (number | null)[] } {
+    var max = typeof LM_MB_MAX_PLAYERS === 'number' ? LM_MB_MAX_PLAYERS : 6, out = [], last = 0, i, v;
+    for (i = 0; i < max; i++) {
+        v = Array.isArray(slots) ? slots[i] : null;
+        v = typeof v === 'number' && v >= 0 && v < 1000 && v === Math.floor(v) ? v : null;
+        out.push(v);
+        if (v !== null) last = i + 1;
+    }
+    return { v: 1, slots: out.slice(0, last) };
+}
+/* the stored value (any value) as the slots (P1 at 0), each a profile of the n there are or null;
+ * null when nothing usable is stored (none yet: the saved pair is P1 / P2) */
+/** @param {unknown} raw the stored value (JSON boundary, checked below) @param {number} n the profile count @returns {(ProfileId | null)[] | null} */
+function lmMbSlotsRead(raw: unknown, n: number): (ProfileId | null)[] | null {
+    if (!raw || typeof raw !== 'object' || !Array.isArray((raw as {slots: unknown[]}).slots)) return null;
+    var s = lmMbSlotsPack((raw as {slots: unknown[]}).slots).slots;
+    /* a null place compares as 0 (below n) and stays null */
+    for (var i = 0; i < s.length; i++) if (!(/** @type {number} */ ((s[i]) as number) < n)) s[i] = null;
+    /* each one a profile of the n there are (or null) */
+    return /** @type {(ProfileId | null)[]} */ ((s) as (ProfileId | null)[]);
+}
+/** @param {LmExportKey} e @param {unknown} v @returns {boolean} */
+function lmExportFits(e: LmExportKey, v: unknown): boolean {
+    if (e.type === 's') return typeof v === 'string' && v.length <= e.max && (!e.re || e.re.test(v));
+    return e.type === 'a' ? Array.isArray(v) : !!v && typeof v === 'object' && !Array.isArray(v);
+}
+/* an imported value fits its key and has the fields its owner needs (LM_EXPORT_KEYS need, #212) */
+/** @param {LmExportKey} e @param {unknown} v the imported value (JSON boundary) @returns {boolean} */
+function lmImportFits(e: LmExportKey, v: unknown): boolean {
+    if (!lmExportFits(e, v) || (e.check && !e.check(v)) || (e.entries && !e.entries(v))) return false;
+    var need = e.need;
+    if (!need) return true;
+    return Object.keys(need).every(function (f) {
+        var w = need![f], x = (v as Record<string, unknown>)[f];
+        return w === 'a' ? Array.isArray(x) : w === 'o' ? !!x && typeof x === 'object' && !Array.isArray(x) : x === w;
+    });
+}
+/** @param {LmExportKey} e @param {unknown} v a value lmExportFits took (JSON boundary: parsed storage or import) @returns {unknown} */
+function lmExportPick(e: LmExportKey, v: unknown): unknown {
+    if (!e.only) return v;
+    /** @type {Record<string, unknown>} */
+    var out: Record<string, unknown> = {};
+    e.only.forEach(function (f) { if (Object.prototype.hasOwnProperty.call(v, f)) out[f] = (v as Record<string, unknown>)[f]; });
+    return out;
+}
+/* the registered keys found in storage ls, as { key: value } */
+/** @param {Storage} ls @param {boolean} [strict] @returns {Record<string, unknown>} */
+function lmExportExtras(ls: Storage, strict?: boolean): Record<string, unknown> {
+    /** @type {Record<string, unknown>} */
+    var out: Record<string, unknown> = {};
+    LM_EXPORT_KEYS.forEach(function (e) {
+        if (e.importOnly) return;
+        try {
+            var raw = ls.getItem(e.key);
+            var v = e.type === 's' ? raw : JSON.parse(raw || 'null');
+            if (lmExportFits(e, v) && (!e.check || e.check(v))) out[e.key] = lmExportPick(e, v);
+            else if (strict && raw !== null && !e.lax) throw new Error('Invalid stored export value');
+        } catch (err) { if (strict && !e.lax) throw err; }
+    });
+    return out;
+}
+/* writes the registered keys of an import through set(key, text) / remove(key) (the import's
+ * transaction); step(key) names the key being written, for the error message; get(key) reads the
+ * stored text (default localStorage) for the keys exported in part */
+/**
+ * @param {LmStoredSettings} src the parsed import
+ * @param {(key: string, text: string) => void} set
+ * @param {(key: string) => void} remove
+ * @param {(key: string) => void} [step]
+ * @param {(key: string) => string | null} [get]
+ */
+function lmImportExtras(src: LmStoredSettings, set: (key: string, text: string) => void, remove: (key: string) => void, step?: (key: string) => void, get?: (key: string) => string | null) {
+    LM_EXPORT_KEYS.forEach(function (e) {
+        if (step) step(e.key);
+        var v = Object.prototype.hasOwnProperty.call(src, e.key) ? src[e.key] : undefined;
+        /* a value its owner would read as empty is refused (need): this key stays as it is */
+        if (lmImportFits(e, v)) {
+            /* in part: the imported fields over this device's value (its other fields stay) */
+            if (e.only) {
+                var cur = null;
+                // Read failures must abort the owning transaction, not erase unexported fields.
+                var raw = get ? get(e.key) : window.localStorage.getItem(e.key);
+                try { cur = JSON.parse(raw || 'null'); } catch (err) { }
+                v = Object.assign(lmExportFits(e, cur) ? cur : {}, lmExportPick(e, v));
+            }
+            set(e.key, e.type === 's' ? v as string : JSON.stringify(v));
+        } else if (e.clear) remove(e.key);
+    });
+}
+/* The move of the old Skin collections window
+ * (lmSkinCollections: folders, tags and favourites of skin links) into the profiles. The fav field
+ * that profiles saved with the removed favourite stars may still have is ignored and dropped at the
+ * load (loadProfiles). */
+/* a skin link as it is compared: trimmed, not too long, printable */
+/** @param {string | null | undefined} u @returns {string} */
+function lmSkinLinkKey(u: string | null | undefined): string {
+    if (typeof u !== 'string') return '';
+    u = u.trim();
+    return u && u.length <= 600 && !/[\u0000-\u001f\u007f<>"]/.test(u) ? u : '';
+}
+/* a profile that holds nothing of the player's: no skin, no clan tag, its default name */
+/** @param {LmPlayerProfile | null | undefined} p @returns {boolean} */
+function lmProfileUnused(p: LmPlayerProfile | null | undefined): boolean {
+    return !!p && typeof p === 'object' && p.skinURL === '' && !p.clanTag &&
+        (p.nick === '' || /^Profile #\d+$/.test(p.nick));
+}
+/* The skin links kept in the old Skin collections (raw: the parsed lmSkinCollections, any value)
+ * into the player profiles (list) and the hidden ones (extra: ogarioPlayerProfilesExtra, the
+ * profiles above the profile count). A link no profile has becomes a profile: an unused one of the
+ * list first (not those in keep: the selected ones), else a new hidden one; its folder or first tag
+ * is its nick, else the default one; the old favourites get the visible profiles first. Folders,
+ * tags and favourite marks go. list and extra change in place; running it again adds nothing.
+ * Returns { added, hidden }. */
+/**
+ * @param {unknown} raw the parsed lmSkinCollections (JSON boundary, checked below)
+ * @param {LmPlayerProfile[]} list
+ * @param {LmPlayerProfile[]} extra
+ * @param {(number | null)[]} keep (null: a Multibox slot without a profile)
+ * @param {string} color
+ * @returns {{ added: number, hidden: number }}
+ */
+function lmMergeSkinCollections(raw: unknown, list: LmPlayerProfile[], extra: LmPlayerProfile[], keep: (number | null)[], color: string): { added: number, hidden: number } {
+    var res = { added: 0, hidden: 0 };
+    /** @param {object} o @param {string} k */
+    var own = function (o: object, k: string) { return Object.prototype.hasOwnProperty.call(o, k); };
+    var items = raw && typeof raw === 'object' && (raw as Record<string, unknown>)['items'] && typeof (raw as Record<string, unknown>)['items'] === 'object' && !Array.isArray((raw as Record<string, unknown>)['items']) ? (raw as Record<string, unknown>)['items'] : null;
+    if (!items || !Array.isArray(list) || !Array.isArray(extra)) return res;
+    if (!Array.isArray(keep)) keep = [];
+    var at = /** @type {Record<string, LmPlayerProfile>} */ (({}) as Record<string, LmPlayerProfile>), free = /** @type {number[]} */ (([]) as number[]), todo = /** @type {{ url: string, it: LmOldSkinItem, fav: boolean, n: number }[]} */ (([]) as { url: string, it: LmOldSkinItem, fav: boolean, n: number }[]);
+    list.concat(extra).forEach(function (p) {
+        var k = p && typeof p === 'object' ? lmSkinLinkKey(p.skinURL) : '';
+        if (k && !own(at, k)) at[k] = p;
+    });
+    list.forEach(function (p, i) { if (keep.indexOf(i) < 0 && lmProfileUnused(p)) free.push(i); });
+    /** @param {LmOldSkinItem} it */
+    var name = function (it: LmOldSkinItem) {
+        var n = typeof it.f === 'string' && it.f.trim() ? it.f : Array.isArray(it.t) && typeof it.t[0] === 'string' ? it.t[0] : '';
+        return n.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 15);
+    };
+    /* the old window kept at most 500 */
+    Object.keys(items as object).slice(0, 500).forEach(function (k, n) {
+        var url = lmSkinLinkKey(k), it = (items as Record<string, unknown>)[k];
+        if (url && it && typeof it === 'object' && !Array.isArray(it)) todo.push({ url: url, it: it as LmOldSkinItem, fav: (it as LmOldSkinItem).s === true, n: n });
+    });
+    /* the favourites first: they get the visible profiles */
+    todo.sort(function (a, b) { return (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || a.n - b.n; });
+    todo.forEach(function (x) {
+        var p = own(at, x.url) ? at[x.url] : null;
+        if (p) return;
+        /* free.length checked */
+        var slot = free.length ? /** @type {number} */ ((free.shift()) as number) : -1, nick = name(x.it);
+        if (slot >= 0) p = list[slot];
+        else { p = { nick: '', clanTag: '', skinURL: '', color: color }; extra.push(p); res.hidden++; }
+        p.nick = nick || 'Profile #' + (slot >= 0 ? slot + 1 : list.length + extra.length);
+        p.skinURL = x.url;
+        at[x.url] = p;
+        res.added++;
+    });
+    return res;
+}
+/* ─── §3.3 profiles — Player Profile Storage ─── */
+/** @type {LmPlayerProfile[]} */
+var profiles: LmPlayerProfile[] = [];
+var ogarcopythelb = {
+    nick: 'I<3Legendmod',
+    clanTag: '?',
+    skinURL: '',
+    color: defaultSettings.mainColor
+};
+
+
+var lang = (window.LMi18n && window.LMi18n.lang()) || 'en';
+userLanguage = window.navigator.language || window.navigator.userLanguage;
+/* The labels in the language chosen in Choose Language (localStorage 'languagemod'), English under them
+ * for any label not translated yet. Quick chat commands (comm0..comm50) are sent to teammates: they stay
+ * English in every language but Polish (settings.json has them so). */
+/** @param {string} [code] @returns {Record<string, string>} */
+function _lmBuildLabels(code?: string): Record<string, string> {
+    return window.LMi18n ? window.LMi18n.prefixed('settings.', code || lang) : {};
+}
+window._lmBuildLabels = _lmBuildLabels;
+var textLanguage = _lmBuildLabels(lang);
+if (!textLanguage) textLanguage = displayText['en'] || {};
+displayText[lang] = textLanguage;
+/* Expose textLanguage globally so hotkeysCommand.js (loaded as a separate <script>) and the modules can
+ * read the labels. A language change updates this same object (rows built later, hotkey names and
+ * tooltips read it anew); the rows already built are renamed by the handlers below. */
+window.textLanguage = textLanguage;
+if (window.LMi18n) window.LMi18n.onChange(/** @param {string} code */ function (code: string) {
+    var fresh = _lmBuildLabels(code), k;
+    for (k in fresh) if (fresh.hasOwnProperty(k) && !/^comm\d+$/.test(k)) textLanguage[k] = fresh[k];
+    lang = code;
+});
+/* Choose Language: the Theme tab rows take the new names at once, each by its own setting (its colour,
+ * font, list, field or slider id); LMexpress/utils/LanguagePackHandler.js named them by row position, which
+ * gave rows the names of other settings. */
+if (window.LMi18n) window.LMi18n.onChange(function () {
+    if (typeof $ !== 'function') return;
+    /* a name written with ": " before its value keeps it (Theme > HUD text size lost it) */
+    /** @param {Element} el @param {string} s */
+    var name = function (el: Element, s: string) {
+        /* nodeType 3: a text node, its nodeValue is its text */
+        for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(/** @type {string} */ ((n.nodeValue) as string))) { n.nodeValue = /:\s*$/.test(/** @type {string} */ ((n.nodeValue) as string)) && !/:\s*$/.test(s) ? s + ': ' : s; return; }
+        el.insertBefore(document.createTextNode(s), el.firstChild);
+    };
+    $('#theme .color-box, #theme .font-box, #theme .preset-box, #theme .input-box, #theme .slider-box, #theme .lm-theme-switch').each(/** @this {HTMLElement} */ function (this: HTMLElement) {
+        var t = this.querySelector('.title-box, .value-label, .lm-theme-switch-name'), f = this.querySelector('input[id], select[id]');
+        if (!t || !f || t.hasAttribute('data-i18n')) return;
+        var s = textLanguage[f.id.replace(/-slider$/, '')];
+        if (typeof s === 'string' && s) name(t, s);
+    });
+    /* the rest of the Settings tab that is not a switch, slider or heading (renamed below by
+     * data-lm-key): the text fields and lists with a name (Hide chat messages containing, Snapped
+     * directions), the notes, the search box; they kept the language the menu
+     * was built in until a reload */
+    /** @param {string} k */
+    var own = function (k: string) { var s = k && textLanguage[k]; return typeof s === 'string' && s ? s : ''; };
+    $('#og-options .options-box .input-box').each(/** @this {HTMLElement} */ function (this: HTMLElement) {
+        var t = this.querySelector('.title-box'), f = this.querySelector('input[id], select[id]'), s;
+        if (t && f && !t.hasAttribute('data-i18n') && (s = own(f.id.replace(/-select$/, '')))) name(t, s);
+    });
+    if (window.lmT) $('#lm-settings-search').attr('placeholder', '\uD83D\uDD0D ' + window.lmT('searchSettings'));
+    /* the "Needs: ..." / "Not available on this server" notes under the rows */
+    if (window.application && typeof application._lmDepRefresh === 'function') application._lmDepRefresh();
+});
+/* Choose Language: the Settings tab's switches, sliders and section headings take the new names at once
+ * (they kept the language they were built in until a reload, and the language pack handler's English
+ * replacements stayed after a switch back). Only rows built from their own setting's name carry
+ * data-lm-key (addOptions, addOptionTo, addSliderBox); the text before the switch or the ": " stays. */
+if (window.LMi18n) window.LMi18n.onChange(function () {
+    var root = document.getElementById('og-options');
+    if (!root) return;
+    var rows = root.querySelectorAll('[data-lm-key]');
+    for (var i = 0; i < rows.length; i++) {
+        /* the rows were found by [data-lm-key] */
+        var s = textLanguage[/** @type {string} */ ((rows[i].getAttribute('data-lm-key')) as string)];
+        if (typeof s !== 'string' || !s || s.indexOf('<') >= 0) continue;
+        /* nodeType 3: a text node, its nodeValue is its text; the pattern matches every text */
+        for (var n = rows[i].firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(/** @type {string} */ ((n.nodeValue) as string))) {
+            var m = /** @type {RegExpExecArray} */ ((/^(\s*)[\s\S]*?(\s*:?\s*)$/.exec(/** @type {string} */ ((n.nodeValue) as string))) as RegExpExecArray);
+            n.nodeValue = m[1] + s + m[2];
+            break;
+        }
+    }
+});
+
+defineChatCommand();
+function defineChatCommand() {
+    window.chatCommand = {
+        comm0: textLanguage['comm0'],
+        comm1: textLanguage['comm1'],
+        comm2: textLanguage['comm2'],
+        comm3: textLanguage['comm3'],
+        comm4: textLanguage['comm4'],
+        comm5: textLanguage['comm5'],
+        comm6: textLanguage['comm6'],
+        comm7: textLanguage['comm7'],
+        comm8: textLanguage['comm8'],
+        comm9: textLanguage['comm9'],
+        comm10: textLanguage['comm10'],
+        comm11: textLanguage['comm11'],
+        comm12: textLanguage['comm12'],
+        comm13: textLanguage['comm13'],
+        comm14: textLanguage['comm14'],
+        comm15: textLanguage['comm15'],
+        comm16: textLanguage['comm16'],
+        comm17: textLanguage['comm17'],
+        comm18: textLanguage['comm18'],
+        comm19: textLanguage['comm19'],
+        comm20: textLanguage['comm20'],
+        comm21: textLanguage['comm21'],
+        comm22: textLanguage['comm22'],
+        comm23: textLanguage['comm23'],
+        comm24: textLanguage['comm24'],
+        comm25: textLanguage['comm25'],
+        comm26: textLanguage['comm26'],
+        comm27: textLanguage['comm27'],
+        comm28: textLanguage['comm28'],
+        comm29: textLanguage['comm29'],
+        comm30: textLanguage['comm30'],
+        comm31: textLanguage['comm31'],
+        comm32: textLanguage['comm32'],
+        comm33: textLanguage['comm33'],
+        comm34: textLanguage['comm34'],
+        comm35: textLanguage['comm35'],
+        comm36: textLanguage['comm36'],
+        comm37: textLanguage['comm37'],
+        comm38: textLanguage['comm38'],
+        comm39: textLanguage['comm39'],
+        comm40: textLanguage['comm40'],
+        comm41: textLanguage['comm41'],
+        comm42: textLanguage['comm42'],
+        comm43: textLanguage['comm43'],
+        comm44: textLanguage['comm44'],
+        comm45: textLanguage['comm45'],
+        comm46: textLanguage['comm46'],
+        comm47: textLanguage['comm47'],
+        comm48: textLanguage['comm48'],
+        comm49: textLanguage['comm49'],
+        comm50: textLanguage['comm50']
+    }
+}
+/* The first entry of the FB friends list (LM.fbOnline) with this id, as list.find(e => e.id === id),
+ * from an index made once per list: opcode 5 builds a new list, a reset empties it, so the index is
+ * made again when the list or its length changes. Leaderboard and cell records asked with a scan each. */
+/** @type {{ list: ArrayLike<LmFbFriend> | null, n: number, map: Map<unknown, LmFbFriend> | null }} */
+var _lmFbIdx: { list: ArrayLike<LmFbFriend> | null, n: number, map: Map<unknown, LmFbFriend> | null } = { list: null, n: -1, map: null };
+/** @param {ArrayLike<LmFbFriend> | null | undefined} list @param {unknown} id @returns {LmFbFriend | undefined} */
+function _lmFbFriend(list: ArrayLike<LmFbFriend> | null | undefined, id: unknown): LmFbFriend | undefined {
+    if (!list || !list.length || id !== id) return undefined;
+    var x = _lmFbIdx;
+    if (x.list !== list || x.n !== list.length) {
+        var m = new Map();
+        for (var i = 0; i < list.length; i++) if (list[i] && !m.has(list[i].id)) m.set(list[i].id, list[i]);
+        x.list = list;
+        x.n = list.length;
+        x.map = m;
+    }
+    /* made above whenever the list or its length changed */
+    return /** @type {Map<unknown, LmFbFriend>} */ ((x.map) as Map<unknown, LmFbFriend>).get(id);
+}
+//var thelegendmodproject = function(t, e, i) {
+window._lmCore_map_settings = true;

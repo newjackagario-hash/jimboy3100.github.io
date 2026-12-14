@@ -1,0 +1,65 @@
+{
+  "entity": "https://www.legendmod.ml/#extension",
+  "updated": "2026-12-12",
+  "name": "Legend Express Agar.io Extension",
+  "manifestVersion": 3,
+  "version": "1.9.1",
+  "versionScope": "Repository package; Chrome Web Store publication is separate",
+  "publishedChromeVersion": "1.9.1",
+  "publishedChromeVersionVerified": "2026-12-12",
+  "author": "Jimboy3100",
+  "description": "Legend Express is the Chrome extension component of Legend Mod. It injects Legend Mod features into supported game websites.",
+  "installUrl": "https://chromewebstore.google.com/detail/legend-express-agario-ext/nmkhchnpjlcnicfchpkhckidmmmondja",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "hostPermissions": [
+    "agar.io",
+    "jimboy3100.github.io",
+    "legendmod.ml",
+    "sigmally.com",
+    "senpa.io"
+  ],
+  "contentScripts": {
+    "runAt": "document_start",
+    "matches": ["agar.io"]
+  },
+  "background": "service_worker",
+  "privacy": {
+    "scope": "Extension adapter only; the loaded Legend Mod game communicates with its services as described in the privacy policy",
+    "collectsPersonalData": false,
+    "transmitsDataExternally": false,
+    "storesDataExternally": false,
+    "policyUrl": "https://www.legendmod.ml/privacy.html"
+  },
+  "supportedGames": [
+    {
+      "name": "Agar.io",
+      "domain": "agar.io",
+      "injectionMethod": "content_script"
+    },
+    {
+      "name": "Expanding Land",
+      "domain": "expanding.land",
+      "injectionMethod": "web_client"
+    },
+    {
+      "name": "Sigmally",
+      "domain": "sigmally.com",
+      "injectionMethod": "game_client"
+    },
+    {
+      "name": "Senpa.io",
+      "domain": "senpa.io",
+      "injectionMethod": "game_client"
+    }
+  ],
+  "features": [
+    "Custom skins and video skins",
+    "Theme customization (160+ properties)",
+    "Configurable controls and hotkeys (knowledge/controls.json lists the commands)",
+    "Multiboxing (2 to 6 players from one tab)",
+    "Replay Studio with timeline and bookmarks",
+    "Gamepad support (16 buttons)",
+    "Accessibility options",
+    "16 languages"
+  ]
+}
