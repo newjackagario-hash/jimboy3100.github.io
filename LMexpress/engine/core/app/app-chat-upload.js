@@ -874,7 +874,7 @@
                     var r = '';
                     /* optional dim #id before the nick: relay player ids only (not 0 / server lines, whose ids are made up per nick from 0x40000001) */
                     var _lmIdTag = defaultmapsettings.chatShowId && plId != null && +plId > 0 && +plId < 0x40000000 ? '<span class="lm-chat-id" style="opacity:.5;font-size:85%;font-weight:normal;">#' + (+plId) + '</span> ' : '';
-                    /* (LM) / (AT) / (OVH) before a teammate's nick while AgarTool or Agarbot.ovh team is on (app-ppv7.js _lmTeamNetTag) */
+                    /* (LM) / (AT) / (OVH) before a teammate's nick while Legend Mod is in an AgarTool room or Agarbot.ovh team is on (app-ppv7.js _lmTeamNetTag) */
                     var _lmNet = _lmChatSource !== 'replay' && typeof this._lmTeamNetTag === 'function' ? this._lmTeamNetTag(plId) : '';
                     var _lmNetTag = _lmNet ? '<span class="lm-chat-net" style="opacity:.75;font-size:85%;font-weight:bold;">(' + _lmNet + ')</span> ' : '';
                     /* the same line again from the same sender: its first line counts it (×N), nothing new is shown */

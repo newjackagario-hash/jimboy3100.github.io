@@ -429,8 +429,8 @@ function minimapCell(this: minimapCell, envId: number | string, cb: string, i: s
         }
     };
 
-    /* The minimap name: the nick, with (LM) / (AT) / (OVH) before it while AgarTool or Agarbot.ovh team
-     * is on (application._lmTeamNetTag) */
+    /* The minimap name: the nick, with (LM) / (AT) / (OVH) before it while Legend Mod is in an AgarTool room
+     * or Agarbot.ovh team is on (application._lmTeamNetTag) */
     /** @this {minimapCell} */
     this._lmNickLabel = function (this: minimapCell) {
         var a = window.application;

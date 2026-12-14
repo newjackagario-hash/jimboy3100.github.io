@@ -108,6 +108,9 @@ interface LmApplication {
     marqueeSkins(t: string): void;
     /* e: the loaded picture (a <video> for a video skin); t: the id of the preview it goes in */
     changeSkinPreview(e: LmSkinImage, t: string): void;
+    /* #241 the enlarged video of the video skin popover (a: #skin-popover): bind false frees it and
+     * removes its handlers, bind true then adds them (muted inline play on shown, freed on hide) */
+    _lmSkinPopoverMedia(a: LmJQuery, bind: boolean): void;
     /* t: the skin URL; e: the id of the preview element */
     setSkinPreview(t: string, e: string): void;
     /* the latest load of each preview (only it may show its picture) */
@@ -126,6 +129,8 @@ interface LmApplication {
     syncFromMbSlots(): void;
     eraseProfileboxShadow(): void;
     updateProfileSlotTags(): void;
+    /* #240: the account badge of each profile circle (spect/mb-login.js lmMbPaccView) */
+    _lmProfileAccBadges(): void;
     /* a player slot (1..6) in the session now: 2 controlled, 1 plays, 0 does not */
     _lmMbSlotState(sl: number): 0 | 1 | 2;
     /* Add Player waits for the user to choose the profile of slot (2..6): the notice, the menu */

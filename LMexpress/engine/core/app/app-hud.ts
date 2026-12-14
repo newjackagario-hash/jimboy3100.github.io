@@ -458,7 +458,7 @@
             if (p.lbgpi === -2) return cell(p.temp === true ? 'Temp. Socket' : this.calculateMapSector(p.x, p.y));
             return '';
         },
-        /* (LM) / (AT) / (OVH) before a teammate's nick while AgarTool or Agarbot.ovh team is on (app-ppv7.js _lmTeamNetTag) */
+        /* (LM) / (AT) / (OVH) before a teammate's nick while Legend Mod is in an AgarTool room or Agarbot.ovh team is on (app-ppv7.js _lmTeamNetTag) */
         _lmTop5NetHtml(p) {
             var tag = typeof this._lmTeamNetTag === 'function' ? this._lmTeamNetTag(p.id) : '';
             return tag ? '<span class="lm-team-net" style="opacity:.75;font-size:85%;">(' + tag + ')</span> ' : '';

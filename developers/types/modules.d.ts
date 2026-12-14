@@ -728,6 +728,9 @@ interface LmProfile {
     /* profile/profile-sync.js: the profile tab and menu buttons */
     initMenuButtons?: () => boolean | undefined;
     syncProfileTabUI?: (skipEconomy?: boolean) => void;
+    /* #240: the account the Profiles tab shows (idx a profile place; null: P1's, as before) and its account line */
+    inspect?: (idx: number | null) => void;
+    viewApply?: () => void;
     /* profile/promo-banner.js */
     parseRewardToken?: (href: string) => string;
     renderPromoRewardBanner?: () => void;
@@ -1347,6 +1350,8 @@ interface LmAgarToolApi {
     /* true when the line went to the relay (echoed: it was sent to the game chat too) */
     sendChat(text: string | null | undefined, echoed?: boolean): boolean;
     status(): { on: boolean; open: boolean; ready: boolean; id: string; room: string; members: number };
+    /* in a room now, without an allocation (the (LM) / (AT) / (OVH) tags, app-ppv7.js _lmTeamNetTag) */
+    inRoom?(): boolean;
     /* the inner parts, for the tests */
     _test?: object;
 }
