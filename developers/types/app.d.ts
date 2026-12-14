@@ -589,7 +589,7 @@ interface LmApplication {
     lmWaveOffsetY(): number;
     /* axis 0: x, 1: y */
     lmTeamScale(axis: number): number;
-    /* 'LM', 'AT' or 'OVH': the network a teammate or chat line came over (its id), while AgarTool team or Agarbot.ovh team is on; else '' */
+    /* 'LM', 'AT' or 'OVH': the network a teammate or chat line came over (its id), while Legend Mod is in an AgarTool room or Agarbot.ovh team is on; else '' */
     _lmTeamNetTag(id: unknown): string;
     lmTeamWorldOut(view: DataView): LmPlayerPoint;
     /* a point of lmMyPosition's frame in world units, into out ([x, y]) */

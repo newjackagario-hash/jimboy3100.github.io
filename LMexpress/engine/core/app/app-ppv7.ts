@@ -845,12 +845,14 @@
             return !LM.isLegendWorld && typeof k === 'number' && Number.isFinite(k) && k > 0 ? k : 1;
         },
         /* (LM) / (AT) / (OVH): the network a teammate, a team list row or a chat line came over, shown
-         * while AgarTool team or Agarbot.ovh team is on (with the relay alone every teammate is one).
+         * while Legend Mod is in an AgarTool room (modules/agartool.js: a clan tag on agar.io) or Agarbot.ovh
+         * team is on (with the relay alone every teammate is one).
          * id: a teamPlayers / top5 id or a chat sender: 'at:..' AgarTool (modules/agartool.js), 'ovh:..'
          * Agarbot.ovh (modules/ovh.js), a relay player id or its multibox player '<id>:<slot>' the relay.
          * '' for us, the game chat (ids from 0x40000001) and anything else. */
         _lmTeamNetTag(id) {
-            if (!defaultmapsettings.agarToolTeam && !defaultmapsettings.ovhTeam) return '';
+            var at = window.LMAgarTool;
+            if (!defaultmapsettings.ovhTeam && !(at && typeof at.inRoom === 'function' && at.inRoom())) return '';
             var n = NaN;
             if (typeof id === 'string') {
                 if (id.indexOf('at:') === 0) return 'AT';

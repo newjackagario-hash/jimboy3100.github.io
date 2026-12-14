@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Legend Express (newjackagario-hash dev)
 // @namespace    Legend Express Agario Mod - newjackagario-hash dev
-// @version      1.9.5.202612140232
+// @version      1.9.5.202612140251
 // @description  Agario Mod - Legend,Ogario,Kitty,Old Skins,Animated Skins,Language Packs,Manual User Scripts,Chat,60++ Macros/Hotkeys(Tricksplit,Doublesplit,Quick Feeding,Popsplit,Auto Coins,Freeze Cell Macro,Auto respawn)
 // @homepage     https://jimboy3100.github.io
 // @author       Jimboy3100
@@ -29,7 +29,7 @@
 // @connect      legendmod.ml
 // @connect      raw.githubusercontent.com
 // ==/UserScript==
-// GENERATED for newjackagario-hash's dev branch from LMexpress.user.js (jimboy3100 82a78178b, Legend Express 1.9.5).
+// GENERATED for newjackagario-hash's dev branch from LMexpress.user.js (jimboy3100 4c7c6e797, Legend Express 1.9.5).
 // TEST BUILD: the scripts this fork changed come from its dev branch, everything else from www.legendmod.ml.
 // Turn the normal Legend Express script off in Tampermonkey while this one is on. Never in a pull request.
 // Legend Mod by Jimboy3100
