@@ -331,7 +331,7 @@ function setGUIEvents() {
  * @param {string} i skin id
  * @param {string} s skin URL
  */
-interface minimapCell { id: string | number; nick: string; skinID: string; skinURL: string; lbgpi: number; x: number; y: number; lastX: number; lastY: number; positionInitialized: boolean; _lmPosAt?: number; mass: number; clanTag: string; color: string | null; customColor: string; alive: boolean; updateTime: number | null; pi2: number; _nickCache: HTMLCanvasElement | null; _nickCacheKey: string | null; setColor(i: unknown, inRevIdx: unknown): void; setPosition(px: number, py: number): void; _lmNickLabel(): string; _buildNickCacheKey(): string; _renderNickCache(): void; drawPosition(options: CanvasRenderingContext2D, margin: number, mult: number, startcode: unknown, endcode: unknown, value: string): void; }
+interface minimapCell { id: string | number; nick: string; skinID: string; skinURL: string; lbgpi: number; x: number; y: number; lastX: number; lastY: number; positionInitialized: boolean; _lmPosAt?: number; mass: number; clanTag: string; color: string | null; customColor: string; alive: boolean; updateTime: number | null; pi2: number; _nickCache: HTMLCanvasElement | null; _nickCacheKey: string | null; setColor(i: unknown, inRevIdx: unknown): void; setPosition(px: number, py: number): void; _buildNickCacheKey(): string; _renderNickCache(): void; drawPosition(options: CanvasRenderingContext2D, margin: number, mult: number, startcode: unknown, endcode: unknown, value: string): void; }
 function minimapCell(this: minimapCell, envId: number | string, cb: string, i: string, s: string) {
     this.id = envId;
     this.nick = cb;
@@ -429,15 +429,6 @@ function minimapCell(this: minimapCell, envId: number | string, cb: string, i: s
         }
     };
 
-    /* The minimap name: the nick, with (LM) / (AT) / (OVH) before it while Legend Mod is in an AgarTool room
-     * or Agarbot.ovh team is on (application._lmTeamNetTag) */
-    /** @this {minimapCell} */
-    this._lmNickLabel = function (this: minimapCell) {
-        var a = window.application;
-        var tag = a && typeof a._lmTeamNetTag === 'function' ? a._lmTeamNetTag(this.id) : '';
-        return tag ? '(' + tag + ') ' + this.nick : this.nick;
-    };
-
     /*
      * Build a cache key from all settings that affect
      * the nick text appearance.  If anything changes
@@ -446,7 +437,7 @@ function minimapCell(this: minimapCell, envId: number | string, cb: string, i: s
     /** @this {minimapCell} */
     this._buildNickCacheKey = function (this: minimapCell) {
         return (
-            this._lmNickLabel() + '|' +
+            this.nick + '|' +
             defaultSettings.miniMapNickFontWeight + '|' +
             defaultSettings.miniMapNickSize + '|' +
             defaultSettings.miniMapNickFontFamily + '|' +
@@ -485,8 +476,7 @@ function minimapCell(this: minimapCell, envId: number | string, cb: string, i: s
             /** @type {LmMinimapCellCtor} */ ((minimapCell) as LmMinimapCellCtor)._measureCtx = /** @type {CanvasRenderingContext2D} */ ((mc.getContext('2d')) as CanvasRenderingContext2D);
         }
         /** @type {CanvasRenderingContext2D} */ ((/** @type {LmMinimapCellCtor} */ ((minimapCell) as LmMinimapCellCtor)._measureCtx) as CanvasRenderingContext2D).font = font;
-        var label = this._lmNickLabel();
-        var metrics = /** @type {CanvasRenderingContext2D} */ ((/** @type {LmMinimapCellCtor} */ ((minimapCell) as LmMinimapCellCtor)._measureCtx) as CanvasRenderingContext2D).measureText(label);
+        var metrics = /** @type {CanvasRenderingContext2D} */ ((/** @type {LmMinimapCellCtor} */ ((minimapCell) as LmMinimapCellCtor)._measureCtx) as CanvasRenderingContext2D).measureText(this.nick);
         var textWidth = Math.ceil(metrics.width);
         var strokePad = defaultSettings.miniMapNickStrokeSize || 0;
         var fontSize = defaultSettings.miniMapNickSize || 10;
@@ -511,11 +501,11 @@ function minimapCell(this: minimapCell, envId: number | string, cb: string, i: s
         if (strokePad > 0) {
             ctx.lineWidth = strokePad;
             ctx.strokeStyle = defaultSettings.miniMapNickStrokeColor;
-            ctx.strokeText(label, cx, cy);
+            ctx.strokeText(this.nick, cx, cy);
         }
 
         ctx.fillStyle = defaultSettings.miniMapNickColor;
-        ctx.fillText(label, cx, cy);
+        ctx.fillText(this.nick, cx, cy);
     };
 
     /**

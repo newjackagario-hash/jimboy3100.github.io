@@ -432,12 +432,15 @@
     /* Spectator director (auto camera, watchlist, camera bookmarks, broadcast HUD, leaderboard history):
      * does nothing until its panel is opened or one of its hotkeys (no default keys) is used */
     L.load('director', 'https://www.legendmod.ml/LMexpress/modules/director.js?v=' + v());
-    /* AgarTool team: AgarTool players with my tag on the same agar.io server as teammates (always on; no socket or timer off agar.io or without a clan tag) */
+    /* AgarTool team: AgarTool players with my tag on the same agar.io server as teammates (always on, also without a tag; no socket or timer off agar.io) */
     L.load('agarTool', 'https://www.legendmod.ml/LMexpress/modules/agartool.js?v=' + v());
-    /* Agarbot.ovh team: Agarbot.ovh players on the same agar.io server as teammates (no socket or timer while its option is off) */
+    /* Agarbot.ovh team: Agarbot.ovh players on the same agar.io server as teammates (always on; no socket or timer off agar.io) */
     L.load('ovh', 'https://www.legendmod.ml/LMexpress/modules/ovh.js?v=' + v());
     /* where AgarTool and Agarbot.ovh players are on our map (their connections can be mirrored): used by the two above, nothing on its own */
     L.load('teamFrames', 'https://www.legendmod.ml/LMexpress/modules/team-frames.js?v=' + v());
+    /* Music FX (#243, experimental, off by default): no audio, socket or timer until its switch is clicked;
+     * teammates' effects are drawn only while samples arrive */
+    L.load('musicFx', 'https://www.legendmod.ml/LMexpress/modules/musicfx.js?v=' + v());
     /* Death recap (no listeners or timers while its option is off) */
     L.load('deathRecap', 'https://www.legendmod.ml/LMexpress/modules/deathrecap.js?v=' + v());
     /* Game stats for the Replays window's Dashboard, Heatmaps, Coach and Objectives; every game is recorded.

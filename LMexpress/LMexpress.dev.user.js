@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Legend Express (newjackagario-hash dev)
 // @namespace    Legend Express Agario Mod - newjackagario-hash dev
-// @version      1.9.5.202612140251
+// @version      1.9.5.202612140421
 // @description  Agario Mod - Legend,Ogario,Kitty,Old Skins,Animated Skins,Language Packs,Manual User Scripts,Chat,60++ Macros/Hotkeys(Tricksplit,Doublesplit,Quick Feeding,Popsplit,Auto Coins,Freeze Cell Macro,Auto respawn)
 // @homepage     https://jimboy3100.github.io
 // @author       Jimboy3100
@@ -29,7 +29,7 @@
 // @connect      legendmod.ml
 // @connect      raw.githubusercontent.com
 // ==/UserScript==
-// GENERATED for newjackagario-hash's dev branch from LMexpress.user.js (jimboy3100 4c7c6e797, Legend Express 1.9.5).
+// GENERATED for newjackagario-hash's dev branch from LMexpress.user.js (jimboy3100 502f93fc8, Legend Express 1.9.5).
 // TEST BUILD: the scripts this fork changed come from its dev branch, everything else from www.legendmod.ml.
 // Turn the normal Legend Express script off in Tampermonkey while this one is on. Never in a pull request.
 // Legend Mod by Jimboy3100
@@ -1540,7 +1540,7 @@ function loadLegendPage() {
  * later) into the fork's copy. raw.githubusercontent.com serves text/plain, which a <script src> refuses,
  * so the copies run from blob: URLs. A file that did not download runs from www.legendmod.ml. ---- */
 var LMDEV_BASE = "https://raw.githubusercontent.com/newjackagario-hash/jimboy3100.github.io/dev/";
-var LMDEV_FILES = ["LMexpress/engine/core/app/app-chat-state.js", "LMexpress/engine/core/app/app-chat-upload.js", "LMexpress/engine/core/app/app-hud.js", "LMexpress/engine/core/app/app-menu-build.js", "LMexpress/engine/core/app/app-ppv7.js", "LMexpress/engine/core/loader/feature-loaders.js", "LMexpress/engine/core/settings/map-settings.js", "LMexpress/engine/core/ui/gui-context-chat.js", "LMexpress/modules/agartool.js", "LMexpress/modules/ovh.js", "LMexpress/modules/team-frames.js", "languages/lm-en.js"];
+var LMDEV_FILES = [];
 var lmDevCode = {}, lmDevLeft = -1, lmDevWaiters = [];
 function lmDevDone() {
     if (--lmDevLeft > 0)

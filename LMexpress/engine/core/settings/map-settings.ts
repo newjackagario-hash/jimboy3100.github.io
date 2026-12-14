@@ -306,7 +306,6 @@ var defaultmapsettings: LmSettingsValues = {
     notificationCentre: false,    /* bell + list of the last toasts (LMexpress/modules/notifications.js) */
     x16Sound: false,              /* sound when the own cells reach 16 pieces */
     non16Sound: false,            /* sound when they merge back below 16 */
-    ovhTeam: false,               /* Agarbot.ovh players on my server as teammates: team list, minimap, chat (LMexpress/modules/ovh.js) */
     /* Settings > Sounds volumes, 0..1: the sound's own volume x master; 1 = unchanged */
     volMaster: 1,
     volChat: 1,                   /* chat message sound */
@@ -352,6 +351,15 @@ var defaultmapsettings: LmSettingsValues = {
     obsStatsBg: 'green',
     obsStatsFontSize: 32,
     obsStatsOther: false,
+    /* Music FX (#243, LMexpress/modules/musicfx.js, Settings > Chat & Audio): off by default. None of these starts
+     * the radio (only the switch's click and the panel's Play do), so an import, profile or sync never plays it */
+    musicFx: false,
+    musicFxStyle: 'spectrum',
+    musicFxColor: 'pink',
+    musicFxIntensity: 0.7,
+    musicFxVolume: 0.5,
+    musicFxMuted: false,
+    musicFxShowOthers: true,
     //
     FacebookIDs: ''
 };
@@ -409,7 +417,7 @@ var LM_SETTINGS_SCHEMA: Readonly<Record<LmSettingKey, LmSettingRule>> = Object.f
      * WebGPU measurably wins, the page address (?renderer=webgpu) or an import can still ask for it */
     renderBackend: { owner: 'graphics', choices: ['auto', 'webgl', 'webgpu', 'canvas'], from: ['pixiRenderer', 'webgl2Acceleration'], consumers: ['render-backend-pref'] },
     fpsLimit: { owner: 'graphics', range: [0, 240, 10], consumers: ['map-settings', 'render-2d-overlays'] },
-    reducedMotion: { owner: 'expanding land', consumers: ['app-menu-build', 'render-frame-layers', 'render-pixi-deathfx', 'smalltools', 'standby-server', 'utils/dyinglight'] },
+    reducedMotion: { owner: 'expanding land', consumers: ['app-menu-build', 'musicfx', 'render-frame-layers', 'render-pixi-deathfx', 'smalltools', 'standby-server', 'utils/dyinglight'] },
     autoHideNames: { owner: 'names', consumers: ['render-frame', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
     autoHideMass: { owner: 'mass', consumers: ['app-menu-build', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model', 'cell-labels'] },
     autoHideFood: { owner: 'food', consumers: ['app-menu', 'app-play-controls', 'app-play-entry', 'render-2d-borders-food'] },
@@ -451,9 +459,9 @@ var LM_SETTINGS_SCHEMA: Readonly<Record<LmSettingKey, LmSettingRule>> = Object.f
     noSkins: { owner: 'skins', consumers: ['app-visibility', 'app-menu-build', 'app-ui-bindings', 'app-menu-panels'] },
     noColors: { owner: 'cells', consumers: ['app-core', 'app-menu-build', 'runtime-globals'] },
     gifSkins: { owner: 'skins', consumers: ['render-pixi-cell-pack', 'map-settings'] },
-    videoSkins: { owner: 'skins', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-pixi-cell-pack', 'render-pixi-skin-gpu', 'render-frame', 'map-settings', 'cell-model', 'dom-setup', 'auto-join'] },
+    videoSkins: { owner: 'skins', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-pixi-cell-pack', 'render-pixi-skin-gpu', 'map-settings', 'cell-model', 'dom-setup', 'auto-join'] },
     videoDestorted: { owner: 'skins', consumers: ['app-menu-build', 'render-2d-pixi-removed', 'render-pixi-skin-gpu', 'cell-model'] },
-    videoSkinsMusic2: { owner: 'skins', consumers: ['app-menu-build', 'render-frame', 'video-skins'] },
+    videoSkinsMusic2: { owner: 'skins', consumers: ['app-menu-build', 'video-skins'] },
     videoOthersSkinSoundLevelproportion: { owner: 'skins', consumers: ['app-menu-build', 'video-skins'] },
     imgurProxy: { owner: 'skins', consumers: ['skinresolver', 'app-chat-upload'] },
     myTransparentSkin: { owner: 'cells', consumers: ['render-pixi-cell-pack', 'render-scene-gate', 'render-pixi-label-atlas', 'cell-model'] },
@@ -611,8 +619,7 @@ var LM_SETTINGS_SCHEMA: Readonly<Record<LmSettingKey, LmSettingRule>> = Object.f
     notificationCentre: { owner: 'notifications (modules/notifications)', consumers: ['notifications'] },
     x16Sound: { owner: 'sounds', consumers: ['app-menu', 'app-audio', 'mb-camera-hud'] },
     non16Sound: { owner: 'sounds', consumers: ['app-menu', 'app-audio', 'mb-camera-hud'] },
-    ovhTeam: { owner: 'ovh (modules/ovh)', consumers: ['ovh', 'app-ppv7'] },
-    volMaster: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['notifications', 'utils/dyinglight', 'video-skins'] },
+    volMaster: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['musicfx', 'notifications', 'utils/dyinglight', 'video-skins'] },
     volChat: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-menu-build', 'app-audio', 'notifications'] },
     volCommands: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-menu-build', 'app-audio', 'notifications'] },
     volGameplay: { owner: 'sounds', range: [0, 1, 0.01], consumers: ['app-audio', 'notifications', 'utils/dyinglight'] },
@@ -647,6 +654,13 @@ var LM_SETTINGS_SCHEMA: Readonly<Record<LmSettingKey, LmSettingRule>> = Object.f
     obsStatsBg: { owner: 'OBS statistics output (modules/obs-stats)', choices: ['green', 'magenta', 'black', 'theme'], consumers: ['obs-stats'] },
     obsStatsFontSize: { owner: 'OBS statistics output (modules/obs-stats)', range: [12, 96, 1], consumers: ['obs-stats'] },
     obsStatsOther: { owner: 'OBS statistics output (modules/obs-stats)', consumers: ['obs-stats'] },
+    musicFx: { owner: 'Music FX (modules/musicfx)', consumers: ['musicfx'] },
+    musicFxStyle: { owner: 'Music FX (modules/musicfx)', choices: ['spectrum', 'pulse', 'particles'], consumers: ['app-menu-build', 'musicfx'] },
+    musicFxColor: { owner: 'Music FX (modules/musicfx)', choices: ['pink', 'cyan', 'gold', 'green', 'orange', 'purple', 'white', 'team'], consumers: ['app-menu-build', 'musicfx'] },
+    musicFxIntensity: { owner: 'Music FX (modules/musicfx)', range: [0.2, 1, 0.05], consumers: ['musicfx'] },
+    musicFxVolume: { owner: 'Music FX (modules/musicfx)', range: [0, 1, 0.05], consumers: ['musicfx'] },
+    musicFxMuted: { owner: 'Music FX (modules/musicfx)', consumers: ['musicfx'] },
+    musicFxShowOthers: { owner: 'Music FX (modules/musicfx)', consumers: ['musicfx'] },
     FacebookIDs: { owner: 'social (Facebook friends)', consumers: ['app-core', 'app-targeting', 'ws-actions', 'smalltools'] }
 });
 /* the number of decimals of a step or bound (0.05 -> 2), to drop float noise after snapping */
@@ -792,10 +806,16 @@ function lmFoldLegacySettings(s: LmStoredSettings | null | undefined, undo?: unk
         delete s['relayDeltaV7'];
         changed = true;
     }
-    /* AgarTool team is always on (on agar.io with a clan tag, modules/agartool.js): the old switch
+    /* AgarTool team is always on (on agar.io, with or without a clan tag, modules/agartool.js): the old switch
      * "AgarTool team" (agarToolTeam) is dropped quietly from a stored, imported or profile set */
     if (has('agarToolTeam')) {
         delete s['agarToolTeam'];
+        changed = true;
+    }
+    /* Agarbot.ovh team is always on too (on agar.io, modules/ovh.js): its old switch "Agarbot.ovh team"
+     * (ovhTeam) is dropped quietly the same way */
+    if (has('ovhTeam')) {
+        delete s['ovhTeam'];
         changed = true;
     }
     if (lmFoldHiDpiOn(s, undo)) changed = true;
