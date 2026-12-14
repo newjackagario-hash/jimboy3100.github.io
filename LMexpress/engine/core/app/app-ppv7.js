@@ -723,29 +723,6 @@
             var k = axis ? LM._lmBorderKY : LM._lmBorderKX;
             return !LM.isLegendWorld && typeof k === 'number' && Number.isFinite(k) && k > 0 ? k : 1;
         },
-        /* (LM) / (AT) / (OVH): the network a teammate, a team list row or a chat line came over, shown
-         * while Legend Mod is in an AgarTool room (modules/agartool.js: a clan tag on agar.io) or Agarbot.ovh
-         * team is on (with the relay alone every teammate is one).
-         * id: a teamPlayers / top5 id or a chat sender: 'at:..' AgarTool (modules/agartool.js), 'ovh:..'
-         * Agarbot.ovh (modules/ovh.js), a relay player id or its multibox player '<id>:<slot>' the relay.
-         * '' for us, the game chat (ids from 0x40000001) and anything else. */
-        _lmTeamNetTag(id) {
-            var at = window.LMAgarTool;
-            if (!defaultmapsettings.ovhTeam && !(at && typeof at.inRoom === 'function' && at.inRoom()))
-                return '';
-            var n = NaN;
-            if (typeof id === 'string') {
-                if (id.indexOf('at:') === 0)
-                    return 'AT';
-                if (id.indexOf('ovh:') === 0)
-                    return 'OVH';
-                if (/^\d{1,10}(?::\d)?$/.test(id))
-                    n = parseInt(id, 10);
-            }
-            else if (typeof id === 'number')
-                n = id;
-            return n > 0 && n < 0x40000000 && n !== this.playerID ? 'LM' : '';
-        },
         /* An opcode 30 position in world units, as integers whose sum is even: x is rounded to
          * the nearer of its two neighbours that gives that (less than 1 unit off, the old code
          * truncated up to 1). Older builds send this connection's own units with no such rule,
@@ -1599,6 +1576,11 @@
             return true;
         },
         _lmCanUseSpecialEffect(effectId) {
+            /* Music FX (#243, modules/musicfx.js): a free effect, no Shop item and never in the opcode 46 effect
+             * string (an older client's readSpecialEffect drops a whole record with an id it does not know, hats
+             * included); free because its one station (Enzonic Radio) allows game use but says nothing of selling */
+            if (effectId === 'MusicFX')
+                return true;
             if (!this._lmIsSpfxIdValid(effectId))
                 return false;
             var parts = effectId.split(';');
@@ -1873,7 +1855,7 @@
             var _lmSess = typeof lmSessionType === 'function' ? lmSessionType() : '';
             if (_lmSess === 'practice' || _lmSess === 'replay' || (window.LMPractice && window.LMPractice.on))
                 return false;
-            if (typeof cmdType !== 'number' || (cmdType | 0) !== cmdType || cmdType < 1 || cmdType > 16)
+            if (typeof cmdType !== 'number' || (cmdType | 0) !== cmdType || cmdType < 1 || cmdType > 17)
                 return false;
             var rawPayload = typeof payload === 'string' ? payload.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, function (m) {
                 return m.length === 2 ? m : '\uFFFD';
@@ -1895,7 +1877,8 @@
                 }
                 pBytes = new Uint8Array(arr);
             }
-            /* 15: a team minimap drawing (lmMdSend); 16: a Clan Warfare trophy report (challenges/core/clan-ffa.js, 64 bytes) */
+            /* 15: a team minimap drawing (lmMdSend); 16: a Clan Warfare trophy report (challenges/core/clan-ffa.js, 64 bytes);
+             * 17: Music FX samples (modules/musicfx.js, #243: ASCII, 64 bytes) */
             var maxBytes = (cmdType >= 6 && cmdType <= 7) || (cmdType >= 9 && cmdType <= 13) || cmdType === 15 ? 255 : 64;
             var plen = pBytes.length;
             if (plen > maxBytes) {
@@ -1926,7 +1909,7 @@
             var senderPid = view.getUint32(1, true);
             var cmdType = view.getUint8(9);
             var nickLen = view.getUint8(10);
-            if (!senderPid || cmdType < 1 || cmdType > 16 || nickLen > 64 || 11 + nickLen + 1 > view.byteLength)
+            if (!senderPid || cmdType < 1 || cmdType > 17 || nickLen > 64 || 11 + nickLen + 1 > view.byteLength)
                 return;
             var payloadLen = view.getUint8(11 + nickLen);
             var maxPayload = (cmdType >= 6 && cmdType <= 7) || (cmdType >= 9 && cmdType <= 13) || cmdType === 15 ? 255 : 64;
@@ -1964,6 +1947,8 @@
              * its Agile id is no Delta id and named, muted or labelled another Delta player */
             var extrasSender = !!(waveMeta && waveMeta.altExtrasOnly);
             var chatPid = extrasSender ? ((waveMeta && waveMeta.altColorPid) || 0) >>> 0 : senderPid;
+            /* the sender's teammate record when its identity is verified (below), else null */
+            var verified = null;
             if (typeof this.checkPlayerID === 'function') {
                 var sock = this.socket;
                 var sockFake = !!(sock && sock.isFake);
@@ -1978,7 +1963,18 @@
                 }
                 if (ti !== null && this.teamPlayers && this.teamPlayers[ti] && this.teamPlayers[ti].nick) {
                     nick = String(this.teamPlayers[ti].nick);
+                    verified = this.teamPlayers[ti];
                 }
+            }
+            /* 17: a teammate's Music FX samples (#243, modules/musicfx.js): only from a sender this identity path
+             * verified (the minimap drawings' one: its verified Delta alias while Delta carries the team, its
+             * Agile id in full Agile), never the chat; an unverified one is dropped. No audio is opened for it */
+            if (cmdType === 17) {
+                var mfx = window.LMMusicFx;
+                if (verified && mfx && typeof mfx.receive === 'function') {
+                    mfx.receive(verified, payload, senderPid, (waveMeta && waveMeta.waveRelayGen) || 0, (waveMeta && waveMeta.waveRoomSeq) || 0);
+                }
+                return;
             }
             /* 15: a teammate's minimap drawing (app-minimap.js), not a chat command */
             if (cmdType === 15) {
