@@ -1224,6 +1224,8 @@ var _lmBootMessages = {
                                 <button type="submit" onclick="toggleSocialLogin(); return false"
                                     class="btn btn-warning btn-login-play btn-needs-server"
                                     data-itr="page_login_and_play" data-i18n="pack.loginAndPlay"></button>
+                                <button type="button" id="btn-play-mobile" class="btn btn-default btn-needs-server"
+                                    title="Play mobile version" onclick="if (window._lmLoadMobile) window._lmLoadMobile(); return false;">Play mobile version</button>
                             </div>
                             <div id="socialLoginContainer" style="display:none;">
                                 <div class="row">
@@ -1556,6 +1558,11 @@ function onloadRecaptcha() {
  * set _lmTouchHybrid so touch controls appear at the first touch while keeping desktop HUD/input. */
 (function () {
     const w = window;
+    /* "Play mobile version" button (bottom bar): loads the touch controls on a PC too, without a touchscreen */
+    w._lmLoadMobile = function () {
+        w._lmForceMobile = true;
+        load();
+    };
     /* a coarse pointer and nothing that hovers: a phone, also with its stylus (S Pen: fine, no hover);
      * a mouse, a trackpad, DeX with a mouse or a hovering Windows pen make it hybrid (LMmobile.js _lmmTouchOnly) */
     var touchOnly = function () {

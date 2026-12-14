@@ -5,6 +5,8 @@
     interface MobileRuntime {
         matchMedia?: typeof matchMedia;
         toastr?: {error(message: string): unknown};
+        _lmLoadMobile?: () => void;
+        _lmForceMobile?: boolean;
     }
     const w: MobileRuntime = window;
     /* a coarse pointer and nothing that hovers: a phone, also with its stylus (S Pen: fine, no hover);
@@ -41,6 +43,11 @@
             _lmm.src = _lmmSrc;
             document.body.appendChild(_lmm);
         }
+    };
+    /* "Play mobile version" button (bottom bar): loads the touch controls on a PC too, without a touchscreen */
+    w._lmLoadMobile = function (): void {
+        w._lmForceMobile = true;
+        load();
     };
     if (touchOnly()) {
         load();

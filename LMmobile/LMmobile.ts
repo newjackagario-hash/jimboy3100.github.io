@@ -32,7 +32,7 @@
      * and the hovering pens of Windows tablets do hover, so they keep the hybrid layout (the same query in
      * play.html's mobile loader, runtime-globals.js isMobile, map-settings.js and app-hud.js).
      * (an old WebView may have no matchMedia: the cast says it can be missing) */
-    var _lmmTouchOnly = !!(/** @type {{ matchMedia?: Window['matchMedia'] }} */ ((window) as { matchMedia?: Window['matchMedia'] }).matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-hover: hover)').matches);
+    var _lmmTouchOnly = !!(window._lmForceMobile) || !!(/** @type {{ matchMedia?: Window['matchMedia'] }} */ ((window) as { matchMedia?: Window['matchMedia'] }).matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-hover: hover)').matches);
     /* A hybrid touchscreen device (play.html's mobile-loader sets _lmTouchHybrid):
      * the controls appear at the first touch and mouse, keyboard and gamepad play stays active
      * simultaneously; the phone-only parts (forced fullscreen landscape, the portrait overlay, the
