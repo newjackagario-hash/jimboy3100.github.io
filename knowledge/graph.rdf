@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:schema="https://schema.org/" xmlns:lm="https://www.legendmod.ml/knowledge/vocabulary.ttl#">
+  <rdf:Description rdf:about="https://www.legendmod.ml/#app">
+    <rdf:type rdf:resource="https://schema.org/SoftwareApplication"/>
+    <rdf:type rdf:resource="https://schema.org/WebApplication"/>
+    <schema:name>Legend Mod</schema:name>
+    <schema:url rdf:resource="https://www.legendmod.ml/"/>
+    <schema:description>Legend Mod is a browser client and extension project for Agar.io-style cell games, with custom skins, themes, configurable controls, multiboxing and replay tools.</schema:description>
+    <schema:applicationCategory>GameApplication</schema:applicationCategory>
+    <schema:operatingSystem>Web browser</schema:operatingSystem>
+    <schema:softwareVersion>3.709</schema:softwareVersion>
+    <schema:inLanguage>en</schema:inLanguage>
+    <schema:inLanguage>ar</schema:inLanguage>
+    <schema:inLanguage>bg</schema:inLanguage>
+    <schema:inLanguage>de</schema:inLanguage>
+    <schema:inLanguage>el</schema:inLanguage>
+    <schema:inLanguage>es</schema:inLanguage>
+    <schema:inLanguage>fr</schema:inLanguage>
+    <schema:inLanguage>id</schema:inLanguage>
+    <schema:inLanguage>it</schema:inLanguage>
+    <schema:inLanguage>ja</schema:inLanguage>
+    <schema:inLanguage>nl</schema:inLanguage>
+    <schema:inLanguage>pl</schema:inLanguage>
+    <schema:inLanguage>pt</schema:inLanguage>
+    <schema:inLanguage>ru</schema:inLanguage>
+    <schema:inLanguage>tr</schema:inLanguage>
+    <schema:inLanguage>zh</schema:inLanguage>
+    <schema:featureList>Custom skins</schema:featureList>
+    <schema:featureList>Video skins</schema:featureList>
+    <schema:featureList>Themes</schema:featureList>
+    <schema:featureList>Configurable controls</schema:featureList>
+    <schema:featureList>Multiboxing</schema:featureList>
+    <schema:featureList>Replay tools</schema:featureList>
+    <schema:featureList>Gamepad support</schema:featureList>
+    <schema:featureList>Mobile touch controls</schema:featureList>
+    <schema:featureList>WebGL rendering</schema:featureList>
+    <schema:featureList>Chat system</schema:featureList>
+    <schema:featureList>HUD helpers</schema:featureList>
+    <schema:featureList>Accessibility features</schema:featureList>
+    <schema:featureList>Streamer mode</schema:featureList>
+    <schema:offers rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Offer"/>
+      <schema:price>0</schema:price>
+      <schema:priceCurrency>USD</schema:priceCurrency>
+    </schema:offers>
+    <schema:isRelatedTo rdf:resource="https://expanding.land/#game"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-controls"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-skins"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-themes"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-multibox"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-replays"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-gamepad"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-performance"/>
+    <lm:hasFeature rdf:resource="https://www.legendmod.ml/knowledge/#feature-accessibility"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/#extension">
+    <rdf:type rdf:resource="https://schema.org/SoftwareApplication"/>
+    <schema:name>Legend Express</schema:name>
+    <schema:description>Chrome extension for Legend Mod. Adds custom skins, themes, controls and more to Agar.io-style games. The extension itself keeps only its preferences and a cached page locally; the game it loads talks to its servers as the privacy policy describes. softwareVersion is the Chrome Web Store version (public update service, 2026-12-12); the repository package can differ.</schema:description>
+    <schema:applicationCategory>BrowserExtension</schema:applicationCategory>
+    <schema:operatingSystem>Chrome</schema:operatingSystem>
+    <schema:softwareVersion>1.9.1</schema:softwareVersion>
+    <schema:installUrl rdf:resource="https://chromewebstore.google.com/detail/legend-express-agario-ext/nmkhchnpjlcnicfchpkhckidmmmondja"/>
+    <schema:browserRequirements>Google Chrome</schema:browserRequirements>
+    <schema:offers rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Offer"/>
+      <schema:price>0</schema:price>
+      <schema:priceCurrency>USD</schema:priceCurrency>
+    </schema:offers>
+    <schema:isPartOf rdf:resource="https://www.legendmod.ml/#app"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://expanding.land/#game">
+    <rdf:type rdf:resource="https://schema.org/VideoGame"/>
+    <rdf:type rdf:resource="https://schema.org/WebApplication"/>
+    <schema:name>Expanding Land</schema:name>
+    <schema:url rdf:resource="https://expanding.land/"/>
+    <schema:description>Expanding Land is a free multiplayer browser cell game with a dynamic circular arena that expands and contracts, FFA and Teams modes, and a C-based server. Human and server-controlled bot populations vary by arena.</schema:description>
+    <schema:genre>Multiplayer cell game</schema:genre>
+    <schema:genre>IO game</schema:genre>
+    <schema:gamePlatform>Web browser</schema:gamePlatform>
+    <schema:operatingSystem>Web browser</schema:operatingSystem>
+    <schema:applicationCategory>GameApplication</schema:applicationCategory>
+    <schema:numberOfPlayers rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/QuantitativeValue"/>
+      <schema:maxValue>3840</schema:maxValue>
+    </schema:numberOfPlayers>
+    <schema:featureList>Dynamic circular map</schema:featureList>
+    <schema:featureList>FFA and Teams modes</schema:featureList>
+    <schema:featureList>Spectator mode</schema:featureList>
+    <schema:featureList>Anti-teaming system</schema:featureList>
+    <schema:featureList>Anti-cheat</schema:featureList>
+    <schema:featureList>Ghost cells</schema:featureList>
+    <schema:featureList>Session stats</schema:featureList>
+    <schema:featureList>In-game chat</schema:featureList>
+    <schema:featureList>Encrypted connections</schema:featureList>
+    <schema:playMode>MultiPlayer</schema:playMode>
+    <schema:offers rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Offer"/>
+      <schema:price>0</schema:price>
+      <schema:priceCurrency>USD</schema:priceCurrency>
+    </schema:offers>
+    <schema:isRelatedTo rdf:resource="https://www.legendmod.ml/#app"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-dynamic-map"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-cell-growth"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-split"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-mass"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-decay"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-virus"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-merge"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-ghost-cells"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-bots"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-spectate"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-anti-teaming"/>
+    <lm:hasMechanic rdf:resource="https://help.expanding.land/knowledge/#mechanic-coordinate-scrambling"/>
+    <lm:hasGameMode rdf:resource="https://help.expanding.land/knowledge/#mode-ffa"/>
+    <lm:hasGameMode rdf:resource="https://help.expanding.land/knowledge/#mode-teams"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://expanding.land/#android">
+    <rdf:type rdf:resource="https://schema.org/SoftwareApplication"/>
+    <schema:name>Expanding Land</schema:name>
+    <schema:description>Android app for Expanding Land. PWA with fullscreen landscape play.</schema:description>
+    <schema:applicationCategory>GameApplication</schema:applicationCategory>
+    <schema:operatingSystem>Android</schema:operatingSystem>
+    <schema:isPartOf rdf:resource="https://expanding.land/#game"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/#website">
+    <rdf:type rdf:resource="https://schema.org/WebSite"/>
+    <schema:name>Legend Mod</schema:name>
+    <schema:url rdf:resource="https://www.legendmod.ml/"/>
+    <schema:about rdf:resource="https://www.legendmod.ml/#app"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://expanding.land/#website">
+    <rdf:type rdf:resource="https://schema.org/WebSite"/>
+    <schema:name>Expanding Land</schema:name>
+    <schema:url rdf:resource="https://expanding.land/"/>
+    <schema:about rdf:resource="https://expanding.land/#game"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/#website">
+    <rdf:type rdf:resource="https://schema.org/WebSite"/>
+    <schema:name>Expanding Land Help</schema:name>
+    <schema:url rdf:resource="https://help.expanding.land/"/>
+    <schema:about rdf:resource="https://expanding.land/#game"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-controls">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Configurable controls and hotkeys</schema:name>
+    <schema:description>Fully rebindable keyboard, mouse and gamepad controls.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-skins">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Custom skins, video skins and skin tools</schema:name>
+    <schema:description>Custom image URLs, video skins, skin checker, IndexedDB cache.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-themes">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Themes and HUD customization</schema:name>
+    <schema:description>CSS variable-based themes, 8 presets, Theme Workshop with live preview and Compare.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-multibox">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Multibox controls</schema:name>
+    <schema:description>Play 2 to 6 players from one tab, added and picked in the stats HUD, with a ring on the player you control and a camera that frames the players.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-replays">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Replay tools</schema:name>
+    <schema:description>Packet recording, Replay Studio, match history, personal bests.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-gamepad">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Gamepad support</schema:name>
+    <schema:description>Full controller support with customizable mapping, dead zone, response curve and vibration.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-performance">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>WebGL rendering</schema:name>
+    <schema:description>PixiJS on WebGL2 (a canvas backend without WebGL2), FPS cap.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#feature-accessibility">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#Feature"/>
+    <schema:name>Accessibility features</schema:name>
+    <schema:description>Reduced motion, text scale, HUD text scale, colour-blind preset.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-dynamic-map">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Dynamic circular arena</schema:name>
+    <schema:description>Server-controlled circular boundary that expands and contracts (0.25x to 8x).</schema:description>
+    <schema:url rdf:resource="https://help.expanding.land/guide.html#el-tips"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-cell-growth">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Cell growth</schema:name>
+    <schema:description>Collect food pellets and consume smaller cells to grow.</schema:description>
+    <schema:url rdf:resource="https://help.expanding.land/guide.html"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-split">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Splitting</schema:name>
+    <schema:description>Divide cell into two halves (Space key), up to 16 fragments.</schema:description>
+    <schema:url rdf:resource="https://help.expanding.land/guide.html#splitting"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-mass">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Mass ejection</schema:name>
+    <schema:description>Eject mass toward cursor (W key), costs ~15-16 mass per press.</schema:description>
+    <schema:url rdf:resource="https://help.expanding.land/guide.html#mass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-decay">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Mass decay</schema:name>
+    <schema:description>Cells lose approximately 0.8% of mass every 4 seconds.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-virus">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Viruses</schema:name>
+    <schema:description>Spiky green circles that pop big cells into ~16 pieces. Feed 7 W-presses to shoot.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-merge">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Merge timer</schema:name>
+    <schema:description>Split cells rejoin after a timer based on mass.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-ghost-cells">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Ghost cells</schema:name>
+    <schema:description>Transparent cells showing death location (Expanding Land exclusive).</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-bots">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Server-controlled bots</schema:name>
+    <schema:description>Human and server-controlled bot populations vary by arena.</schema:description>
+    <schema:url rdf:resource="https://help.expanding.land/no-bots.html"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-spectate">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Spectator mode</schema:name>
+    <schema:description>200+ spectator slots with free-roam camera.</schema:description>
+    <schema:url rdf:resource="https://help.expanding.land/glossary.html"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-anti-teaming">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Anti-teaming system</schema:name>
+    <schema:description>Exponential multiplier decay: base × pow(1.086, multiplier).</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mechanic-coordinate-scrambling">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMechanic"/>
+    <schema:name>Coordinate scrambling</schema:name>
+    <schema:description>Anti-cheat: each player receives different coordinate offsets.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mode-ffa">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMode"/>
+    <schema:name>Free-for-all</schema:name>
+    <schema:description>Competitive individual play.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://help.expanding.land/knowledge/#mode-teams">
+    <rdf:type rdf:resource="https://schema.org/DefinedTerm"/>
+    <rdf:type rdf:resource="https://www.legendmod.ml/knowledge/vocabulary.ttl#GameMode"/>
+    <schema:name>Teams</schema:name>
+    <schema:description>Team-based play on supported arenas.</schema:description>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/#faq">
+    <rdf:type rdf:resource="https://schema.org/FAQPage"/>
+    <schema:name>Legend Mod and Expanding Land FAQ</schema:name>
+    <schema:mainEntity rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Question"/>
+      <schema:name>Is Expanding Land the official Agar.io service?</schema:name>
+      <schema:acceptedAnswer rdf:parseType="Resource">
+        <rdf:type rdf:resource="https://schema.org/Answer"/>
+        <schema:text>No. Expanding Land is an independent multiplayer cell game built from scratch in C.</schema:text>
+      </schema:acceptedAnswer>
+    </schema:mainEntity>
+    <schema:mainEntity rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Question"/>
+      <schema:name>Does the map change?</schema:name>
+      <schema:acceptedAnswer rdf:parseType="Resource">
+        <rdf:type rdf:resource="https://schema.org/Answer"/>
+        <schema:text>Yes. The server controls expansion and contraction of the circular arena (0.25x to 8x).</schema:text>
+      </schema:acceptedAnswer>
+    </schema:mainEntity>
+    <schema:mainEntity rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Question"/>
+      <schema:name>Are all opponents human?</schema:name>
+      <schema:acceptedAnswer rdf:parseType="Resource">
+        <rdf:type rdf:resource="https://schema.org/Answer"/>
+        <schema:text>Not necessarily. Human and server-controlled bot counts vary by arena.</schema:text>
+      </schema:acceptedAnswer>
+    </schema:mainEntity>
+    <schema:mainEntity rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Question"/>
+      <schema:name>What is Legend Mod?</schema:name>
+      <schema:acceptedAnswer rdf:parseType="Resource">
+        <rdf:type rdf:resource="https://schema.org/Answer"/>
+        <schema:text>A browser client and Chrome extension that adds custom skins, themes, controls, multiboxing and replays to Agar.io-style cell games.</schema:text>
+      </schema:acceptedAnswer>
+    </schema:mainEntity>
+    <schema:mainEntity rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/Question"/>
+      <schema:name>Is Legend Mod free?</schema:name>
+      <schema:acceptedAnswer rdf:parseType="Resource">
+        <rdf:type rdf:resource="https://schema.org/Answer"/>
+        <schema:text>Yes. Legend Mod and Expanding Land are free to use with no subscription required.</schema:text>
+      </schema:acceptedAnswer>
+    </schema:mainEntity>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/#breadcrumb">
+    <rdf:type rdf:resource="https://schema.org/BreadcrumbList"/>
+    <schema:itemListElement rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/ListItem"/>
+      <schema:position>1</schema:position>
+      <schema:name>Legend Mod</schema:name>
+      <schema:item rdf:resource="https://www.legendmod.ml/"/>
+    </schema:itemListElement>
+    <schema:itemListElement rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/ListItem"/>
+      <schema:position>2</schema:position>
+      <schema:name>Play</schema:name>
+      <schema:item rdf:resource="https://www.legendmod.ml/play.html"/>
+    </schema:itemListElement>
+    <schema:itemListElement rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/ListItem"/>
+      <schema:position>3</schema:position>
+      <schema:name>Features</schema:name>
+      <schema:item rdf:resource="https://www.legendmod.ml/#Features"/>
+    </schema:itemListElement>
+    <schema:itemListElement rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/ListItem"/>
+      <schema:position>4</schema:position>
+      <schema:name>Skins</schema:name>
+      <schema:item rdf:resource="https://www.legendmod.ml/skins/"/>
+    </schema:itemListElement>
+    <schema:itemListElement rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/ListItem"/>
+      <schema:position>5</schema:position>
+      <schema:name>Themes</schema:name>
+      <schema:item rdf:resource="https://www.legendmod.ml/themes/"/>
+    </schema:itemListElement>
+    <schema:itemListElement rdf:parseType="Resource">
+      <rdf:type rdf:resource="https://schema.org/ListItem"/>
+      <schema:position>6</schema:position>
+      <schema:name>Knowledge</schema:name>
+      <schema:item rdf:resource="https://www.legendmod.ml/knowledge/"/>
+    </schema:itemListElement>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.legendmod.ml/knowledge/#catalog">
+    <rdf:type rdf:resource="https://schema.org/DataCatalog"/>
+    <schema:name>Legend Mod Knowledge API</schema:name>
+    <schema:description>Public read-only JSON knowledge resources for Legend Mod and Expanding Land.</schema:description>
+    <schema:url rdf:resource="https://www.legendmod.ml/knowledge/"/>
+    <schema:license rdf:resource="https://www.legendmod.ml/terms.html"/>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Features</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/features.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Game</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/game.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Mechanics</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/mechanics.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Controls</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/controls.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>FAQ</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/faq.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Glossary</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/glossary.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Techniques</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/techniques.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Settings</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/settings.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Extension</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/extension.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Presets</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/presets.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Changelog</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/changelog.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Modules</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/modules.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Resources</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/resources.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Knowledge Graph</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/graph.jsonld"/>
+        <schema:encodingFormat>application/ld+json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Consolidated Documentation</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/llms-full.txt"/>
+        <schema:encodingFormat>text/plain</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Languages</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/languages.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+    <schema:dataset>
+      <rdf:Description>
+        <rdf:type rdf:resource="https://schema.org/DataDownload"/>
+        <schema:name>Compatibility</schema:name>
+        <schema:contentUrl rdf:resource="https://www.legendmod.ml/knowledge/compatibility.json"/>
+        <schema:encodingFormat>application/json</schema:encodingFormat>
+      </rdf:Description>
+    </schema:dataset>
+  </rdf:Description>
+</rdf:RDF>

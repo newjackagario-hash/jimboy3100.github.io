@@ -1,0 +1,550 @@
+// @ts-check
+/* app-targeting.js — Targeting and the related spectator and minimap actions (setFBIDs .. updateTarget).
+ * Moved unchanged out of LMexpress/engine/core/app/app-chat-upload.js (#80 E2: the application owners split at
+ * their member boundaries); loaded right after app-audio.js, so the application object
+ * keeps its member order.
+ */
+(function () {
+    var LM = /** @type {LmConnection} */ ((window.legendmod) as LmConnection);
+    var application = /** @type {LmApplication} */ ((window.application) as LmApplication);
+    var ogario = window.ogario;
+
+    window._lmMergeDescriptors(application, {
+        /* ─── §4.20 Targeting & Spectator ─── */
+        setFBIDs() {
+            this.FacebookIDs = defaultmapsettings.FacebookIDs;
+            return this.FacebookIDs;
+        },
+        setDebug() {
+            if (/** @type {LmDebugSettings} */ ((defaultmapsettings) as LmDebugSettings).debug) {
+                /** @type {LmDebugSettings} */ ((defaultmapsettings) as LmDebugSettings).debug = false
+            } else {
+                /** @type {LmDebugSettings} */ ((defaultmapsettings) as LmDebugSettings).debug = true
+            }
+        },
+        /* top bar buttons set-fullSpectator / set-ingameSpectator, as the hotkeys */
+        setFullSpectator() {
+            return this.setShowFullSpectator();
+        },
+        setIngameSpectator() {
+            var wasFull = window.lmSpecMode === 'full';
+            LM._lmSpecSetMode(window.lmSpecMode === 'ingame' ? 'off' : 'ingame');
+            if (wasFull && typeof lmWorldDom === 'function') lmWorldDom('specStatus');
+        },
+        /* #228 Team Target: four separate pieces of state, each with one writer here:
+         *  - targetID: the selected teammate (0: none; an AgarTool teammate's id is its text key);
+         *  - targetStatus: its availability (0 none, 1 alive with a valid position, 2 dead or unavailable);
+         *  - targeting: the player's on/off choice. Selecting a teammate turns it on; only the player turns it
+         *    off (setTargeting) and nothing a relay sends turns it on again;
+         *  - privateMiniMap: "Show selected teammate only" on the minimap (app-minimap.js).
+         * The relays (opcode 30 and PPv7 of the Delta and the Agile routes, AgarTool) hand the selected teammate's
+         * entry to _lmTargetFeed, with targeting on or off (#228 TT-R06: a death or a stale position while off is
+         * not carried into the next ON; off, the target point is never moved). A position counts only when it
+         * was observed (minimapCell.positionInitialized: the constructor's 0,0 is a placeholder, a PPv7 death
+         * clears it) and is a finite number (null, '', true: never 0); it and the mass expire by the time they
+         * were observed (minimapCell setPosition's _lmPosAt, 3 s), which a record without a position does not
+         * extend: this life's last valid one stays while fresh, else the teammate is unavailable (no distance,
+         * no sector, no mass). What the HUD shows is decided in one place, _lmTargetHudSync.
+         * Targeting moves nothing while you play: ws-aim-auth.js sends targetX/Y only while spectating (the camera
+         * follows the teammate) or paused (the hold point, which a teammate update never moves: world-init.js).
+         *
+         * The HUD's writes: only a changed value touches the page (a position update comes once a second per
+         * teammate). The value is kept on the node, so a rebuilt HUD is written again. what: 'shown', 'html',
+         * 'class:<name>' or 'attr:<name>'. */
+        _lmTgSet(sel, what, value) {
+            var el = $(sel), node = el[0] as (HTMLElement & { _lmTg?: Record<string, string> }) | undefined;
+            if (!node) return false;
+            var memo = node._lmTg || (node._lmTg = {});
+            if (memo[what] === value) return false;
+            memo[what] = value;
+            if (what === 'shown') { if (value === '1') el.show(); else el.hide(); }
+            else if (what === 'html') el.html(value);
+            else if (what.indexOf('class:') === 0) { if (value === '1') el.addClass(what.slice(6)); else el.removeClass(what.slice(6)); }
+            else if (what.indexOf('attr:') === 0) el.attr(what.slice(5), value);
+            return true;
+        },
+        /* a teammate the target can be: alive with an observed (positionInitialized; an adapter without the flag
+         * counts by its coordinates), finite and, when its time is known (_lmPosAt), fresh position */
+        _lmTargetable(tp) {
+            return !!(tp && tp.alive && tp.positionInitialized !== false && Number.isFinite(tp.x) && Number.isFinite(tp.y) &&
+                (typeof tp._lmPosAt !== 'number' || this._lmTgFresh(tp._lmPosAt)));
+        },
+        /* a relay's coordinate or mass: only a finite number (all three relays read numbers; no null, '',
+         * true or text ever becomes 0), else null */
+        _lmTgNum(v) {
+            return typeof v === 'number' && Number.isFinite(v) ? v : null;
+        },
+        /* a value kept from this life's last valid update is fresh for 3 s: the team list's own bound
+         * (updateTeamPlayers: an alive teammate without an update for 3 s is gone) */
+        _lmTgFresh(at) {
+            var age = Date.now() - (at || 0);
+            return !!at && age >= 0 && age < 3000;
+        },
+        /* the Team Target entry (#lm-target-btn): opens or closes its actions */
+        toggleTargetMenu() {
+            this._lmTargetMenuOpen = !this._lmTargetMenuOpen;
+            /* the panel takes the menu's theme (--lm-w-bg ...: theme/ui-kit.js), as the minimap's open row */
+            if (this._lmTargetMenuOpen && typeof window.lmUiKit === 'function') window.lmUiKit();
+            if (this._lmTargetMenuOpen && !this._lmTgResizeBound && typeof window.addEventListener === 'function') {
+                /* one listener for the page's life; it measures only while the panel is open */
+                this._lmTgResizeBound = true;
+                var self = this;
+                window.addEventListener('resize', function () { if (self._lmTargetMenuOpen) setTimeout(function () { self._lmTargetActionsPlace(); }, 120); });
+            }
+            this._lmTargetHudSync();
+        },
+        /* #228 follow-up: the open actions never share the minimap toolbar's band (its rows and the picture-in-picture
+         * button, as panel-toggles.js placed them): when they would, they go below it, else above it, else below with a
+         * scroll; past the team list too when there is room. Nothing is hidden. Runs on open, each sync while open (the team list's tick, once a second) and a
+         * resize: a few measurements, never per frame. */
+        _lmTargetActionsPlace() {
+            if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+            var el = document.getElementById('lm-target-actions');
+            if (!el) return;
+            el.style.marginTop = '';
+            el.style.maxHeight = '';
+            el.style.overflowY = '';
+            if (!this._lmTargetMenuOpen || !el.getClientRects().length) return;
+            var r = el.getBoundingClientRect();
+            var top = Infinity, bottom = -Infinity;
+            document.querySelectorAll('#minimap-hud > .lm-shortcut-row, #lm-pip-btn').forEach(function (b) {
+                if (!b.getClientRects().length) return;
+                var q = b.getBoundingClientRect();
+                if (q.height <= 0 || q.width <= 0) return;
+                top = Math.min(top, q.top);
+                bottom = Math.max(bottom, q.bottom);
+            });
+            var GAP = 10;
+            var h = r.height;
+            var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+            var hasBand = bottom > top;
+            /** @param {number} y a top on the page */
+            var clearsBand = function (y: number) { return !hasBand || y + h + GAP <= top || y >= bottom + GAP; };
+            /** @param {number} y */
+            var fits = function (y: number) { return y >= 4 && y + h <= vh - 4; };
+            var to = r.top, scroll = false;
+            if (!clearsBand(to)) {
+                if (fits(bottom + GAP)) to = bottom + GAP;
+                else if (fits(top - GAP - h)) to = top - GAP - h;
+                else { to = bottom + GAP; scroll = true; }
+            }
+            /* the team list (#top5-hud, a phone held upright puts it under the panel): below it, only where there is
+             * room for that and it keeps clear of the toolbar's band; else the open panel stays over it */
+            var tl = scroll ? null : document.getElementById('top5-hud');
+            if (tl && tl.getClientRects().length) {
+                var q = tl.getBoundingClientRect();
+                if (q.width > 0 && q.height > 0 && r.left < q.right && r.right > q.left && to < q.bottom && to + h > q.top &&
+                    fits(q.bottom + GAP) && clearsBand(q.bottom + GAP)) to = q.bottom + GAP;
+            }
+            if (to === r.top && !scroll) return;
+            /* the HUD may be drawn scaled (HUD scale, the HUD editor): page px back to the panel's own px */
+            var s = el.offsetHeight > 0 ? h / el.offsetHeight : 1;
+            if (!(s > 0)) s = 1;
+            var base = parseFloat(getComputedStyle(el).marginTop) || 0;
+            if (scroll) {
+                el.style.maxHeight = Math.max(40, (vh - 4 - to) / s) + 'px';
+                el.style.overflowY = 'auto';
+            }
+            el.style.marginTop = (base + (to - r.top) / s) + 'px';
+        },
+        /* Targeting on / off for the selected teammate. Without one the actions open and say why. */
+        setTargeting() {
+            if (!this.targetID) {
+                this._lmTargetMenuOpen = true;
+                this._lmTargetHudSync();
+                return;
+            }
+            this.targeting = !this.targeting;
+            ogario.targeting = this.targeting;
+            if (this.targeting) {
+                /* on again: the teammate's state as the relays kept it while off (_lmTargetFeed runs then too), its
+                 * position and mass with the time they were observed (not now); a dead teammate or one whose life
+                 * has no observed position has none */
+                var idx = this.checkPlayerID(this.targetID);
+                var tp = idx !== null ? this.teamPlayers[idx] : null;
+                if (!tp || !tp.alive || tp.positionInitialized === false) {
+                    this._lmTargetPos = null;
+                    this._lmTargetMass = null;
+                }
+                this._lmTargetReapply();
+                if (!this._lmTargetPos || this.targetStatus !== 1) {
+                    /* unavailable: no stale point for the camera (a pause keeps its hold point) */
+                    if (this.targetStatus !== 2) this.setTargetStatus(2);
+                    else if (!ogario.pause) ogario.resetTargetPosition();
+                }
+            }
+            this._lmTargetHudSync();
+        },
+        setTargetingInfo() {
+            this._lmTargetHudSync();
+        },
+        cancelTargeting() {
+            this.setTargetStatus(0);
+        },
+        /* Show selected teammate only (the minimap's other teammates hidden; its other layers stay) */
+        setPrivateMiniMap() {
+            if (!this.targetID) {
+                this.privateMiniMap = false;
+                this._lmTargetMenuOpen = true;
+                this._lmTargetHudSync();
+                return;
+            }
+            this.privateMiniMap = !this.privateMiniMap;
+            this._lmTargetHudSync();
+        },
+        setTarget(id) {
+            const userId = this.checkPlayerID(id);
+            const teamPlayer = userId !== null ? this.teamPlayers[userId] : null;
+            if (!teamPlayer) {
+                this.setTargetStatus(0);
+                return;
+            }
+            if (teamPlayer.id !== this.targetID) {
+                /* another teammate: nothing of the previous one stays */
+                this.targetID = /** @type {number} */ ((teamPlayer.id) as number); /* the relay's teammate ids are numbers (app-ppv7.js), AgarTool's text */
+                this.targetStatus = 0;
+                this._targetRequestedSkin = '';
+                this._lmTargetPos = null;
+                this._lmTargetMass = null;
+                this.targetLbgpi = (teamPlayer.lbgpi !== undefined && teamPlayer.lbgpi !== null) ? teamPlayer.lbgpi : undefined;
+            }
+            /* selecting a teammate is the choice to target it */
+            this.targeting = true;
+            ogario.targeting = true;
+            this._lmTargetFeed(teamPlayer);
+            this._lmTargetHudSync();
+        },
+        /* The selected teammate's entry after a relay changed it (and on a selection). A dead teammate, or one
+         * without a valid position, is unavailable (2); alive with a valid position, available (1). With
+         * targeting off the availability and this life's position and mass still follow (a death clears them),
+         * but nothing turns targeting on and the target point is not moved (updateTarget, setTargetStatus). */
+        _lmTargetFeed(tp) {
+            if (!tp || !this.targetID || tp.id !== this.targetID) return;
+            if (tp.alive) {
+                /* a life with no observed position yet (a PPv7 alive-only record, before or after a death that
+                 * left the old coordinates) has none: nothing of an earlier life is used */
+                var seen = tp.positionInitialized !== false;
+                if (!seen) {
+                    this._lmTargetPos = null;
+                    this._lmTargetMass = null;
+                }
+                this.updateTarget(tp.nick, tp.skinURL, seen ? tp.x : null, seen ? tp.y : null, seen ? tp.mass : null, tp.color, tp.lbgpi,
+                    typeof tp._lmPosAt === 'number' ? tp._lmPosAt : undefined);
+                if (this._lmTargetPos) {
+                    if (this.targetStatus !== 1) this.setTargetStatus(1);
+                    return;
+                }
+            } else {
+                this._lmTargetIdentity(tp.nick, tp.skinURL, tp.color);
+            }
+            if (this.targetStatus !== 2) this.setTargetStatus(2);
+            /* still unavailable, perhaps for another reason ([dead] or [no position]): the status line again
+             * (written only when its text changed) */
+            else this._lmTargetSummary();
+        },
+        setTargetStatus(type) {
+            switch (type) {
+                case 0:
+                    /* #228 TT-R08: a cancelled target leaves no point for the camera (ws-aim-auth.js follows targetX/Y
+                     * while spectating with targeting on); a pause keeps its hold point */
+                    if ((this.targetID || this.targeting) && !ogario.pause) ogario.resetTargetPosition();
+                    this.targetStatus = 0;
+                    this.targetID = 0;
+                    this.targetNick = '';
+                    this.targetSkinURL = '';
+                    this._targetRequestedSkin = '';
+                    this.targetLbgpi = undefined;
+                    this._lmTargetPos = null;
+                    this._lmTargetMass = null;
+                    this.targeting = false;
+                    ogario.targeting = false;
+                    this.privateMiniMap = false;
+                    ogario.targetDistance = 0;
+                    window.targetDistance = 0;
+                    /* Pause's hold point (ogario.targetX/Y) stays: a cancel or a server change does not end a pause */
+                    break;
+                case 1:
+                    this.targetStatus = 1;
+                    break;
+                case 2:
+                    this.targetStatus = 2;
+                    /* nothing of a dead life is kept: after the respawn a valid position and mass are needed again */
+                    this._lmTargetPos = null;
+                    this._lmTargetMass = null;
+                    /* the camera's point while spectating; a pause keeps its own hold point. With targeting off the
+                     * point is not the target's (setTargeting resets it when turned on while unavailable) */
+                    if (!ogario.pause && this.targeting) ogario.resetTargetPosition();
+            }
+            this._lmTargetHudSync();
+        },
+        /* the next living teammate after the selected one, in the team list's order, wrapping around, never the
+         * selected one itself; none: nothing changes (an explicit OFF stays off: the disabled Next teammate is
+         * inert however it is pressed, the mouse, a tap or the keyboard all arrive here) and the actions say so */
+        changeTarget() {
+            var list = this.teamPlayers || [];
+            var cur = this.targetID ? this.checkPlayerID(this.targetID) : null;
+            var n = list.length;
+            for (var k = 1; k <= n; k++) {
+                var tp = list[cur === null ? k - 1 : (cur + k) % n];
+                if (tp && (!this.targetID || tp.id !== this.targetID) && this._lmTargetable(tp)) {
+                    this.setTarget(/** @type {number} */ ((tp.id) as number));
+                    return;
+                }
+            }
+            this._lmTargetMenuOpen = true;
+            this._lmTargetHudSync();
+        },
+        /* the mass of the player you control now (the active Multibox player, else P1), 0 while none plays */
+        _lmTargetMyMass() {
+            var n = window.multiboxPlayerEnabled || 0;
+            var sp = n && typeof getActiveSpect === 'function' ? getActiveSpect(n) : null;
+            var slotAlive = !!(sp && sp.player && sp.playerCellIDs && sp.playerCellIDs.length);
+            var mainAlive = !!(ogario.play && ogario.playerCells && ogario.playerCells.length);
+            if (!slotAlive && !mainAlive) return 0;
+            var me = typeof lmPlayerPoint === 'function' ? lmPlayerPoint(false, false, this._lmTgMePt || (this._lmTgMePt = { x: 0, y: 0, mass: 0 })) : null;
+            var m = me ? Number(me.mass) : Number(ogario.playerMass);
+            return Number.isFinite(m) && m > 0 ? m : 0;
+        },
+        /* the HUD's status and summary lines: written only when their text changed */
+        _lmTargetSummary() {
+            var pos = this._lmTargetPos;
+            var html = '';
+            if (pos) {
+                var dist = Number(ogario.targetDistance);
+                var sector = this.calculateMapSector(pos.x, pos.y);
+                html = this.escapeHTML(textLanguage['targetDistance']) + ': <span class="hud-main-color">' +
+                    (Number.isFinite(dist) ? dist : '') + (sector ? ' [' + this.escapeHTML(sector) + ']' : '') + '</span>';
+                var mine = this._lmTargetMyMass(), theirs = this._lmTargetMass;
+                /* the combined mass only with both known: none is made up from a missing mass */
+                if (mine > 0 && typeof theirs === 'number') {
+                    html += ' | ' + this.escapeHTML(textLanguage['targetMass']) + ': <span class="hud-main-color">' +
+                        this.escapeHTML(this.shortMassFormat(theirs + mine)) + '</span>';
+                }
+            }
+            this._lmTgSet('#target-summary', 'html', html);
+            var st = this._lmTargetStatusText();
+            this._lmTgSet('#target-status', 'shown', st ? '1' : '0');
+            if (st) this._lmTgSet('#target-status', 'html', st);
+        },
+        /* the status line: why there is no target, [dead], [no position] (a living teammate whose position is
+         * unknown or no longer fresh: status 2 too), or the live teammate's mass (none while unknown) */
+        _lmTargetStatusText() {
+            var list = this.teamPlayers || [];
+            if (!this.targetID) {
+                var other = false;
+                for (var i = 0; i < list.length && !other; i++) if (this._lmTargetable(list[i])) other = true;
+                var key = other ? 'teamtarget.noTarget' : 'teamtarget.noTeammate', text = typeof lmT === 'function' ? lmT(key) : '';
+                return this.escapeHTML(text === key ? '' : text);
+            }
+            if (this.targetStatus === 2) {
+                var ti = this.checkPlayerID(this.targetID), tm = ti !== null ? list[ti] : null;
+                if (tm && tm.alive) {
+                    var np = typeof lmT === 'function' ? lmT('teamtarget.noPosition') : '';
+                    return '[' + this.escapeHTML(np === 'teamtarget.noPosition' ? '' : np) + ']';
+                }
+                return '[' + this.escapeHTML(typeof Languageletter369 === 'string' ? Languageletter369 : '') + ']';
+            }
+            var m = this._lmTargetMass;
+            if (this.targeting && this.targetStatus === 1 && typeof m === 'number') return '[' + this.escapeHTML(this.shortMassFormat(m)) + ']';
+            return '';
+        },
+        /* The one place that decides what the Team Target HUD shows (Show targeting, the selection, its
+         * availability, targeting on/off, the open actions), after every change of them and a HUD rebuild. */
+        _lmTargetHudSync() {
+            var show = !!defaultmapsettings.showTargeting;
+            if (!show) this._lmTargetMenuOpen = false;
+            var has = !!this.targetID;
+            var open = !!this._lmTargetMenuOpen;
+            var list = this.teamPlayers || [];
+            var other = false;
+            for (var i = 0; i < list.length && !other; i++) {
+                var tp = list[i];
+                if (tp && tp.id !== this.targetID && this._lmTargetable(tp)) other = true;
+            }
+            var live = has && this.targeting && this.targetStatus === 1 && !!this._lmTargetPos;
+            if (this._lmTgSet('#target-hud', 'shown', show && (has || open) ? '1' : '0')) {
+                /* the minimap toolbar keeps off the target box (panel-toggles.js OBSTACLES): placed again when it comes or goes */
+                var ui = window.LM && window.LM.ui;
+                if (ui && typeof ui.fitToolbarSoon === 'function') ui.fitToolbarSoon();
+            }
+            this._lmTgSet('#target-skin', 'shown', has ? '1' : '0');
+            this._lmTgSet('#target-nick', 'shown', has ? '1' : '0');
+            this._lmTgSet('#target-summary', 'shown', live ? '1' : '0');
+            this._lmTgSet('#lm-target-actions', 'shown', open ? '1' : '0');
+            if (has) {
+                /* a rebuilt HUD (new nodes: no memo of the nick, the skin node left the page) gets the selected
+                 * teammate's nick, skin and colour again, whether targeting is on, off or the teammate dead; the
+                 * skin from the cache or the request already made (_lmTargetIdentity asks for none twice) */
+                var nickNode = $('#target-nick')[0] as (HTMLElement & { _lmTg?: Record<string, string> }) | undefined;
+                var skinNode: Node | undefined = this._lmTargetSkinEl ? this._lmTargetSkinEl[0] : undefined;
+                if ((nickNode && !(nickNode._lmTg && typeof nickNode._lmTg['html'] === 'string')) || !skinNode || skinNode.isConnected === false) {
+                    var ti = this.checkPlayerID(this.targetID), tm = ti !== null ? list[ti] : null;
+                    if (tm) this._lmTargetIdentity(tm.nick, tm.skinURL, tm.color);
+                    else this._lmTargetIdentity(this.targetNick, this.targetSkinURL, this._lmTargetBg);
+                }
+            }
+            var status = this._lmTargetStatusText();
+            this._lmTgSet('#target-status', 'shown', status ? '1' : '0');
+            if (status) this._lmTgSet('#target-status', 'html', status);
+            if (live) this._lmTargetSummary();
+            var on = has && !!this.targeting;
+            this._lmTgSet('#lm-target-btn', 'class:active', on ? '1' : '0');
+            this._lmTgSet('#lm-target-btn', 'attr:aria-expanded', open ? 'true' : 'false');
+            this._lmTgSet('#set-targeting', 'class:active', on ? '1' : '0');
+            this._lmTgSet('#set-targeting', 'attr:aria-pressed', on ? 'true' : 'false');
+            this._lmTgSet('#set-private-minimap', 'class:active', has && !!this.privateMiniMap ? '1' : '0');
+            this._lmTgSet('#set-private-minimap', 'attr:aria-pressed', has && this.privateMiniMap ? 'true' : 'false');
+            /* what cannot be done now is shown so (a press still says why: the status line above) */
+            this._lmTgSet('#set-targeting', 'attr:aria-disabled', has ? 'false' : 'true');
+            this._lmTgSet('#set-private-minimap', 'attr:aria-disabled', has ? 'false' : 'true');
+            this._lmTgSet('#cancel-targeting', 'attr:aria-disabled', has ? 'false' : 'true');
+            this._lmTgSet('#change-target', 'attr:aria-disabled', other ? 'false' : 'true');
+            if (open) this._lmTargetActionsPlace();
+        },
+        /* after a pause ends: the live teammate's last valid position is the camera's point again (a pause
+         * kept its hold point while the updates came). The team list's tick (updateTeamPlayers, once a second)
+         * runs it too: the distance and the combined mass follow the player you control (a Multibox switch, its
+         * death, a slot removed) without waiting for the teammate's next update; a pause keeps its hold point.
+         * Turning targeting on runs it as well. #228 TT-R08: the kept position and mass expire here by the time
+         * they were observed (3 s), with targeting on or off: a teammate kept fresh by records without a
+         * position (PPv7 nick, skin or quadrant) has no position after that. */
+        _lmTargetReapply() {
+            if (!this.targetID) return;
+            if (typeof this._lmTargetMass === 'number' && !this._lmTgFresh(this._lmTargetMassAt)) this._lmTargetMass = null;
+            if (this._lmTargetPos && !this._lmTgFresh(this._lmTargetPosAt)) this._lmTargetPos = null;
+            var pos = this._lmTargetPos;
+            if (!pos) {
+                if (this.targetStatus === 1) this.setTargetStatus(2);
+                return;
+            }
+            if (!this.targeting || this.targetStatus !== 1) return;
+            if (typeof ogario.setTargetPosition === 'function') ogario.setTargetPosition(pos.x, pos.y);
+            this._lmTargetSummary();
+        },
+        /* the selected teammate's nick, skin and colour on the HUD */
+        _lmTargetIdentity(nick, skinUrl, color) {
+            var safeNick = nick == null ? '' : String(nick);
+            this.targetNick = safeNick;
+            /* the memo is the node's own: a rebuilt #target-nick is written again, an unchanged one not */
+            this._lmTgSet('#target-nick', 'html', this.escapeHTML(safeNick));
+
+            var safeColor = color || '#000000';
+
+            /* #target-skin and its img are looked up once (again when the HUD was rebuilt: the node
+             * left the page); the background is written only when the colour changed */
+            var skinEl = this._lmTargetSkinEl, imgEl = this._lmTargetImgEl;
+            var skinNode: Node | undefined = skinEl ? skinEl[0] : undefined;
+            if (!skinEl || !imgEl || (skinNode && skinNode.isConnected === false)) {
+                skinEl = this._lmTargetSkinEl = $('#target-skin'); imgEl = this._lmTargetImgEl = $('#target-skin img'); this._lmTargetBg = '';
+            }
+            if (this._lmTargetBg !== safeColor) { this._lmTargetBg = safeColor; skinEl.css('background-color', safeColor); }
+
+            /*
+             * Resolve whichever skin-cache representation is currently ready.
+             */
+            var cachedSkin = null;
+            /* the key loadSkin keeps it under (ogario/skinresolver.js: another spelling or a
+             * copy of the same file is cached under its canonical URL) */
+            var skinKeyUrl = skinUrl && this._lmSkinCacheKey ? this._lmSkinCacheKey(skinUrl) : skinUrl;
+            if (skinUrl && this.customSkinsCache && !this._lmSkinShown(/** @type {string} */ ((skinKeyUrl) as string))) {
+                try {
+                    var _resKey = window.LMSkinResolver && typeof window.LMSkinResolver.key === 'function' ? window.LMSkinResolver.key(skinUrl) : '';
+                    if (_resKey) skinKeyUrl = _resKey;
+                } catch (eR) { }
+            }
+
+            if (skinUrl) {
+                /* a ready picture of it (no thumbnail is made for the panel: it shows the URL) */
+                cachedSkin = this._lmSkinShown(/** @type {string} */ ((skinKeyUrl) as string));
+            }
+            var blankSkinUrl = 'https://www.legendmod.ml/LMexpress/assets/icons/static/img/blank.png';
+            var reqKey = /** @type {string} */ ((skinKeyUrl || skinUrl || '') as string);
+
+            if (skinUrl && cachedSkin && !cachedSkin._failed) {
+                var readySrc = /** @type {string} */ ((skinKeyUrl) as string);
+                if (imgEl.attr('src') !== readySrc) {
+                    imgEl.attr('src', readySrc);
+                }
+                if (typeof this._lmTouchSkin === 'function') this._lmTouchSkin(readySrc);
+                this.targetSkinURL = skinUrl;
+                this._targetRequestedSkin = '';
+            } else if (skinUrl) {
+                /* Track requested URL separately from targetSkinURL so position updates don't spam
+                 * loadSkin or blank src mutations while loading/on cooldown; allow retry after backoff. */
+                var pendingSet = this._pendingSkinLoads;
+                var failedMap = this._failedSkinURLs;
+                var isPending = !!(pendingSet && (pendingSet.has(reqKey) || pendingSet.has(skinUrl)));
+                var failTime = failedMap ? (failedMap[reqKey] || failedMap[skinUrl]) : 0;
+                var failRetries = (this._failedSkinRetries && (this._failedSkinRetries[reqKey] || this._failedSkinRetries[skinUrl])) || 0;
+                /* a failure before a wall clock set back (a negative time since it) is ready too (as loadSkin) */
+                var failAge = Date.now() - (failTime || 0);
+                var retryReady = !!(failTime && !(failAge >= 0 && failAge < Math.min(30000 * Math.pow(2, failRetries), 600000)));
+                if (!isPending && (this._targetRequestedSkin !== reqKey || retryReady) && (!failTime || retryReady)) {
+                    this._targetRequestedSkin = reqKey;
+                    if (typeof this.loadSkin === 'function') {
+                        this.loadSkin(this.customSkinsCache, skinUrl);
+                    }
+                }
+                if (imgEl.attr('src') !== blankSkinUrl) {
+                    imgEl.attr('src', blankSkinUrl);
+                }
+                this.targetSkinURL = '';
+            } else {
+                if (imgEl.attr('src') !== blankSkinUrl) {
+                    imgEl.attr('src', blankSkinUrl);
+                }
+                this.targetSkinURL = '';
+                this._targetRequestedSkin = '';
+            }
+        },
+
+        /*
+         * The selected teammate's data on the HUD and its position as the target point. Changes no state of
+         * the selection (_lmTargetFeed does): a position or mass that is not a finite number is not used (this
+         * life's last valid one stays while fresh; else none: no distance, no sector, no mass are shown).
+         * observedAt: when the relay observed x, y and mass (the teammate's _lmPosAt; the mass comes with the
+         * position on every relay); none: now. A position observed over 3 s ago is not used. With targeting off
+         * the target point is not moved.
+         */
+        updateTarget(
+            nick,
+            skinUrl,
+            x,
+            y,
+            mass,
+            color,
+            lbgpi,
+            observedAt
+        ) {
+            this._lmTargetIdentity(nick, skinUrl, color);
+            var at = typeof observedAt === 'number' && observedAt > 0 ? observedAt : Date.now();
+            var fresh = this._lmTgFresh(at);
+            /* both coordinates finite numbers, or the position is not used (one alone is no position) */
+            var px = this._lmTgNum(x), py = this._lmTgNum(y), m = this._lmTgNum(mass);
+            if (px !== null && py !== null && fresh) {
+                this._lmTargetPos = { x: px, y: py };
+                this._lmTargetPosAt = at;
+                /* the targeting point (spectator camera) and the distance from the player you control */
+                if (this.targeting && ogario && typeof ogario.setTargetPosition === 'function') ogario.setTargetPosition(px, py);
+            } else if (this._lmTargetPos && !this._lmTgFresh(this._lmTargetPosAt)) {
+                /* this life's last valid position, no longer fresh: unavailable (_lmTargetFeed), no distance */
+                this._lmTargetPos = null;
+            }
+            if (m !== null && m >= 0 && fresh) {
+                this._lmTargetMass = m;
+                this._lmTargetMassAt = at;
+            } else if (typeof this._lmTargetMass === 'number' && !this._lmTgFresh(this._lmTargetMassAt)) {
+                this._lmTargetMass = null;
+            }
+            /*
+             * Preserve the optional source/quadrant information for callers
+             * that supply lbgpi, without making it required.
+             */
+            if (lbgpi !== undefined && lbgpi !== null) {
+                this.targetLbgpi = lbgpi;
+            }
+            if (this.targetStatus === 1 && this.targeting) this._lmTargetSummary();
+        },
+    });
+    window._lmCore_app_targeting = true;
+})();

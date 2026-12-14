@@ -1,0 +1,1796 @@
+{
+  "site.monitor.history.legendModPlayerHistory": {
+    "en": "Legend <span>Mod</span> — Player History",
+    "el": "Legend <span>Mod</span> — Ιστορικό παικτών",
+    "es": "Legend <span>Mod</span> — Historial de jugadores",
+    "bg": "Legend <span>Mod</span> — История на играчите",
+    "fr": "Legend <span>Mod</span> — Historique des joueurs",
+    "ar": "Legend <span>Mod</span> — سجل اللاعبين",
+    "zh": "Legend <span>Mod</span> — 玩家歷史紀錄",
+    "ru": "Legend <span>Mod</span> — История игроков",
+    "de": "Legend <span>Mod</span> — Spielerverlauf",
+    "tr": "Legend <span>Mod</span> — Oyuncu geçmişi",
+    "pl": "Legend <span>Mod</span> — Historia graczy",
+    "nl": "Legend <span>Mod</span> — Spelersgeschiedenis",
+    "pt": "Legend <span>Mod</span> — Histórico de jogadores",
+    "id": "Legend <span>Mod</span> — Riwayat pemain",
+    "ja": "Legend <span>Mod</span> — プレイヤー履歴",
+    "it": "Legend <span>Mod</span> — Cronologia giocatori"
+  },
+  "site.monitor.history.live": {
+    "en": "Live",
+    "el": "Live",
+    "es": "En vivo",
+    "bg": "На живо",
+    "fr": "En direct",
+    "ar": "مباشر",
+    "zh": "即時",
+    "ru": "Онлайн",
+    "de": "Live",
+    "tr": "Canlı",
+    "pl": "Na żywo",
+    "nl": "Live",
+    "pt": "Ao vivo",
+    "id": "Live",
+    "ja": "ライブ",
+    "it": "Live"
+  },
+  "site.monitor.history.history": {
+    "en": "History",
+    "el": "Ιστορικό",
+    "es": "Historial",
+    "bg": "История",
+    "fr": "Historique",
+    "ar": "السجل",
+    "zh": "歷史紀錄",
+    "ru": "История",
+    "de": "Verlauf",
+    "tr": "Geçmiş",
+    "pl": "Historia",
+    "nl": "Geschiedenis",
+    "pt": "Histórico",
+    "id": "Riwayat",
+    "ja": "履歴",
+    "it": "Cronologia"
+  },
+  "site.monitor.history.totalPlayers": {
+    "en": "Total Players",
+    "el": "Σύνολο παικτών",
+    "es": "Jugadores en total",
+    "bg": "Общо играчи",
+    "fr": "Joueurs au total",
+    "ar": "إجمالي اللاعبين",
+    "zh": "玩家總數",
+    "ru": "Всего игроков",
+    "de": "Spieler gesamt",
+    "tr": "Toplam oyuncu",
+    "pl": "Łącznie graczy",
+    "nl": "Totaal spelers",
+    "pt": "Total de jogadores",
+    "id": "Total pemain",
+    "ja": "総プレイヤー数",
+    "it": "Giocatori totali"
+  },
+  "site.monitor.history.totalSessions": {
+    "en": "Total Sessions",
+    "el": "Σύνολο συνεδριών",
+    "es": "Sesiones en total",
+    "bg": "Общо сесии",
+    "fr": "Sessions au total",
+    "ar": "إجمالي الجلسات",
+    "zh": "場次總數",
+    "ru": "Всего сессий",
+    "de": "Sitzungen gesamt",
+    "tr": "Toplam oturum",
+    "pl": "Łącznie sesji",
+    "nl": "Totaal sessies",
+    "pt": "Total de sessões",
+    "id": "Total sesi",
+    "ja": "総セッション数",
+    "it": "Sessioni totali"
+  },
+  "site.monitor.history.totalEvents": {
+    "en": "Total Events",
+    "el": "Σύνολο γεγονότων",
+    "es": "Eventos en total",
+    "bg": "Общо събития",
+    "fr": "Événements au total",
+    "ar": "إجمالي الأحداث",
+    "zh": "事件總數",
+    "ru": "Всего событий",
+    "de": "Ereignisse gesamt",
+    "tr": "Toplam olay",
+    "pl": "Łącznie zdarzeń",
+    "nl": "Totaal gebeurtenissen",
+    "pt": "Total de eventos",
+    "id": "Total peristiwa",
+    "ja": "総イベント数",
+    "it": "Eventi totali"
+  },
+  "site.monitor.history.avgSession": {
+    "en": "Avg Session",
+    "el": "Μέση συνεδρία",
+    "es": "Sesión media",
+    "bg": "Средна сесия",
+    "fr": "Session moyenne",
+    "ar": "متوسط الجلسة",
+    "zh": "平均場次時長",
+    "ru": "Средняя сессия",
+    "de": "Ø Sitzung",
+    "tr": "Ort. oturum",
+    "pl": "Śr. sesja",
+    "nl": "Gem. sessie",
+    "pt": "Sessão média",
+    "id": "Rata-rata sesi",
+    "ja": "平均セッション",
+    "it": "Sessione media"
+  },
+  "site.monitor.history.searchNickNameAgar": {
+    "en": "Search (nick, name, Agar ID)",
+    "el": "Αναζήτηση (nick, όνομα, Agar ID)",
+    "es": "Buscar (nick, nombre, Agar ID)",
+    "bg": "Търсене (ник, име, Agar ID)",
+    "fr": "Rechercher (pseudo, nom, Agar ID)",
+    "ar": "بحث (اللقب، الاسم، Agar ID)",
+    "zh": "搜尋（暱稱、名稱、Agar ID）",
+    "ru": "Поиск (ник, имя, Agar ID)",
+    "de": "Suche (Nick, Name, Agar ID)",
+    "tr": "Ara (nick, ad, Agar ID)",
+    "pl": "Szukaj (nick, nazwa, Agar ID)",
+    "nl": "Zoeken (nick, naam, Agar ID)",
+    "pt": "Pesquisar (nick, nome, Agar ID)",
+    "id": "Cari (nick, nama, Agar ID)",
+    "ja": "検索（ニックネーム、名前、Agar ID）",
+    "it": "Cerca (nick, nome, Agar ID)"
+  },
+  "site.monitor.history.eGDziebryYauhen": {
+    "en": "e.g. DZIEBRY, Yauhen, agar_38289...",
+    "el": "π.χ. DZIEBRY, Yauhen, agar_38289...",
+    "es": "p. ej. DZIEBRY, Yauhen, agar_38289...",
+    "bg": "напр. DZIEBRY, Yauhen, agar_38289...",
+    "fr": "ex. DZIEBRY, Yauhen, agar_38289...",
+    "ar": "مثلًا DZIEBRY، Yauhen، agar_38289...",
+    "zh": "例如 DZIEBRY、Yauhen、agar_38289...",
+    "ru": "напр. DZIEBRY, Yauhen, agar_38289...",
+    "de": "z. B. DZIEBRY, Yauhen, agar_38289...",
+    "tr": "örn. DZIEBRY, Yauhen, agar_38289...",
+    "pl": "np. DZIEBRY, Yauhen, agar_38289...",
+    "nl": "bijv. DZIEBRY, Yauhen, agar_38289...",
+    "pt": "ex.: DZIEBRY, Yauhen, agar_38289...",
+    "id": "mis. DZIEBRY, Yauhen, agar_38289...",
+    "ja": "例：DZIEBRY、Yauhen、agar_38289...",
+    "it": "es. DZIEBRY, Yauhen, agar_38289..."
+  },
+  "site.monitor.history.from": {
+    "en": "From",
+    "el": "Από",
+    "es": "Desde",
+    "bg": "От",
+    "fr": "Du",
+    "ar": "من",
+    "zh": "從",
+    "ru": "С",
+    "de": "Von",
+    "tr": "Başlangıç",
+    "pl": "Od",
+    "nl": "Van",
+    "pt": "De",
+    "id": "Dari",
+    "ja": "開始",
+    "it": "Da"
+  },
+  "site.monitor.history.to": {
+    "en": "To",
+    "el": "Έως",
+    "es": "Hasta",
+    "bg": "До",
+    "fr": "Au",
+    "ar": "إلى",
+    "zh": "至",
+    "ru": "По",
+    "de": "Bis",
+    "tr": "Bitiş",
+    "pl": "Do",
+    "nl": "Tot",
+    "pt": "Até",
+    "id": "Sampai",
+    "ja": "終了",
+    "it": "A"
+  },
+  "site.monitor.history.region": {
+    "en": "Region",
+    "el": "Περιοχή",
+    "es": "Región",
+    "bg": "Регион",
+    "fr": "Région",
+    "ar": "المنطقة",
+    "zh": "地區",
+    "ru": "Регион",
+    "de": "Region",
+    "tr": "Bölge",
+    "pl": "Region",
+    "nl": "Regio",
+    "pt": "Região",
+    "id": "Region",
+    "ja": "地域",
+    "it": "Regione"
+  },
+  "site.monitor.history.search": {
+    "en": "Search",
+    "el": "Αναζήτηση",
+    "es": "Buscar",
+    "bg": "Търси",
+    "fr": "Rechercher",
+    "ar": "بحث",
+    "zh": "搜尋",
+    "ru": "Найти",
+    "de": "Suchen",
+    "tr": "Ara",
+    "pl": "Szukaj",
+    "nl": "Zoeken",
+    "pt": "Pesquisar",
+    "id": "Cari",
+    "ja": "検索",
+    "it": "Cerca"
+  },
+  "site.monitor.history.clear": {
+    "en": "Clear",
+    "el": "Εκκαθάριση",
+    "es": "Borrar",
+    "bg": "Изчисти",
+    "fr": "Effacer",
+    "ar": "مسح",
+    "zh": "清除",
+    "ru": "Очистить",
+    "de": "Leeren",
+    "tr": "Temizle",
+    "pl": "Wyczyść",
+    "nl": "Wissen",
+    "pt": "Limpar",
+    "id": "Bersihkan",
+    "ja": "クリア",
+    "it": "Cancella"
+  },
+  "site.monitor.history.nick": {
+    "en": "Nick",
+    "el": "Nick",
+    "es": "Nick",
+    "bg": "Ник",
+    "fr": "Pseudo",
+    "ar": "اللقب",
+    "zh": "暱稱",
+    "ru": "Ник",
+    "de": "Nick",
+    "tr": "Nick",
+    "pl": "Nick",
+    "nl": "Nick",
+    "pt": "Nick",
+    "id": "Nick",
+    "ja": "ニックネーム",
+    "it": "Nick"
+  },
+  "site.monitor.history.tag": {
+    "en": "Tag",
+    "el": "Tag",
+    "es": "Tag",
+    "bg": "Таг",
+    "fr": "Tag",
+    "ar": "التاغ",
+    "zh": "標籤",
+    "ru": "Тег",
+    "de": "Tag",
+    "tr": "Tag",
+    "pl": "Tag",
+    "nl": "Tag",
+    "pt": "Tag",
+    "id": "Tag",
+    "ja": "タグ",
+    "it": "Tag"
+  },
+  "site.monitor.history.name": {
+    "en": "Name",
+    "el": "Όνομα",
+    "es": "Nombre",
+    "bg": "Име",
+    "fr": "Nom",
+    "ar": "الاسم",
+    "zh": "名稱",
+    "ru": "Имя",
+    "de": "Name",
+    "tr": "Ad",
+    "pl": "Nazwa",
+    "nl": "Naam",
+    "pt": "Nome",
+    "id": "Nama",
+    "ja": "名前",
+    "it": "Nome"
+  },
+  "site.monitor.history.agarId": {
+    "en": "Agar ID",
+    "el": "Agar ID",
+    "es": "Agar ID",
+    "bg": "Agar ID",
+    "fr": "Agar ID",
+    "ar": "Agar ID",
+    "zh": "Agar ID",
+    "ru": "Agar ID",
+    "de": "Agar ID",
+    "tr": "Agar ID",
+    "pl": "Agar ID",
+    "nl": "Agar ID",
+    "pt": "Agar ID",
+    "id": "Agar ID",
+    "ja": "Agar ID",
+    "it": "Agar ID"
+  },
+  "site.monitor.history.level": {
+    "en": "Level",
+    "el": "Επίπεδο",
+    "es": "Nivel",
+    "bg": "Ниво",
+    "fr": "Niveau",
+    "ar": "المستوى",
+    "zh": "等級",
+    "ru": "Уровень",
+    "de": "Level",
+    "tr": "Seviye",
+    "pl": "Poziom",
+    "nl": "Level",
+    "pt": "Nível",
+    "id": "Level",
+    "ja": "レベル",
+    "it": "Livello"
+  },
+  "site.monitor.history.country": {
+    "en": "Country",
+    "el": "Χώρα",
+    "es": "País",
+    "bg": "Държава",
+    "fr": "Pays",
+    "ar": "الدولة",
+    "zh": "國家",
+    "ru": "Страна",
+    "de": "Land",
+    "tr": "Ülke",
+    "pl": "Kraj",
+    "nl": "Land",
+    "pt": "País",
+    "id": "Negara",
+    "ja": "国",
+    "it": "Paese"
+  },
+  "site.monitor.history.playTime": {
+    "en": "Play Time",
+    "el": "Χρόνος παιχνιδιού",
+    "es": "Tiempo de juego",
+    "bg": "Време в игра",
+    "fr": "Temps de jeu",
+    "ar": "مدة اللعب",
+    "zh": "遊玩時間",
+    "ru": "Время в игре",
+    "de": "Spielzeit",
+    "tr": "Oynama süresi",
+    "pl": "Czas gry",
+    "nl": "Speeltijd",
+    "pt": "Tempo de jogo",
+    "id": "Waktu bermain",
+    "ja": "プレイ時間",
+    "it": "Tempo di gioco"
+  },
+  "site.monitor.history.sessions": {
+    "en": "Sessions",
+    "el": "Συνεδρίες",
+    "es": "Sesiones",
+    "bg": "Сесии",
+    "fr": "Sessions",
+    "ar": "الجلسات",
+    "zh": "場次",
+    "ru": "Сессии",
+    "de": "Sitzungen",
+    "tr": "Oturumlar",
+    "pl": "Sesje",
+    "nl": "Sessies",
+    "pt": "Sessões",
+    "id": "Sesi",
+    "ja": "セッション",
+    "it": "Sessioni"
+  },
+  "site.monitor.history.lastActive": {
+    "en": "Last Active",
+    "el": "Τελευταία δραστηριότητα",
+    "es": "Última actividad",
+    "bg": "Последна активност",
+    "fr": "Dernière activité",
+    "ar": "آخر نشاط",
+    "zh": "最後活動",
+    "ru": "Последняя активность",
+    "de": "Zuletzt aktiv",
+    "tr": "Son etkinlik",
+    "pl": "Ostatnia aktywność",
+    "nl": "Laatst actief",
+    "pt": "Última atividade",
+    "id": "Terakhir aktif",
+    "ja": "最終アクティブ",
+    "it": "Ultima attività"
+  },
+  "site.monitor.history.searchByNicknameName": {
+    "en": "Search by nickname, name, or Agar ID — or click Search with empty box to see recent play sessions",
+    "el": "Αναζήτησε με nick, όνομα ή Agar ID — ή πάτα Αναζήτηση με κενό πεδίο για να δεις τις πρόσφατες συνεδρίες παιχνιδιού",
+    "es": "Busca por nick, nombre o Agar ID, o pulsa Buscar con la casilla vacía para ver las sesiones de juego recientes",
+    "bg": "Търси по ник, име или Agar ID — или натисни Търси с празно поле, за да видиш последните игрови сесии",
+    "fr": "Recherche par pseudo, nom ou Agar ID — ou clique sur Rechercher avec le champ vide pour voir les sessions de jeu récentes",
+    "ar": "ابحث باللقب أو الاسم أو Agar ID — أو اضغط بحث والحقل فارغ لعرض جلسات اللعب الأخيرة",
+    "zh": "依暱稱、名稱或 Agar ID 搜尋，或在欄位空白時按「搜尋」查看最近的遊玩場次",
+    "ru": "Ищи по нику, имени или Agar ID — или нажми «Найти» с пустым полем, чтобы увидеть последние игровые сессии",
+    "de": "Suche nach Nick, Name oder Agar ID – oder klick bei leerem Feld auf Suchen, um die letzten Spielsitzungen zu sehen",
+    "tr": "Nick, ad veya Agar ID ile ara — ya da son oyun oturumlarını görmek için kutu boşken Ara'ya tıkla",
+    "pl": "Szukaj po nicku, nazwie lub Agar ID — albo kliknij Szukaj przy pustym polu, aby zobaczyć ostatnie sesje gry",
+    "nl": "Zoek op nick, naam of Agar ID — of klik op Zoeken met een leeg vak om recente speelsessies te zien",
+    "pt": "Pesquise por nick, nome ou Agar ID — ou clique em Pesquisar com o campo vazio para ver as sessões de jogo recentes",
+    "id": "Cari berdasarkan nick, nama, atau Agar ID — atau klik Cari dengan kotak kosong untuk melihat sesi bermain terbaru",
+    "ja": "ニックネーム、名前、Agar ID で検索できます。空欄のまま「検索」を押すと最近のプレイセッションが表示されます",
+    "it": "Cerca per nick, nome o Agar ID, oppure clicca Cerca con il campo vuoto per vedere le sessioni di gioco recenti"
+  },
+  "site.monitor.history.backToResults": {
+    "en": "← Back to results",
+    "el": "← Πίσω στα αποτελέσματα",
+    "es": "← Volver a los resultados",
+    "bg": "← Обратно към резултатите",
+    "fr": "← Retour aux résultats",
+    "ar": "← العودة إلى النتائج",
+    "zh": "← 返回結果",
+    "ru": "← Назад к результатам",
+    "de": "← Zurück zu den Ergebnissen",
+    "tr": "← Sonuçlara dön",
+    "pl": "← Wróć do wyników",
+    "nl": "← Terug naar resultaten",
+    "pt": "← Voltar aos resultados",
+    "id": "← Kembali ke hasil",
+    "ja": "← 結果に戻る",
+    "it": "← Torna ai risultati"
+  },
+  "site.monitor.history.started": {
+    "en": "Started",
+    "el": "Έναρξη",
+    "es": "Inicio",
+    "bg": "Начало",
+    "fr": "Début",
+    "ar": "البداية",
+    "zh": "開始",
+    "ru": "Начало",
+    "de": "Beginn",
+    "tr": "Başladı",
+    "pl": "Początek",
+    "nl": "Gestart",
+    "pt": "Início",
+    "id": "Mulai",
+    "ja": "開始",
+    "it": "Inizio"
+  },
+  "site.monitor.history.ended": {
+    "en": "Ended",
+    "el": "Λήξη",
+    "es": "Fin",
+    "bg": "Край",
+    "fr": "Fin",
+    "ar": "النهاية",
+    "zh": "結束",
+    "ru": "Конец",
+    "de": "Ende",
+    "tr": "Bitti",
+    "pl": "Koniec",
+    "nl": "Beëindigd",
+    "pt": "Fim",
+    "id": "Selesai",
+    "ja": "終了",
+    "it": "Fine"
+  },
+  "site.monitor.history.duration": {
+    "en": "Duration",
+    "el": "Διάρκεια",
+    "es": "Duración",
+    "bg": "Продължителност",
+    "fr": "Durée",
+    "ar": "المدة",
+    "zh": "時長",
+    "ru": "Длительность",
+    "de": "Dauer",
+    "tr": "Süre",
+    "pl": "Czas trwania",
+    "nl": "Duur",
+    "pt": "Duração",
+    "id": "Durasi",
+    "ja": "時間",
+    "it": "Durata"
+  },
+  "site.monitor.history.server": {
+    "en": "Server",
+    "el": "Server",
+    "es": "Servidor",
+    "bg": "Сървър",
+    "fr": "Serveur",
+    "ar": "السيرفر",
+    "zh": "伺服器",
+    "ru": "Сервер",
+    "de": "Server",
+    "tr": "Sunucu",
+    "pl": "Serwer",
+    "nl": "Server",
+    "pt": "Servidor",
+    "id": "Server",
+    "ja": "サーバー",
+    "it": "Server"
+  },
+  "site.monitor.history.mode": {
+    "en": "Mode",
+    "el": "Λειτουργία",
+    "es": "Modo",
+    "bg": "Режим",
+    "fr": "Mode",
+    "ar": "الوضع",
+    "zh": "模式",
+    "ru": "Режим",
+    "de": "Modus",
+    "tr": "Mod",
+    "pl": "Tryb",
+    "nl": "Modus",
+    "pt": "Modo",
+    "id": "Mode",
+    "ja": "モード",
+    "it": "Modalità"
+  },
+  "site.monitor.history.legendModHistory": {
+    "en": "Legend <span style=\"color:#e94560\">Mod</span> History",
+    "el": "Legend <span style=\"color:#e94560\">Mod</span> Ιστορικό",
+    "es": "Legend <span style=\"color:#e94560\">Mod</span> Historial",
+    "bg": "Legend <span style=\"color:#e94560\">Mod</span> История",
+    "fr": "Legend <span style=\"color:#e94560\">Mod</span> Historique",
+    "ar": "Legend <span style=\"color:#e94560\">Mod</span> السجل",
+    "zh": "Legend <span style=\"color:#e94560\">Mod</span> 歷史紀錄",
+    "ru": "Legend <span style=\"color:#e94560\">Mod</span> История",
+    "de": "Legend <span style=\"color:#e94560\">Mod</span> Verlauf",
+    "tr": "Legend <span style=\"color:#e94560\">Mod</span> Geçmiş",
+    "pl": "Legend <span style=\"color:#e94560\">Mod</span> Historia",
+    "nl": "Legend <span style=\"color:#e94560\">Mod</span> Geschiedenis",
+    "pt": "Legend <span style=\"color:#e94560\">Mod</span> Histórico",
+    "id": "Legend <span style=\"color:#e94560\">Mod</span> Riwayat",
+    "ja": "Legend <span style=\"color:#e94560\">Mod</span> 履歴",
+    "it": "Legend <span style=\"color:#e94560\">Mod</span> Cronologia"
+  },
+  "site.monitor.history.enterCredentialsToAccess": {
+    "en": "Enter credentials to access",
+    "el": "Βάλε τα στοιχεία σύνδεσης για πρόσβαση",
+    "es": "Introduce tus credenciales para acceder",
+    "bg": "Въведи данните за вход, за да влезеш",
+    "fr": "Saisis tes identifiants pour accéder",
+    "ar": "أدخل بيانات الدخول للوصول",
+    "zh": "請輸入帳密以存取",
+    "ru": "Введи данные для входа",
+    "de": "Gib deine Zugangsdaten ein",
+    "tr": "Erişmek için giriş bilgilerini gir",
+    "pl": "Wpisz dane logowania, aby uzyskać dostęp",
+    "nl": "Voer je inloggegevens in voor toegang",
+    "pt": "Digite suas credenciais para acessar",
+    "id": "Masukkan kredensial untuk mengakses",
+    "ja": "アクセスするには認証情報を入力してください",
+    "it": "Inserisci le credenziali per accedere"
+  },
+  "site.monitor.history.username": {
+    "en": "Username",
+    "el": "Όνομα χρήστη",
+    "es": "Usuario",
+    "bg": "Потребителско име",
+    "fr": "Nom d'utilisateur",
+    "ar": "اسم المستخدم",
+    "zh": "使用者名稱",
+    "ru": "Имя пользователя",
+    "de": "Benutzername",
+    "tr": "Kullanıcı adı",
+    "pl": "Nazwa użytkownika",
+    "nl": "Gebruikersnaam",
+    "pt": "Usuário",
+    "id": "Nama pengguna",
+    "ja": "ユーザー名",
+    "it": "Nome utente"
+  },
+  "site.monitor.history.password": {
+    "en": "Password",
+    "el": "Κωδικός πρόσβασης",
+    "es": "Contraseña",
+    "bg": "Парола",
+    "fr": "Mot de passe",
+    "ar": "كلمة المرور",
+    "zh": "密碼",
+    "ru": "Пароль",
+    "de": "Passwort",
+    "tr": "Şifre",
+    "pl": "Hasło",
+    "nl": "Wachtwoord",
+    "pt": "Senha",
+    "id": "Kata sandi",
+    "ja": "パスワード",
+    "it": "Password"
+  },
+  "site.monitor.history.signIn": {
+    "en": "Sign In",
+    "el": "Σύνδεση",
+    "es": "Iniciar sesión",
+    "bg": "Вход",
+    "fr": "Se connecter",
+    "ar": "تسجيل الدخول",
+    "zh": "登入",
+    "ru": "Войти",
+    "de": "Anmelden",
+    "tr": "Giriş yap",
+    "pl": "Zaloguj się",
+    "nl": "Inloggen",
+    "pt": "Entrar",
+    "id": "Masuk",
+    "ja": "ログイン",
+    "it": "Accedi"
+  },
+  "site.monitor.history.invalidCredentials": {
+    "en": "Invalid credentials",
+    "el": "Λάθος στοιχεία σύνδεσης",
+    "es": "Credenciales no válidas",
+    "bg": "Невалидни данни за вход",
+    "fr": "Identifiants incorrects",
+    "ar": "بيانات الدخول غير صحيحة",
+    "zh": "帳密錯誤",
+    "ru": "Неверные данные для входа",
+    "de": "Ungültige Zugangsdaten",
+    "tr": "Geçersiz giriş bilgileri",
+    "pl": "Nieprawidłowe dane logowania",
+    "nl": "Ongeldige inloggegevens",
+    "pt": "Credenciais inválidas",
+    "id": "Kredensial tidak valid",
+    "ja": "認証情報が正しくありません",
+    "it": "Credenziali non valide"
+  },
+  "site.monitor.history.all": {
+    "en": "All",
+    "el": "Όλα",
+    "es": "Todos",
+    "bg": "Всички",
+    "fr": "Tous",
+    "ar": "الكل",
+    "zh": "全部",
+    "ru": "Все",
+    "de": "Alle",
+    "tr": "Tümü",
+    "pl": "Wszystkie",
+    "nl": "Alle",
+    "pt": "Todos",
+    "id": "Semua",
+    "ja": "すべて",
+    "it": "Tutti"
+  },
+  "site.monitor.history.private": {
+    "en": "Private",
+    "el": "Ιδιωτικό",
+    "es": "Privado",
+    "bg": "Частен",
+    "fr": "Privé",
+    "ar": "خاص",
+    "zh": "私人",
+    "ru": "Приватный",
+    "de": "Privat",
+    "tr": "Özel",
+    "pl": "Prywatny",
+    "nl": "Privé",
+    "pt": "Privado",
+    "id": "Privat",
+    "ja": "プライベート",
+    "it": "Privato"
+  },
+  "site.monitor.history.prev": {
+    "en": "Prev",
+    "el": "Προηγ.",
+    "es": "Anterior",
+    "bg": "Предишна",
+    "fr": "Précédent",
+    "ar": "السابق",
+    "zh": "上一頁",
+    "ru": "Назад",
+    "de": "Zurück",
+    "tr": "Önceki",
+    "pl": "Poprzednia",
+    "nl": "Vorige",
+    "pt": "Anterior",
+    "id": "Sebelumnya",
+    "ja": "前へ",
+    "it": "Prec."
+  },
+  "site.monitor.history.next": {
+    "en": "Next",
+    "el": "Επόμ.",
+    "es": "Siguiente",
+    "bg": "Следваща",
+    "fr": "Suivant",
+    "ar": "التالي",
+    "zh": "下一頁",
+    "ru": "Вперёд",
+    "de": "Weiter",
+    "tr": "Sonraki",
+    "pl": "Następna",
+    "nl": "Volgende",
+    "pt": "Próxima",
+    "id": "Berikutnya",
+    "ja": "次へ",
+    "it": "Succ."
+  },
+  "site.monitor.history.searching": {
+    "en": "Searching...",
+    "el": "Αναζήτηση...",
+    "es": "Buscando...",
+    "bg": "Търсене...",
+    "fr": "Recherche...",
+    "ar": "جارٍ البحث...",
+    "zh": "搜尋中……",
+    "ru": "Поиск...",
+    "de": "Suche läuft...",
+    "tr": "Aranıyor...",
+    "pl": "Wyszukiwanie...",
+    "nl": "Zoeken...",
+    "pt": "Pesquisando...",
+    "id": "Mencari...",
+    "ja": "検索中...",
+    "it": "Ricerca..."
+  },
+  "site.monitor.history.errorLabel": {
+    "en": "Error:",
+    "el": "Σφάλμα:",
+    "es": "Error:",
+    "bg": "Грешка:",
+    "fr": "Erreur :",
+    "ar": "خطأ:",
+    "zh": "錯誤：",
+    "ru": "Ошибка:",
+    "de": "Fehler:",
+    "tr": "Hata:",
+    "pl": "Błąd:",
+    "nl": "Fout:",
+    "pt": "Erro:",
+    "id": "Kesalahan:",
+    "ja": "エラー：",
+    "it": "Errore:"
+  },
+  "site.monitor.history.noPlayersFound": {
+    "en": "No players found",
+    "el": "Δεν βρέθηκαν παίκτες",
+    "es": "No se encontraron jugadores",
+    "bg": "Няма намерени играчи",
+    "fr": "Aucun joueur trouvé",
+    "ar": "لم يُعثر على لاعبين",
+    "zh": "找不到玩家",
+    "ru": "Игроки не найдены",
+    "de": "Keine Spieler gefunden",
+    "tr": "Oyuncu bulunamadı",
+    "pl": "Nie znaleziono graczy",
+    "nl": "Geen spelers gevonden",
+    "pt": "Nenhum jogador encontrado",
+    "id": "Pemain tidak ditemukan",
+    "ja": "プレイヤーが見つかりません",
+    "it": "Nessun giocatore trovato"
+  },
+  "site.monitor.history.noSessionsInRange": {
+    "en": "No play sessions found for this time range",
+    "el": "Δεν βρέθηκαν συνεδρίες παιχνιδιού σε αυτό το χρονικό διάστημα",
+    "es": "No se encontraron sesiones de juego en este período",
+    "bg": "Няма игрови сесии за този период",
+    "fr": "Aucune session de jeu trouvée pour cette période",
+    "ar": "لم يُعثر على جلسات لعب في هذه الفترة",
+    "zh": "此時間範圍內找不到遊玩場次",
+    "ru": "За этот период игровых сессий не найдено",
+    "de": "Keine Spielsitzungen in diesem Zeitraum gefunden",
+    "tr": "Bu zaman aralığında oyun oturumu bulunamadı",
+    "pl": "Nie znaleziono sesji gry w tym okresie",
+    "nl": "Geen speelsessies gevonden in deze periode",
+    "pt": "Nenhuma sessão de jogo encontrada neste período",
+    "id": "Tidak ada sesi bermain dalam rentang waktu ini",
+    "ja": "この期間のプレイセッションは見つかりません",
+    "it": "Nessuna sessione di gioco trovata in questo periodo"
+  },
+  "site.monitor.history.loading": {
+    "en": "Loading...",
+    "el": "Φόρτωση...",
+    "es": "Cargando...",
+    "bg": "Зареждане...",
+    "fr": "Chargement...",
+    "ar": "جارٍ التحميل...",
+    "zh": "載入中……",
+    "ru": "Загрузка...",
+    "de": "Lädt...",
+    "tr": "Yükleniyor...",
+    "pl": "Wczytywanie...",
+    "nl": "Laden...",
+    "pt": "Carregando...",
+    "id": "Memuat...",
+    "ja": "読み込み中...",
+    "it": "Caricamento..."
+  },
+  "site.monitor.history.playerNotFound": {
+    "en": "Player not found",
+    "el": "Ο παίκτης δεν βρέθηκε",
+    "es": "Jugador no encontrado",
+    "bg": "Играчът не е намерен",
+    "fr": "Joueur introuvable",
+    "ar": "اللاعب غير موجود",
+    "zh": "找不到該玩家",
+    "ru": "Игрок не найден",
+    "de": "Spieler nicht gefunden",
+    "tr": "Oyuncu bulunamadı",
+    "pl": "Nie znaleziono gracza",
+    "nl": "Speler niet gevonden",
+    "pt": "Jogador não encontrado",
+    "id": "Pemain tidak ditemukan",
+    "ja": "プレイヤーが見つかりません",
+    "it": "Giocatore non trovato"
+  },
+  "site.monitor.history.agarIdLabel": {
+    "en": "Agar ID:",
+    "el": "Agar ID:",
+    "es": "Agar ID:",
+    "bg": "Agar ID:",
+    "fr": "Agar ID :",
+    "ar": "Agar ID:",
+    "zh": "Agar ID：",
+    "ru": "Agar ID:",
+    "de": "Agar ID:",
+    "tr": "Agar ID:",
+    "pl": "Agar ID:",
+    "nl": "Agar ID:",
+    "pt": "Agar ID:",
+    "id": "Agar ID:",
+    "ja": "Agar ID：",
+    "it": "Agar ID:"
+  },
+  "site.monitor.history.firstSeen": {
+    "en": "First Seen:",
+    "el": "Πρώτη εμφάνιση:",
+    "es": "Primera vez visto:",
+    "bg": "Първо видян:",
+    "fr": "Vu pour la première fois :",
+    "ar": "أول ظهور:",
+    "zh": "首次上線：",
+    "ru": "Впервые замечен:",
+    "de": "Zuerst gesehen:",
+    "tr": "İlk görülme:",
+    "pl": "Pierwszy raz widziany:",
+    "nl": "Eerst gezien:",
+    "pt": "Visto pela primeira vez:",
+    "id": "Pertama terlihat:",
+    "ja": "初回確認：",
+    "it": "Prima volta visto:"
+  },
+  "site.monitor.history.lastSeen": {
+    "en": "Last Seen:",
+    "el": "Τελευταία εμφάνιση:",
+    "es": "Última vez visto:",
+    "bg": "Последно видян:",
+    "fr": "Vu pour la dernière fois :",
+    "ar": "آخر ظهور:",
+    "zh": "最後上線：",
+    "ru": "Последний раз в сети:",
+    "de": "Zuletzt gesehen:",
+    "tr": "Son görülme:",
+    "pl": "Ostatnio widziany:",
+    "nl": "Laatst gezien:",
+    "pt": "Visto por último:",
+    "id": "Terakhir terlihat:",
+    "ja": "最終確認：",
+    "it": "Ultima volta visto:"
+  },
+  "site.monitor.history.totalPlayTime": {
+    "en": "Total Play Time:",
+    "el": "Συνολικός χρόνος παιχνιδιού:",
+    "es": "Tiempo de juego total:",
+    "bg": "Общо време в игра:",
+    "fr": "Temps de jeu total :",
+    "ar": "إجمالي مدة اللعب:",
+    "zh": "總遊玩時間：",
+    "ru": "Всего времени в игре:",
+    "de": "Gesamte Spielzeit:",
+    "tr": "Toplam oynama süresi:",
+    "pl": "Łączny czas gry:",
+    "nl": "Totale speeltijd:",
+    "pt": "Tempo total de jogo:",
+    "id": "Total waktu bermain:",
+    "ja": "総プレイ時間：",
+    "it": "Tempo di gioco totale:"
+  },
+  "site.monitor.history.sessionsLabel": {
+    "en": "Sessions:",
+    "el": "Συνεδρίες:",
+    "es": "Sesiones:",
+    "bg": "Сесии:",
+    "fr": "Sessions :",
+    "ar": "الجلسات:",
+    "zh": "場次：",
+    "ru": "Сессии:",
+    "de": "Sitzungen:",
+    "tr": "Oturumlar:",
+    "pl": "Sesje:",
+    "nl": "Sessies:",
+    "pt": "Sessões:",
+    "id": "Sesi:",
+    "ja": "セッション：",
+    "it": "Sessioni:"
+  },
+  "site.monitor.history.allNicknamesUsed": {
+    "en": "All Nicknames Used",
+    "el": "Όλα τα nicks που χρησιμοποίησε",
+    "es": "Todos los nicks usados",
+    "bg": "Всички използвани ници",
+    "fr": "Tous les pseudos utilisés",
+    "ar": "كل الألقاب المستخدمة",
+    "zh": "使用過的所有暱稱",
+    "ru": "Все использованные ники",
+    "de": "Alle verwendeten Nicks",
+    "tr": "Kullanılan tüm nickler",
+    "pl": "Wszystkie używane nicki",
+    "nl": "Alle gebruikte nicks",
+    "pt": "Todos os nicks usados",
+    "id": "Semua nick yang dipakai",
+    "ja": "使用したすべてのニックネーム",
+    "it": "Tutti i nick usati"
+  },
+  "site.monitor.history.errorLoadingPlayer": {
+    "en": "Error loading player data",
+    "el": "Σφάλμα κατά τη φόρτωση των δεδομένων του παίκτη",
+    "es": "Error al cargar los datos del jugador",
+    "bg": "Грешка при зареждане на данните за играча",
+    "fr": "Erreur lors du chargement des données du joueur",
+    "ar": "خطأ في تحميل بيانات اللاعب",
+    "zh": "載入玩家資料時發生錯誤",
+    "ru": "Ошибка загрузки данных игрока",
+    "de": "Fehler beim Laden der Spielerdaten",
+    "tr": "Oyuncu verileri yüklenirken hata oluştu",
+    "pl": "Błąd wczytywania danych gracza",
+    "nl": "Fout bij het laden van spelersgegevens",
+    "pt": "Erro ao carregar os dados do jogador",
+    "id": "Gagal memuat data pemain",
+    "ja": "プレイヤーデータの読み込み中にエラーが発生しました",
+    "it": "Errore nel caricamento dei dati del giocatore"
+  },
+  "site.monitor.history.noSessionsYet": {
+    "en": "No play sessions recorded yet",
+    "el": "Δεν έχουν καταγραφεί ακόμα συνεδρίες παιχνιδιού",
+    "es": "Aún no hay sesiones de juego registradas",
+    "bg": "Все още няма записани игрови сесии",
+    "fr": "Aucune session de jeu enregistrée pour l'instant",
+    "ar": "لم تُسجَّل أي جلسات لعب بعد",
+    "zh": "尚未記錄任何遊玩場次",
+    "ru": "Игровых сессий пока не записано",
+    "de": "Noch keine Spielsitzungen aufgezeichnet",
+    "tr": "Henüz kaydedilmiş oyun oturumu yok",
+    "pl": "Nie zapisano jeszcze żadnych sesji gry",
+    "nl": "Nog geen speelsessies vastgelegd",
+    "pt": "Nenhuma sessão de jogo registrada ainda",
+    "id": "Belum ada sesi bermain yang tercatat",
+    "ja": "記録されたプレイセッションはまだありません",
+    "it": "Nessuna sessione di gioco registrata finora"
+  },
+  "site.monitor.history.ipPop.show": {
+    "en": "Show IP and connection details",
+    "el": "Εμφάνιση IP και στοιχείων σύνδεσης",
+    "es": "Mostrar IP y datos de conexión",
+    "bg": "Покажи IP и данни за връзката",
+    "fr": "Afficher l'IP et les détails de connexion",
+    "ar": "عرض عنوان IP وتفاصيل الاتصال",
+    "zh": "顯示 IP 與連線詳情",
+    "ru": "Показать IP и данные подключения",
+    "de": "IP und Verbindungsdetails anzeigen",
+    "tr": "IP ve bağlantı ayrıntılarını göster",
+    "pl": "Pokaż IP i szczegóły połączenia",
+    "nl": "IP en verbindingsgegevens tonen",
+    "pt": "Mostrar IP e detalhes da conexão",
+    "id": "Tampilkan IP dan detail koneksi",
+    "ja": "IP と接続の詳細を表示",
+    "it": "Mostra IP e dettagli di connessione"
+  },
+  "site.monitor.history.ipPop.unknownCountry": {
+    "en": "Unknown country",
+    "el": "Άγνωστη χώρα",
+    "es": "País desconocido",
+    "bg": "Неизвестна държава",
+    "fr": "Pays inconnu",
+    "ar": "بلد غير معروف",
+    "zh": "未知國家",
+    "ru": "Неизвестная страна",
+    "de": "Unbekanntes Land",
+    "tr": "Bilinmeyen ülke",
+    "pl": "Nieznany kraj",
+    "nl": "Onbekend land",
+    "pt": "País desconhecido",
+    "id": "Negara tidak diketahui",
+    "ja": "不明な国",
+    "it": "Paese sconosciuto"
+  },
+  "site.monitor.history.ipPop.notAvailable": {
+    "en": "not available",
+    "el": "μη διαθέσιμο",
+    "es": "no disponible",
+    "bg": "няма данни",
+    "fr": "non disponible",
+    "ar": "غير متاح",
+    "zh": "無法取得",
+    "ru": "нет данных",
+    "de": "nicht verfügbar",
+    "tr": "mevcut değil",
+    "pl": "niedostępne",
+    "nl": "niet beschikbaar",
+    "pt": "não disponível",
+    "id": "tidak tersedia",
+    "ja": "なし",
+    "it": "non disponibile"
+  },
+  "site.monitor.history.ipPop.close": {
+    "en": "Close",
+    "el": "Κλείσιμο",
+    "es": "Cerrar",
+    "bg": "Затвори",
+    "fr": "Fermer",
+    "ar": "إغلاق",
+    "zh": "關閉",
+    "ru": "Закрыть",
+    "de": "Schließen",
+    "tr": "Kapat",
+    "pl": "Zamknij",
+    "nl": "Sluiten",
+    "pt": "Fechar",
+    "id": "Tutup",
+    "ja": "閉じる",
+    "it": "Chiudi"
+  },
+  "site.monitor.history.ipPop.ip": {
+    "en": "IP",
+    "el": "IP",
+    "es": "IP",
+    "bg": "IP",
+    "fr": "IP",
+    "ar": "IP",
+    "zh": "IP",
+    "ru": "IP",
+    "de": "IP",
+    "tr": "IP",
+    "pl": "IP",
+    "nl": "IP",
+    "pt": "IP",
+    "id": "IP",
+    "ja": "IP",
+    "it": "IP"
+  },
+  "site.monitor.history.ipPop.hidden": {
+    "en": "Country hidden from other players (player setting)",
+    "el": "Η χώρα κρύβεται από τους άλλους παίκτες (ρύθμιση του παίκτη)",
+    "es": "País oculto para los demás jugadores (ajuste del jugador)",
+    "bg": "Държавата е скрита от другите играчи (настройка на играча)",
+    "fr": "Pays masqué aux autres joueurs (réglage du joueur)",
+    "ar": "البلد مخفي عن اللاعبين الآخرين (إعداد اللاعب)",
+    "zh": "已對其他玩家隱藏國家（玩家設定）",
+    "ru": "Страна скрыта от других игроков (настройка игрока)",
+    "de": "Land für andere Spieler verborgen (Einstellung des Spielers)",
+    "tr": "Ülke diğer oyunculardan gizli (oyuncu ayarı)",
+    "pl": "Kraj ukryty przed innymi graczami (ustawienie gracza)",
+    "nl": "Land verborgen voor andere spelers (instelling van de speler)",
+    "pt": "País oculto para os outros jogadores (configuração do jogador)",
+    "id": "Negara disembunyikan dari pemain lain (pengaturan pemain)",
+    "ja": "他のプレイヤーには国が非表示（プレイヤーの設定）",
+    "it": "Paese nascosto agli altri giocatori (impostazione del giocatore)"
+  },
+  "site.monitor.history.ipPop.location": {
+    "en": "Location",
+    "el": "Τοποθεσία",
+    "es": "Ubicación",
+    "bg": "Местоположение",
+    "fr": "Localisation",
+    "ar": "الموقع",
+    "zh": "位置",
+    "ru": "Местоположение",
+    "de": "Standort",
+    "tr": "Konum",
+    "pl": "Lokalizacja",
+    "nl": "Locatie",
+    "pt": "Localização",
+    "id": "Lokasi",
+    "ja": "所在地",
+    "it": "Posizione"
+  },
+  "site.monitor.history.ipPop.timezone": {
+    "en": "Time zone",
+    "el": "Ζώνη ώρας",
+    "es": "Zona horaria",
+    "bg": "Часова зона",
+    "fr": "Fuseau horaire",
+    "ar": "المنطقة الزمنية",
+    "zh": "時區",
+    "ru": "Часовой пояс",
+    "de": "Zeitzone",
+    "tr": "Saat dilimi",
+    "pl": "Strefa czasowa",
+    "nl": "Tijdzone",
+    "pt": "Fuso horário",
+    "id": "Zona waktu",
+    "ja": "タイムゾーン",
+    "it": "Fuso orario"
+  },
+  "site.monitor.history.ipPop.thisIp": {
+    "en": "This IP",
+    "el": "Αυτή η IP",
+    "es": "Esta IP",
+    "bg": "Този IP",
+    "fr": "Cette IP",
+    "ar": "عنوان IP هذا",
+    "zh": "此 IP",
+    "ru": "Этот IP",
+    "de": "Diese IP",
+    "tr": "Bu IP",
+    "pl": "To IP",
+    "nl": "Dit IP-adres",
+    "pt": "Este IP",
+    "id": "IP ini",
+    "ja": "この IP",
+    "it": "Questo IP"
+  },
+  "site.monitor.history.ipPop.sessions": {
+    "en": "Sessions",
+    "el": "Συνεδρίες",
+    "es": "Sesiones",
+    "bg": "Сесии",
+    "fr": "Sessions",
+    "ar": "الجلسات",
+    "zh": "場次",
+    "ru": "Сессии",
+    "de": "Sitzungen",
+    "tr": "Oturumlar",
+    "pl": "Sesje",
+    "nl": "Sessies",
+    "pt": "Sessões",
+    "id": "Sesi",
+    "ja": "セッション",
+    "it": "Sessioni"
+  },
+  "site.monitor.history.ipPop.players": {
+    "en": "Players",
+    "el": "Παίκτες",
+    "es": "Jugadores",
+    "bg": "Играчи",
+    "fr": "Joueurs",
+    "ar": "اللاعبون",
+    "zh": "玩家",
+    "ru": "Игроки",
+    "de": "Spieler",
+    "tr": "Oyuncular",
+    "pl": "Gracze",
+    "nl": "Spelers",
+    "pt": "Jogadores",
+    "id": "Pemain",
+    "ja": "プレイヤー",
+    "it": "Giocatori"
+  },
+  "site.monitor.history.ipPop.firstSeen": {
+    "en": "First seen",
+    "el": "Πρώτη εμφάνιση",
+    "es": "Primera vez visto",
+    "bg": "Първо видян",
+    "fr": "Vu pour la première fois",
+    "ar": "أول ظهور",
+    "zh": "首次上線",
+    "ru": "Впервые замечен",
+    "de": "Zuerst gesehen",
+    "tr": "İlk görülme",
+    "pl": "Pierwszy raz widziany",
+    "nl": "Eerst gezien",
+    "pt": "Visto pela primeira vez",
+    "id": "Pertama terlihat",
+    "ja": "初回確認",
+    "it": "Prima volta visto"
+  },
+  "site.monitor.history.ipPop.lastSeen": {
+    "en": "Last seen",
+    "el": "Τελευταία εμφάνιση",
+    "es": "Última vez visto",
+    "bg": "Последно видян",
+    "fr": "Vu pour la dernière fois",
+    "ar": "آخر ظهور",
+    "zh": "最後上線",
+    "ru": "Последний раз в сети",
+    "de": "Zuletzt gesehen",
+    "tr": "Son görülme",
+    "pl": "Ostatnio widziany",
+    "nl": "Laatst gezien",
+    "pt": "Visto por último",
+    "id": "Terakhir terlihat",
+    "ja": "最終確認",
+    "it": "Ultima volta visto"
+  },
+  "site.monitor.history.ipPop.thisPlayer": {
+    "en": "This player",
+    "el": "Αυτός ο παίκτης",
+    "es": "Este jugador",
+    "bg": "Този играч",
+    "fr": "Ce joueur",
+    "ar": "هذا اللاعب",
+    "zh": "此玩家",
+    "ru": "Этот игрок",
+    "de": "Dieser Spieler",
+    "tr": "Bu oyuncu",
+    "pl": "Ten gracz",
+    "nl": "Deze speler",
+    "pt": "Este jogador",
+    "id": "Pemain ini",
+    "ja": "このプレイヤー",
+    "it": "Questo giocatore"
+  },
+  "site.monitor.history.ipPop.playTime": {
+    "en": "Play time",
+    "el": "Χρόνος παιχνιδιού",
+    "es": "Tiempo de juego",
+    "bg": "Време в игра",
+    "fr": "Temps de jeu",
+    "ar": "مدة اللعب",
+    "zh": "遊玩時間",
+    "ru": "Время в игре",
+    "de": "Spielzeit",
+    "tr": "Oynama süresi",
+    "pl": "Czas gry",
+    "nl": "Speeltijd",
+    "pt": "Tempo de jogo",
+    "id": "Waktu bermain",
+    "ja": "プレイ時間",
+    "it": "Tempo di gioco"
+  },
+  "site.monitor.history.ipPop.otherIps": {
+    "en": "Other IPs of this player",
+    "el": "Άλλες IP αυτού του παίκτη",
+    "es": "Otras IP de este jugador",
+    "bg": "Други IP адреси на този играч",
+    "fr": "Autres IP de ce joueur",
+    "ar": "عناوين IP أخرى لهذا اللاعب",
+    "zh": "此玩家的其他 IP",
+    "ru": "Другие IP этого игрока",
+    "de": "Andere IPs dieses Spielers",
+    "tr": "Bu oyuncunun diğer IP'leri",
+    "pl": "Inne IP tego gracza",
+    "nl": "Andere IP-adressen van deze speler",
+    "pt": "Outros IPs deste jogador",
+    "id": "IP lain pemain ini",
+    "ja": "このプレイヤーの他の IP",
+    "it": "Altri IP di questo giocatore"
+  },
+  "site.monitor.history.ipPop.otherPlayers": {
+    "en": "Other players on this IP",
+    "el": "Άλλοι παίκτες σε αυτή την IP",
+    "es": "Otros jugadores con esta IP",
+    "bg": "Други играчи с този IP",
+    "fr": "Autres joueurs sur cette IP",
+    "ar": "لاعبون آخرون على عنوان IP هذا",
+    "zh": "使用此 IP 的其他玩家",
+    "ru": "Другие игроки с этим IP",
+    "de": "Andere Spieler mit dieser IP",
+    "tr": "Bu IP'deki diğer oyuncular",
+    "pl": "Inni gracze z tym IP",
+    "nl": "Andere spelers op dit IP-adres",
+    "pt": "Outros jogadores neste IP",
+    "id": "Pemain lain di IP ini",
+    "ja": "この IP の他のプレイヤー",
+    "it": "Altri giocatori su questo IP"
+  },
+  "site.monitor.history.ipPop.loading": {
+    "en": "Loading...",
+    "el": "Φόρτωση...",
+    "es": "Cargando...",
+    "bg": "Зареждане...",
+    "fr": "Chargement...",
+    "ar": "جارٍ التحميل...",
+    "zh": "載入中……",
+    "ru": "Загрузка...",
+    "de": "Lädt...",
+    "tr": "Yükleniyor...",
+    "pl": "Wczytywanie...",
+    "nl": "Laden...",
+    "pt": "Carregando...",
+    "id": "Memuat...",
+    "ja": "読み込み中...",
+    "it": "Caricamento..."
+  },
+  "site.monitor.history.ipPop.noDetails": {
+    "en": "No more details from the server.",
+    "el": "Ο server δεν έδωσε άλλα στοιχεία.",
+    "es": "El servidor no envió más datos.",
+    "bg": "Сървърът не върна повече данни.",
+    "fr": "Le serveur n'a pas fourni plus de détails.",
+    "ar": "لم يرسل السيرفر تفاصيل إضافية.",
+    "zh": "伺服器沒有提供更多詳情。",
+    "ru": "Сервер не прислал других данных.",
+    "de": "Der Server liefert keine weiteren Details.",
+    "tr": "Sunucu başka ayrıntı göndermedi.",
+    "pl": "Serwer nie podał więcej szczegółów.",
+    "nl": "De server gaf geen verdere gegevens.",
+    "pt": "O servidor não enviou mais detalhes.",
+    "id": "Server tidak memberi detail lain.",
+    "ja": "サーバーから追加の詳細はありません。",
+    "it": "Il server non ha fornito altri dettagli."
+  },
+  "site.monitor.history.ipPop.geoNote": {
+    "en": "Location from the server's own GeoIP data, approximate.",
+    "el": "Τοποθεσία κατά προσέγγιση, από τα δεδομένα GeoIP του server.",
+    "es": "Ubicación aproximada, según los datos GeoIP propios del servidor.",
+    "bg": "Приблизително местоположение по собствените GeoIP данни на сървъра.",
+    "fr": "Localisation approximative, d'après les données GeoIP du serveur.",
+    "ar": "موقع تقريبي من بيانات GeoIP الخاصة بالسيرفر.",
+    "zh": "位置來自伺服器自有的 GeoIP 資料，僅供參考。",
+    "ru": "Примерное местоположение по собственным данным GeoIP сервера.",
+    "de": "Ungefährer Standort aus den eigenen GeoIP-Daten des Servers.",
+    "tr": "Sunucunun kendi GeoIP verilerinden yaklaşık konum.",
+    "pl": "Przybliżona lokalizacja z własnych danych GeoIP serwera.",
+    "nl": "Locatie bij benadering, uit de eigen GeoIP-gegevens van de server.",
+    "pt": "Localização aproximada, pelos dados GeoIP do próprio servidor.",
+    "id": "Lokasi perkiraan dari data GeoIP milik server.",
+    "ja": "サーバー独自の GeoIP データによるおおよその所在地です。",
+    "it": "Posizione approssimativa, dai dati GeoIP del server."
+  },
+  "site.monitor.history.ipPop.playerId": {
+    "en": "Player ID"
+  },
+  "site.monitor.history.ipPop.agarUid": {
+    "en": "UID"
+  },
+  "site.monitor.history.ipPop.realmId": {
+    "en": "Agar ID"
+  },
+  "site.monitor.history.durUnder5": {
+    "en": "<5 min"
+  },
+  "site.monitor.history.dur5to15": {
+    "en": "5–<15 min"
+  },
+  "site.monitor.history.dur15to60": {
+    "en": "15–<60 min"
+  },
+  "site.monitor.history.dur60Plus": {
+    "en": "60+ min"
+  },
+  "site.monitor.history.unknown": {
+    "en": "Unknown"
+  },
+  "site.monitor.history.now": {
+    "en": "Now"
+  },
+  "site.monitor.history.playingNow": {
+    "en": "Playing now"
+  },
+  "site.monitor.history.pop.title": {
+    "en": "Population analytics"
+  },
+  "site.monitor.history.pop.subtitle": {
+    "en": "Recorded connection history · UTC"
+  },
+  "site.monitor.history.pop.period": {
+    "en": "Period"
+  },
+  "site.monitor.history.pop.period24h": {
+    "en": "24 hours"
+  },
+  "site.monitor.history.pop.period7d": {
+    "en": "7 days"
+  },
+  "site.monitor.history.pop.period30d": {
+    "en": "30 days"
+  },
+  "site.monitor.history.pop.loadRefresh": {
+    "en": "Load / refresh"
+  },
+  "site.monitor.history.pop.selectPeriod": {
+    "en": "Select a period and load history."
+  },
+  "site.monitor.history.pop.exportCsv": {
+    "en": "Export CSV"
+  },
+  "site.monitor.history.pop.exportJson": {
+    "en": "Export JSON"
+  },
+  "site.monitor.history.pop.exportNote": {
+    "en": "Exports contain only decoded aggregate statistics for the loaded range. CSV uses UTC Unix seconds, explicit units and blank unavailable values; heatmap weekdays are numbered Monday 0 through Sunday 6. JSON retains nested datasets and nulls. No player names, IPs, individual session records or credentials are exported."
+  },
+  "site.monitor.history.pop.uniqueIds": {
+    "en": "Unique recorded IDs"
+  },
+  "site.monitor.history.pop.peakConnections": {
+    "en": "Peak connections"
+  },
+  "site.monitor.history.pop.overlappingSessions": {
+    "en": "Overlapping sessions"
+  },
+  "site.monitor.history.pop.connectionHours": {
+    "en": "Connection hours"
+  },
+  "site.monitor.history.pop.peakTrendTitle": {
+    "en": "Peak recorded connections"
+  },
+  "site.monitor.history.pop.weeklyActivity": {
+    "en": "Weekly activity · average connections by UTC hour"
+  },
+  "site.monitor.history.pop.weeklyHeatmapAria": {
+    "en": "Weekly activity heatmap"
+  },
+  "site.monitor.history.pop.footerNote": {
+    "en": "Counts reflect recorded sessions and reported IDs, not verified people or Agar.io server population. Overlapping connections can belong to one person. Partial hours and days are included. Hatched cells have no recorded coverage; unknown session ends are excluded. Recording gaps may undercount activity."
+  },
+  "site.monitor.history.pop.peakPerUtcDay": {
+    "en": "Peak recorded connections per UTC day"
+  },
+  "site.monitor.history.pop.peakPerUtcHour": {
+    "en": "Peak recorded connections per UTC hour"
+  },
+  "site.monitor.history.pop.uniquePerUtcDay": {
+    "en": "Unique recorded IDs per UTC day"
+  },
+  "site.monitor.history.pop.weekdayMon": {
+    "en": "Mon"
+  },
+  "site.monitor.history.pop.weekdayTue": {
+    "en": "Tue"
+  },
+  "site.monitor.history.pop.weekdayWed": {
+    "en": "Wed"
+  },
+  "site.monitor.history.pop.weekdayThu": {
+    "en": "Thu"
+  },
+  "site.monitor.history.pop.weekdayFri": {
+    "en": "Fri"
+  },
+  "site.monitor.history.pop.weekdaySat": {
+    "en": "Sat"
+  },
+  "site.monitor.history.pop.weekdaySun": {
+    "en": "Sun"
+  },
+  "site.monitor.history.pop.noCoverage": {
+    "en": "No coverage"
+  },
+  "site.monitor.history.pop.avgRecordedConnections": {
+    "en": "{value} average recorded connections"
+  },
+  "site.monitor.history.pop.recordedRange": {
+    "en": "Recorded range: {from} to {to} UTC"
+  },
+  "site.monitor.history.pop.earlierUnavailable": {
+    "en": "Earlier coverage unavailable"
+  },
+  "site.monitor.history.pop.unclosedExcluded": {
+    "en": "{count} unclosed records excluded"
+  },
+  "site.monitor.history.pop.exportPrepared": {
+    "en": "Export prepared for the loaded UTC range."
+  },
+  "site.monitor.history.pop.exportFailed": {
+    "en": "Export could not be prepared in this browser."
+  },
+  "site.monitor.history.pop.loading": {
+    "en": "Loading aggregate history…"
+  },
+  "site.monitor.history.pop.tooManySessions": {
+    "en": "Too many recorded sessions for this range. Select a shorter period."
+  },
+  "site.monitor.history.pop.unavailableApi": {
+    "en": "Historical analytics unavailable on this API version. The existing history search is unaffected."
+  },
+  "site.monitor.history.pop.loadFailed": {
+    "en": "Aggregate history could not be loaded."
+  },
+  "site.monitor.history.chart.title": {
+    "en": "Interactive historical charts"
+  },
+  "site.monitor.history.chart.metric": {
+    "en": "Metric"
+  },
+  "site.monitor.history.chart.metricPeak": {
+    "en": "Hourly peak recorded connections"
+  },
+  "site.monitor.history.chart.metricDaily": {
+    "en": "Daily active recorded IDs"
+  },
+  "site.monitor.history.chart.metricNew": {
+    "en": "New recorded IDs"
+  },
+  "site.monitor.history.chart.metricReturning": {
+    "en": "Returning recorded IDs"
+  },
+  "site.monitor.history.chart.metricBuild": {
+    "en": "Game build adoption"
+  },
+  "site.monitor.history.chart.metricLoader": {
+    "en": "Loader version adoption"
+  },
+  "site.monitor.history.chart.metricLatency": {
+    "en": "Mean successful stats processing"
+  },
+  "site.monitor.history.chart.metricErrors": {
+    "en": "Stats request failure rate"
+  },
+  "site.monitor.history.chart.metricSockets": {
+    "en": "Mean sampled relay sockets"
+  },
+  "site.monitor.history.chart.metricSocketPeak": {
+    "en": "Peak sampled relay sockets"
+  },
+  "site.monitor.history.chart.metricCoverage": {
+    "en": "Infrastructure snapshot coverage"
+  },
+  "site.monitor.history.chart.metricHeartbeat": {
+    "en": "Heartbeat timeouts"
+  },
+  "site.monitor.history.chart.metricDatabase": {
+    "en": "Database write errors"
+  },
+  "site.monitor.history.chart.metricPressure": {
+    "en": "Pressure rejects"
+  },
+  "site.monitor.history.chart.versionLabel": {
+    "en": "Version (top 12 by observations)"
+  },
+  "site.monitor.history.chart.loadPrompt": {
+    "en": "Load aggregate history to explore charts."
+  },
+  "site.monitor.history.chart.utcObservation": {
+    "en": "UTC observation"
+  },
+  "site.monitor.history.chart.note": {
+    "en": "Hover over the chart, click or tap a point, or use the slider and arrow keys to inspect a bucket. Missing measurements break lines. Version shares use known-version observations; absence in a truncated list is unknown. Operational processing excludes network transit and serialization. Counts are recorded IDs, connections or observed events, not verified people."
+  },
+  "site.monitor.history.chart.unitIds": {
+    "en": "IDs"
+  },
+  "site.monitor.history.chart.unitConnections": {
+    "en": "connections"
+  },
+  "site.monitor.history.chart.covSeconds3600": {
+    "en": "{sec}/3600 covered seconds"
+  },
+  "site.monitor.history.chart.covSeconds86400": {
+    "en": "{sec}/86400 covered seconds"
+  },
+  "site.monitor.history.chart.partialUtcDay": {
+    "en": "Partial UTC day"
+  },
+  "site.monitor.history.chart.completeUtcDay": {
+    "en": "Complete UTC day"
+  },
+  "site.monitor.history.chart.unavailable": {
+    "en": "Unavailable"
+  },
+  "site.monitor.history.chart.unitKnownVersionPct": {
+    "en": "% of known-version observations"
+  },
+  "site.monitor.history.chart.versionPointCov": {
+    "en": "{samples}/{expected} samples; {known}/{total} known; {listKind}"
+  },
+  "site.monitor.history.chart.completeVersionList": {
+    "en": "complete version list"
+  },
+  "site.monitor.history.chart.truncatedVersionList": {
+    "en": "truncated version list"
+  },
+  "site.monitor.history.chart.unitFailedPct": {
+    "en": "% failed requests"
+  },
+  "site.monitor.history.chart.unitSockets": {
+    "en": "sockets"
+  },
+  "site.monitor.history.chart.unitEvents": {
+    "en": "events"
+  },
+  "site.monitor.history.chart.opsPointCov": {
+    "en": "{samples}/{expected} samples; {sec} observed interval seconds"
+  },
+  "site.monitor.history.chart.noMeasurements": {
+    "en": "No measurements for this metric."
+  },
+  "site.monitor.history.chart.svgAriaLabel": {
+    "en": "Historical metric. Use the range control for exact UTC values."
+  },
+  "site.monitor.history.chart.statusBuckets": {
+    "en": "{measured}/{total} measured buckets · {unit} · UTC"
+  },
+  "site.monitor.history.ret.title": {
+    "en": "New & returning recorded IDs"
+  },
+  "site.monitor.history.ret.loadPrompt": {
+    "en": "Load population history to view retention."
+  },
+  "site.monitor.history.ret.firstRecorded": {
+    "en": "First recorded in period"
+  },
+  "site.monitor.history.ret.previouslyRecorded": {
+    "en": "Previously recorded"
+  },
+  "site.monitor.history.ret.day1Reconnection": {
+    "en": "Day 1 reconnection"
+  },
+  "site.monitor.history.ret.day7Reconnection": {
+    "en": "Day 7 reconnection"
+  },
+  "site.monitor.history.ret.dailyStarts": {
+    "en": "Daily connection starts"
+  },
+  "site.monitor.history.ret.newIds": {
+    "en": "New IDs"
+  },
+  "site.monitor.history.ret.returningIds": {
+    "en": "Returning IDs"
+  },
+  "site.monitor.history.ret.cohortsTitle": {
+    "en": "First-connection cohorts · UTC"
+  },
+  "site.monitor.history.ret.colFirstDay": {
+    "en": "First day"
+  },
+  "site.monitor.history.ret.colIds": {
+    "en": "IDs"
+  },
+  "site.monitor.history.ret.colDay1": {
+    "en": "Day 1"
+  },
+  "site.monitor.history.ret.colDay7": {
+    "en": "Day 7"
+  },
+  "site.monitor.history.ret.note": {
+    "en": "Retention means a new connection start on exactly UTC day 1 or 7 after the first recorded day. Only complete cohort and follow-up days qualify. Long sessions without a new connection do not count as returns. Session-scoped IDs are excluded; remaining reported IDs are not verified people. Incomplete historical coverage can affect results."
+  },
+  "site.monitor.history.ret.noCoverage": {
+    "en": "No recorded history coverage."
+  },
+  "site.monitor.history.ret.tooManyStarts": {
+    "en": "Too many connection starts; select a shorter period."
+  },
+  "site.monitor.history.ret.unavailableApi": {
+    "en": "Retention analytics unavailable on this API version."
+  },
+  "site.monitor.history.ret.eligibleBase": {
+    "en": "{returned} / {eligible} eligible IDs"
+  },
+  "site.monitor.history.ret.status": {
+    "en": "Recorded connection starts · {excluded} session-scoped IDs excluded · partial UTC days marked *; hatched bars indicate unavailable coverage"
+  },
+  "site.monitor.history.ret.noRecordedCoverage": {
+    "en": "No recorded coverage"
+  },
+  "site.monitor.history.ret.dailyRowTitle": {
+    "en": "{label} UTC: {newIds} new, {returningIds} returning"
+  },
+  "site.monitor.history.ret.notMature": {
+    "en": "Not mature"
+  },
+  "site.monitor.history.ret.noCohorts": {
+    "en": "No complete first-connection cohorts in this period."
+  },
+  "site.monitor.history.vh.title": {
+    "en": "Historical version adoption"
+  },
+  "site.monitor.history.vh.loadPrompt": {
+    "en": "Load population history to view version samples."
+  },
+  "site.monitor.history.vh.colUtcDay": {
+    "en": "UTC day"
+  },
+  "site.monitor.history.vh.colSamples": {
+    "en": "Samples"
+  },
+  "site.monitor.history.vh.colAvgConnections": {
+    "en": "Avg. connections"
+  },
+  "site.monitor.history.vh.colBuildCoverage": {
+    "en": "Build coverage"
+  },
+  "site.monitor.history.vh.colLeadingBuild": {
+    "en": "Leading build"
+  },
+  "site.monitor.history.vh.colLoaderCoverage": {
+    "en": "Loader coverage"
+  },
+  "site.monitor.history.vh.colLeadingLoader": {
+    "en": "Leading loader"
+  },
+  "site.monitor.history.vh.releaseCompareTitle": {
+    "en": "Release-date comparison"
+  },
+  "site.monitor.history.vh.firstDayAfterRelease": {
+    "en": "First UTC day after release"
+  },
+  "site.monitor.history.vh.colBefore": {
+    "en": "Before"
+  },
+  "site.monitor.history.vh.colAfter": {
+    "en": "After"
+  },
+  "site.monitor.history.vh.note": {
+    "en": "One aggregate observation per 15-minute UTC bucket. Averages weight observed samples equally; missing samples are not zero. Before/after uses equal complete calendar-day windows (up to seven days each); select the actual release boundary yourself. Reported version shares exclude unknown versions. Missing samples, rollout timing and unrelated changes may affect results; this comparison does not establish causation."
+  },
+  "site.monitor.history.vh.selectCutDate": {
+    "en": "Select a UTC date with complete calendar days on both sides within the selected period."
+  },
+  "site.monitor.history.vh.compareStatus": {
+    "en": "{days} equal UTC days on each side · samples {beforeSamples}/{beforeExpected} before, {afterSamples}/{afterExpected} after"
+  },
+  "site.monitor.history.vh.avgSampledConnections": {
+    "en": "Average sampled connections"
+  },
+  "site.monitor.history.vh.buildReportingCoverage": {
+    "en": "Game build reporting coverage"
+  },
+  "site.monitor.history.vh.versionShareOfBuilds": {
+    "en": "{version} share of reported builds"
+  },
+  "site.monitor.history.vh.shareCompareUnavailable": {
+    "en": "Version-share comparison unavailable: missing samples or truncated version breakdown."
+  },
+  "site.monitor.history.vh.unavailableApi": {
+    "en": "Historical version samples unavailable on this API version."
+  },
+  "site.monitor.history.vh.statusSamples": {
+    "en": "{samples} / {expected} possible 15-minute samples in range. No observations are backfilled."
+  },
+  "site.monitor.history.vh.partialParen": {
+    "en": "(partial)"
+  },
+  "site.monitor.history.oh.title": {
+    "en": "Historical infrastructure performance"
+  },
+  "site.monitor.history.oh.loadPrompt": {
+    "en": "Load population history to view infrastructure samples."
+  },
+  "site.monitor.history.oh.statsErrorsObserved": {
+    "en": "Stats errors / observed requests"
+  },
+  "site.monitor.history.oh.snapshotCoverage": {
+    "en": "Snapshot coverage"
+  },
+  "site.monitor.history.oh.colAvgSockets": {
+    "en": "Avg sockets"
+  },
+  "site.monitor.history.oh.colPeakSockets": {
+    "en": "Peak sampled sockets"
+  },
+  "site.monitor.history.oh.colMeanProcessing": {
+    "en": "Mean processing"
+  },
+  "site.monitor.history.oh.colStatsErrors": {
+    "en": "Stats errors"
+  },
+  "site.monitor.history.oh.colDbWriteErrors": {
+    "en": "DB write errors"
+  },
+  "site.monitor.history.oh.colProcessChanges": {
+    "en": "Observed process changes"
+  },
+  "site.monitor.history.oh.colCoveredHours": {
+    "en": "Covered hours"
+  },
+  "site.monitor.history.oh.note": {
+    "en": "Operational counters are differenced only between adjacent samples from the same relay process and UTC day. Intervals crossing midnight, gaps or process restarts are excluded; observed event totals are lower bounds. Processing time excludes response serialization and network transit. Socket counts include monitor/search connections. These are server diagnostics, not gameplay FPS or latency."
+  },
+  "site.monitor.history.oh.unavailableApi": {
+    "en": "Historical infrastructure measurements unavailable on this API version."
+  },
+  "site.monitor.history.oh.statusIntervals": {
+    "en": "{intervals} valid counter intervals · {hours} hours covered by same-day intervals."
+  },
+  "site.monitor.history.oh.noSnapshots": {
+    "en": "No operational snapshots recorded in this period."
+  },
+  "site.monitor.history.playerSearchFiltersNote": {
+    "en": "Searching players by text. Date range and region filters apply only when the search box is empty (recent play sessions)."
+  },
+  "site.monitor.history.invalidDateInput": {
+    "en": "Enter valid start and end dates before searching play sessions."
+  },
+  "site.monitor.history.invertedDateRange": {
+    "en": "Start time must be before or equal to end time."
+  },
+  "site.monitor.history.rangeTooLarge": {
+    "en": "Time range is too large for play-session search. Narrow From and To dates and try again."
+  }
+}

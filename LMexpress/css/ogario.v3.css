@@ -1,0 +1,2035 @@
+/*v0.15*/
+@import url(ogicomoon.css);
+/* Ubuntu, Roboto, Shojumaru, Allura and Oswald (Google Fonts) are loaded by the page (play.html)
+   without blocking it: @import-ed here they held this whole file (and the boot) where Google is unreachable */
+
+/*emojis*/
+.emoji-picker {
+	
+    transform: translate(-50%, -50%);
+    margin-right:50%;  
+    margin-left:50%; 
+    background-color: rgba(0,0,0,0.72);
+    width: 400px;
+    border-radius: 5px;
+    height: 228px;
+    display: flex;
+    /*margin-top:140px;*/
+    margin-bottom:-125px;
+}
+
+.emoji-selectables {
+    background-color: #212427;
+    width: 45px;
+    /*height: 100%;*/
+	
+	display: flex;
+    padding: 5px 0 5px 5px;
+    
+    flex-direction: column;
+    align-items: center;
+}
+
+.emoji-selectables span {
+    margin-bottom: 7px;
+}
+
+.emoji-selectables span.active img {
+    filter: none;
+}
+
+.emoji-selectables span img {
+    width: 20px;
+    display: block;
+    display: flex;
+    align-items: center;
+    filter: grayscale(100%)
+}
+
+.emoji-content div {
+	flex-wrap: wrap;
+	justify-content: center;
+    /*width: 100%;
+    
+    padding: 0px;*/
+}
+
+.emoji-content span {
+    /*display: block;*/
+    padding: 5px 0 5px 5px;
+}
+
+.emoji-content span:hover {
+    transform: scale(1.1);
+    background-color: #3f4953;
+    border-radius: 5px;
+}
+
+.picker-emoji-content {
+    display: none;
+    
+}
+
+.picker-emoji-sel.face {
+    color: aliceblue;
+    font-size: 18px;
+}
+
+.picker-emoji-content.active {
+    display: flex;
+	align-content: flex-start;
+    height: 100%;
+    overflow-y: scroll;
+}
+
+.emoji-content span img {
+    width: 18px;
+    height: 18px;
+}
+
+
+.picker-emoji-content::-webkit-scrollbar-thumb {
+    height: 10px;
+    background-color: #65B88D;
+    border-radius: 100px;
+}
+
+.picker-emoji-content::-webkit-scrollbar-track {
+    background-color: #303841;
+}
+
+.picker-emoji-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+/*the rest css*/
+
+
+
+#exp-imp-settings label,#hotkeys-cfg div,#menu-footer a.release,.emoticon,label{
+    vertical-align:middle 
+}
+#agario-main-buttons,#helloContainer[data-logged-in="0"] #agario-main-buttons,body,html{
+    padding:0 
+}
+#exp-bar,#main-panel,.submenu-panel{
+    position:relative 
+}
+#next-profile.default:before,#prev-profile.default:before,#skin-preview.default:before,#skins a.default:before{
+    font-family:ogicomoon!important 
+}
+body,html{
+    width:100%;
+    height:100%;
+    margin:0 
+}
+body{
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+    font-size:14px 
+}
+*{
+    -webkit-user-select:none!important;
+    -moz-user-select:none!important;
+    user-select:none!important 
+}
+::-moz-selection{
+    background-color:#01d9cc!important 
+}
+::selection{
+    background-color:#01d9cc!important 
+}
+::-webkit-input-placeholder{
+    color:#8096a7!important 
+}
+::-moz-placeholder{
+    color:#8096a7!important 
+}
+a,a:hover{
+    color:#018cf6 
+}
+label{
+    width:100%;
+    font-size:12px;
+    font-weight:400;
+    margin:0;
+    padding:6px 12px 
+}
+#active-parties,#menu-footer,#overlays-hud,#stats h2,.agario-panel h5,.agario-side-panel h4,.agario-side-panel h5,.btn,.progress-bar-text,.progress-bar-text2,.slider-box .value,.tooltip{
+    font-weight:700 
+}
+label .switchery,label input{
+    float:right
+}
+/* #233 DLM-12: the keyboard focus of a menu switch and of a slider (its input is hidden by rangeslider.js,
+   so the knob shows it) is shown in the menu colour, as on the phone's Mobile / Touch rows */
+.switchery:focus-visible,input[type=range]:focus-visible+.rangeslider .rangeslider__handle{
+    outline:2px solid var(--lm-mc,#01d9cc);
+    outline-offset:2px
+}
+label:hover{
+    background-color:#002f52 
+}
+.main-color,.menu-main-color{
+    color:#01d9cc 
+}
+.block-popups{
+    display:none!important;
+    opacity:0!important 
+}
+#next-profile:hover,#prev-profile:hover,.close{
+    opacity:1 
+}
+.clearfix{
+    clear:both 
+}
+/* a tooltip never takes a press: one left by a tap or a click (the shortcut row's sit on the row, over the
+ * neighbouring buttons) took the next press on the button it covered (#199 browser check) */
+.tooltip{
+    font-size:14px;
+    pointer-events:none 
+}
+#helloContainer[data-logged-in="1"] .btn-play{
+    margin-left:0;
+    width:100% 
+}
+#helloContainer[data-gamemode=":party"] .party-panel{
+    display:inline-block 
+}
+#helloContainer{
+    width: 920px;
+    opacity:.96; 
+}
+.center-container{
+    width:350px;
+    margin:0 
+}
+.left-container{
+    width:280px;
+    margin:0;
+    padding-top:42px;
+    pointer-events:auto;
+}
+.right-container{
+    width:280px;
+    margin:0;
+    padding-top:42px;
+    pointer-events:auto 
+}
+#main-menu{
+    background-color:#00243e;
+    border-top:5px solid #01d9cc;
+    padding:0 
+}
+#main-panel,#theme-main{
+    display:block 
+}
+.agario-panel,.btn,.form-control,.input-group-addon,.input-group-sm>.input-group-addon{
+    border-radius:0 
+}
+.agario-panel{
+    width:350px;
+    background:0 0;
+    color:#fff;
+    margin:0 
+}
+.agario-panel input,.agario-panel select,.agario-side-panel input,.agario-side-panel select,.input-group-addon{
+    background-color:#002f52;
+    color:#fff;
+    border:none 
+}
+.agario-side-panel{
+    width:190px;
+    background-color:#00243e;
+    border-top:5px solid #01d9cc;
+    color:#fff;
+    padding:0;
+    margin:0 0 5px 
+}
+.agario-side-panel h4{
+    color:#01d9cc;
+    font-size:16px;
+    text-align:center 
+}
+#stats h2,.agario-panel h5,.agario-side-panel h5{
+    border-bottom:1px solid #002f52;
+    font-size:12px;
+    text-align:center;
+    text-transform:uppercase;
+    margin:0 0 10px;
+    padding:12px 0 
+}
+#stats h2{
+    padding-top:0 
+}
+.menu-panel,.submenu-panel{
+    width:100%;
+    display:none;
+    padding-top:10px;
+    float:left 
+}
+.submenu-panel{
+    max-height:600px;
+    padding:12px 0 
+}
+#exp-imp,.agario-side-panel,.menu-panel{
+    background-image:url(//jimboy3100.github.io/LMexpress/assets/icons/static/img/pattern.png);
+    background-repeat:repeat;
+    background-position:top center 
+}
+.party-panel{
+    width:190px;
+    display:none 
+}
+.party-panel h5{
+    margin-bottom:0 
+}
+.leaderboard-panel{
+    overflow:hidden 
+}
+.leaderboard-panel span{
+    display:block 
+}
+.sounds-panel{
+    padding:0 0 6px;
+    text-align:center 
+}
+.dark .yt-username{
+    color:#fff 
+}
+.agario-profile-panel .agario-profile-picture {
+   cursor: pointer;
+   float: left;
+   display: block;
+   width: 64px;
+   height: 64px;
+   border-radius: 5px;
+   border: 2px solid #CCC;
+   margin-right: 6px
+}
+
+
+.agario-profile-panel .agario-profile-name-container {
+   float: left;
+   display: table;
+   width: 180px;
+   height: 64px;
+   position: relative
+}
+
+.agario-profile-panel .agario-profile-name {
+   vertical-align: middle;
+   margin-top: 10px;
+   text-align: center;
+   font-weight: 700;
+   position: relative;
+   overflow: hidden;
+   bottom: 8px
+}
+.agario-party{
+    width:190px;
+    padding:0 
+}
+.agario-party-6{
+    padding:10px 10px 0 
+}
+.party-text{
+    font-size:10px;
+    margin:0 
+}
+.close{
+    color:#b5a642;
+    text-shadow:none 
+}
+.agario-exp-bar{
+    width:290px 
+}
+/*
+.progress-bar-star{
+    font-weight:700;
+    right:-5px 
+}
+*/
+.agario-panel-freecoins,.agario-panel-gifting,.agario-shop-panel{
+    padding:5px 15px 
+}
+.agario-profile-panel{
+    padding:5px 15px 10px 
+}
+.btn{
+    border:none;
+    text-transform:uppercase;
+    text-transform: capitalize 
+}
+.btn-primary{
+    background-color:#018cf6!important 
+}
+.btn-primary:active,.btn-primary:disabled,.btn-primary:focus,.btn-primary:hover{
+    background-color:#0176ce!important 
+}
+.btn-success{
+    background-color:#00b9e8!important 
+}
+.btn-success:active,.btn-success:disabled,.btn-success:focus,.btn-success:hover{
+    background-color:#0099c0!important 
+}
+.btn-warning{
+    background-color:#8d5fe6!important 
+}
+.btn-warning:active,.btn-warning:disabled,.btn-warning:focus,.btn-warning:hover{
+    background-color:#814ee3!important 
+}
+.btn-danger{
+    background-color:#f300d8!important 
+}
+.btn-danger:active,.btn-danger:disabled,.btn-danger:focus,.btn-danger:hover{
+    background-color:#df00c6!important 
+}
+.btn-green{
+    color:#fff;
+    background-color:#5cb85c 
+}
+.btn-green:active,.btn-green:disabled,.btn-green:focus,.btn-green:hover{
+    color:#fff;
+    background-color:#449d44 
+}
+.btn-red{
+    color:#fff;
+    background-color:#d9534f 
+}
+.btn-red:active,.btn-red:disabled,.btn-red:focus,.btn-red:hover{
+    color:#fff;
+    background-color:#c9302c 
+}
+#hide-url,#stream-mode,.nick .input-group-btn,.skin .input-group-btn,.submenu-tabs{
+    background-color:#002f52 
+}
+.btn-mute-user,.btn-unmute-user{
+    font-weight:400;
+    text-transform:none 
+}
+#nick,.btn-logout,.btn-spectate{
+    width:100% 
+}
+#server-token,#server-ws,.nick{
+    width:65% 
+}
+#locationKnown #region,#locationUnknown #region{
+    width:54% 
+}
+#clantag,#server-join{
+    width:33% 
+}
+#server-connect,#server-reconnect{
+    width:15.5% 
+}
+.btn-server-info{
+    width:11% 
+}
+#server-connect,#server-join,#server-reconnect,.btn-server-info{
+    height:34px 
+}
+#locationUnknown #region{
+    display:block;
+    margin-bottom:0 
+}
+#server-token,.btn-server-info,.skin,#gamemode,#server-reconnect,#region,.btn-logout,.btn-spectate,#server-reconnect,#party-token,#join-party-btn,#join-party-btn-2{
+    margin-top:6px;
+}
+#server-token,#server-join{
+    margin-top :-10px;  
+}
+#agario-main-buttons{
+    margin-top :-10px; 
+    margin-bottom: 0px 
+}
+#logoutbtn{
+    margin-top :0px;
+}
+#server-ws{
+    margin-right:2% 
+}
+.btn-login-play,.btn-play-guest{
+    width:49%;
+    margin-left:0 
+}
+.btn-play,.btn-spectate,#logoutbtn{
+    width:100%;
+    margin-left:0 
+}
+#clantag,#region,#server-connect,#server-token,#server-ws,.btn-server-info,.btn-spectate,.skin{
+    float:left;
+}
+#server-join,#server-reconnect,.btn-login-play,.nick{
+    float:right 
+}
+#server-info{
+    display:none 
+}
+#create-party-btn,#create-party-btn-2{
+    width:49%!important;
+    height:35px;
+    margin-top:6px;
+    float:left!important 
+}
+#party-token{
+    width:65%!important;
+    height:35px;
+   /*margin-top:6px;
+   */
+    float:left!important 
+}
+#join-party-btn,#join-party-btn-2{
+    width:33%!important;
+    height:35px;
+   /*margin-top:6px;
+   */
+    float:left!important 
+}
+#join-party-btn,#join-party-btn-2{
+   /*margin-top:0;
+   */
+    float:right!important 
+}
+#create-party-btn,#create-party-btn-2{
+    width:100%!important 
+}
+#create-party-btn,#join-party-btn,#leave-party-btn,#pre-join-party-btn,.party-icon-back,.party-token{
+    display:none!important 
+}
+#join-party-btn{
+    border-radius:0!important;
+    position:static!important 
+}
+#hide-url,#stream-mode{
+    border:none;
+    color:#fff;
+    font-size:17px;
+    font-weight:400;
+    line-height:1;
+    margin:0 
+}
+#hide-url.active,#stream-mode.active{
+    box-shadow:none;
+    border:none;
+    outline:0 
+}
+input.hide-url,input.stream-mode{
+    color:#002f52!important 
+}
+input.hide-url::-moz-selection,input.stream-mode::-moz-selection{
+    color:transparent!important 
+}
+input.hide-url::selection,input.stream-mode::selection{
+    color:transparent!important 
+}
+.menu-tabs,.submenu-tabs{
+    width:350px;
+    height:38px;
+    border-bottom:1px solid #002f52;
+    font-size:12px;
+    text-transform:uppercase;
+    list-style-type:none;
+    margin:0;
+    padding:0;
+    float:left;
+    overflow:hidden;
+    clear:both 
+}
+.menu-tabs li,.submenu-tabs li{
+    width:16.666%;
+    text-align:center;
+    padding:0;
+    margin:0;
+    float:left 
+}
+.menu-tabs a,.submenu-tabs a{
+    width:100%;
+    color:#fff;
+    display:block;
+    text-decoration:none;
+    padding:10px 0;
+    transition:all .2s linear 
+}
+.menu-tabs .active,.menu-tabs a:hover{
+    color:#01d9cc;
+    background-color:#002f52 
+}
+.submenu-tabs{
+    border-bottom:0 
+}
+.submenu-tabs .active,.submenu-tabs a:hover{
+    color:#01d9cc 
+}
+#exp-bar{
+    height:42px;
+    background-color:rgba(0,0,0,.5); 
+    display: inline-block !important;
+	width:50%;
+}
+#exp-bar.agario-profile-panel{
+    padding:0;
+    float:none;
+	width:50%;
+    display: inline-block;
+}
+#exp-bar .ogicon-user{
+    color:#fff;
+    font-size:24px;
+    position:absolute;
+    top:4px;
+    /*left:10px;*/
+    display: inline-block;
+}
+#exp-bar .agario-exp-bar{
+    width:290px;
+    height:5px;
+    border:none;
+    position:absolute;
+    bottom:10px;
+    right: 0px;
+    width: 80%;
+    display: inline-block;
+}
+#quick-menu a,.quick{
+    height:40px;
+    display:block 
+}
+#quick-bots a,.quick{
+    display:block 
+}
+#exp-bar .progress{
+    background-color:#002f52;
+    border-radius:0;
+    box-shadow:none;
+    margin-bottom:0;
+    overflow:visible 
+}
+#chat-box,#leaderboard-info,#leaderboard-positions,#message-menu,#next-profile,#prev-profile,#profiles,#skin-preview,#skins,#skins a,#top5-hud{
+    overflow:hidden 
+}
+#exp-bar{
+    height:42px;
+    background-color:rgba(0,0,0,.5); 
+    width:50%;
+    display: inline-block;
+}
+#exp-bar .progress-bar-striped, #exp-bar .progress-bar-striped2{
+    background-color:#01d9cc;
+    background-image:none 
+}
+#quick-menu a:hover,.quick{
+    background-color:#002f52;
+    transition:all .2s linear 
+}
+#quick-bots a:hover,.quick{
+    background-color:#002f52;
+    transition:all .2s linear 
+}
+#quick-custom-skin a:hover,.quick{
+    background-color:#002f52;
+    transition:all .2s linear
+}
+#exp-bar .progress-bar-text, #exp-bar .progress-bar-text2{
+    color:#fff;
+    font-size:11px;
+    text-align:left;
+    line-height:normal;
+    text-shadow:none;
+    opacity:1;
+    top:-16px 
+}
+#quick-menu{
+    width:60px;
+    display:none;
+    float:right 
+}
+#quick-bots,#quick-br{
+    width:300px;
+    height:auto;
+    padding-bottom:10px;
+    display:none;
+    float:right;
+}
+#quick-menu a{
+    width:100%;
+    color:#fff;
+    font-size:16px;
+    text-align:center;
+    text-decoration:none;
+    padding-top:8px 
+}
+#quick-bots a{
+    width:100%;
+    color:#fff;
+    text-align:center;
+}
+#quick-bots div2{
+	width:100%;
+    color:#fff;
+    text-align:center;
+  display: flex;
+  justify-content: center;	
+}
+#quick-menu a:hover,.quick,.quick:focus{
+    color:#01d9cc 
+}
+#quick-bots a:hover,.quick,.quick:focus{
+    color:#01d9cc 
+}
+.quick{
+    width:40px;
+    border-radius:50%;
+    font-size:12px;
+    text-align:center;
+    text-decoration:none!important;
+    padding-top:12px;
+    position:absolute;
+    top:15px 
+}
+#block-warn,#skin-preview .arrow,#skin-preview .popover-arrow,#skins-panel{
+    display:none 
+}
+.quick:hover{
+    background-color:#01d9cc;
+    color:#002f52 
+}
+.quick-menu{
+    left:15px 
+}
+.quick-bots{
+    left:60px
+}
+/* the Battle Royale button takes the place of the (hidden) bots button */
+.quick-br{
+    left:60px
+}
+/* no focus ring left on a quick HUD button after a click (the open one has lm-quick-on) */
+.quick:focus:not(:focus-visible){
+    outline:none
+}
+.quick-custom-skin{
+    left:60px
+}
+.quick-customskin{
+    left: 60px;
+}
+.quick-replay {
+    right: 60px;
+}
+.quick-skins{
+    right:15px 
+}
+/*
+#exp-bar .progress-bar-star{
+    width:auto;
+    height:auto;
+    color:#fff;
+    background:0 0;
+    transform:none;
+    text-shadow:none;
+    line-height:normal;
+    top:6px;
+    right:0px 
+}
+*/
+#skins-panel{
+    width:280px 
+}
+#skins{
+    width:100%;
+    padding-bottom:10px 
+}
+#skins a{
+    display:block;
+    color:#002f52;
+    text-decoration:none;
+    position:absolute;
+    top:10px;
+    left:10px 
+}
+#skins a,#skins img{
+    width:80px;
+    height:80px;
+    border:0;
+    border-radius:50%;
+    transition:all .2s linear 
+}
+#skins .skin-box,#skins a.selected,#skins a.selected img,#skins a:hover,#skins a:hover img{
+    width:90px;
+    height:90px 
+}
+#skins a.selected,#skins a:hover{
+    top:5px;
+    left:5px 
+}
+#skins .skin-box{
+    position:relative;
+    float:left 
+}
+#skins a.default{
+    font-size:24px;
+    border:4px solid #002f52;
+    text-align:center;
+    padding:20px 0 
+}
+#skins a.default:before{
+    content:"\ea0a" 
+}
+#skins a.default:hover{
+    font-size:28px;
+    color:#fff;
+    border-color:#fff 
+}
+#skins a.default.selected{
+    font-size:28px 
+}
+#profiles{
+    color:#002f52;
+    padding:5px 5px 15px 
+}
+#profiles img{
+    vertical-align:top 
+}
+#skin-preview{
+    width:180px;
+    height:180px;
+    display:inline-block;
+    font-size:180px;
+    line-height:180px;
+    border-radius:50%;
+    vertical-align:bottom 
+}
+#skin-preview img{
+    -webkit-transition: -webkit-transform .8s ease-in-out;
+    transition:         transform .8s ease-in-out;
+    width:180px;
+    height:180px;
+    border:0;
+    border-radius:50%;
+}
+#skin-preview img:hover {
+  -webkit-transform: rotate(360deg);
+          transform: rotate(360deg);    
+}
+#skin-preview .popover{
+    max-width:500px;
+    background:rgba(0,0,0,.4);
+    border-radius:50% 
+}
+#skin-preview .popover img{
+    width:500px;
+    height:500px 
+}
+.cursor-box a,.title-box{
+    display:block 
+}
+#skin-preview .popover-content{
+    padding:0 
+}
+#next-profile,#prev-profile{
+    width:80px;
+    height:80px;
+    display:inline-block;
+    border-radius:50%;
+    cursor:pointer;
+    vertical-align:bottom;
+    opacity:.6;
+    transition:all .2s linear 
+}
+#next-profile img,#prev-profile img{
+    width:80px;
+    height:80px;
+    border:0;
+    border-radius:50% 
+}
+#next-profile.default,#prev-profile.default{
+    font-size:80px;
+    line-height:80px;
+    opacity:1!important 
+}
+#next-profile.default:hover,#prev-profile.default:hover{
+    color:#fff 
+}
+#skin-preview.default:before{
+    content:"\ea54" 
+}
+#prev-profile.default:before{
+    content:"\ea44" 
+}
+#next-profile.default:before{
+    content:"\ea42" 
+}
+#agario-main-buttons .row{
+    margin:0 
+}
+#menu-footer{
+    background-color:rgba(0,0,0,.5);
+    font-size:12px;
+    text-align:right;
+    padding:5px;
+    overflow:hidden 
+}
+#block-warn,.restore-settings,.title-box{
+    text-align:center;
+    font-size:12px 
+}
+#menu-footer a{
+    color:#fff 
+}
+#menu-footer a.release{
+    color:inherit;
+    text-decoration:none 
+}
+#menu-footer a.release:hover{
+    color:#fff 
+}
+#statsSubtext,#user-id-tag,#version-tag,.restore-settings a,.restore-settings a:hover{
+    color:#8096a7 
+}
+#active-parties{
+    font-size:13px;
+    padding:10px 0 10px 32px;
+    margin:0 
+}
+#active-parties.no-parties{
+    padding:0 
+}
+#leaderboard-info{
+    white-space:nowrap;
+    padding:0 15px 
+}
+#block-warn{
+    padding:6px 12px 
+}
+#tags-container{
+    padding-bottom:10px 
+}
+#og-settings.menu-panel,#hotkeys.menu-panel{
+    padding-top:0 
+}
+/* #226: the Settings tab has the Theme tab's category row: its list is as high as the Theme tab's (.submenu-panel) */
+#og-settings .submenu-panel{
+    display:block 
+}
+#hotkeys .submenu-panel{
+    max-height:640px;
+    display:block 
+}
+.restore-settings{
+    background-color:#002f52;
+    padding:10px 0 5px 
+}
+.title-box{
+    padding-bottom:4px 
+}
+.select-wrapper{
+    width:100%;
+    background-color:#002f52;
+    padding:0 10px 
+}
+.slider-box{
+    width:100%;
+    padding:6px 12px 16px;
+    font-size:12px 
+}
+.slider-box .box-label{
+    padding-bottom:12px 
+}
+#theme.menu-panel{
+    position:static;
+    padding-top:0 
+}
+#overlays-hud,#statsContinue2{
+    position:absolute 
+}
+#theme .color-box{
+    width:50%;
+    padding:6px 0;
+    float:left 
+}
+#theme .color-box i{
+    border:1px solid #8096a7 
+}
+#theme .font-box,#theme .input-box,#theme .preset-box{
+    width:100%;
+    padding:6px 0;
+    float:left 
+}
+#theme .slider-box{
+    float:left 
+}
+/* the Theme and Hotkeys tabs: the row floats under their floated .submenu-panel (a block after
+   the float started at the panel's top and painted its colour over the menu picture, #197) */
+#theme .restore-settings,#hotkeys .restore-settings{
+    width:100%;
+    margin:0;
+    float:left 
+}
+.cursor-box{
+    width:50px;
+    height:50px;
+    float:left
+}
+.cursor-box img{
+    width:32px;
+    height:32px 
+}
+.cursor-box a{
+    width:50px;
+    height:50px;
+    text-align:right;
+    padding:9px 5px 0 0 
+}
+#leaderboard-hud h5,#top5-hud h5,.hud-text-center,.team-top-menu{
+    text-align:center 
+}
+.cursor-box a img{
+    transition:all .2s linear;
+    opacity:.6 
+}
+.cursor-box a.active img,.cursor-box a:hover img{
+    opacity:1 
+}
+.btn-twitter{
+    height:32px 
+}
+#stats{
+    width:350px;
+    top:0!important;
+    opacity:1!important;
+    margin:0;
+    padding:0 
+}
+#stats center{
+    color:#01d9cc 
+}
+#s300x250,#stats hr,#statsContinue,#statsContinue2,#statsGraph{
+    width:350px!important 
+}
+#s300x250,#socialStats,#stats hr,#statsContinue,#statsContinue2,#statsGraph{
+    left:0!important;
+    right:0!important 
+}
+#statsContinue,#statsContinue2{
+    bottom:0 
+}
+#statsText{
+    color:#fff;
+    font-size:medium 
+}
+#stats hr{
+    border-top:1px solid #002f52 
+}
+#statsPelletsContainer,#statsPlayerCellsEatenContainer,#statsTimeAliveContainer{
+    left:30px 
+}
+#statsHighestMassContainer,#statsTimeLeaderboardContainer,#statsTopPositionContainer{
+    right:30px 
+}
+#overlays{
+    margin-top:0!important 
+}
+#overlays-hud{
+    font-family:Ubuntu;
+    font-size:20px;
+    z-index:100 
+}
+#overlays{
+    z-index:100 
+}
+.hud,.hud-b,.hud-c{
+    display:none;
+    background-color:rgba(0,0,0,.4);
+    border-radius:0;
+    color:#fff;
+    font-size:100%;
+    padding:2px 10px;
+    position:fixed;
+    pointer-events:none 
+}
+.hud-c{
+    position:static 
+}
+#leaderboard-data,#minimap,#minimap-sectors,.toast .mute-user{
+    position:absolute 
+}
+.hud-top{
+    top:10px 
+}
+#target-hud,#target-panel-hud{
+    top:0;
+    left:50%;
+    transform:translate(-50%,0) 
+}
+.hud-bottom{
+    bottom:10px 
+}
+.hud-main-color,.time-hud-color{
+    font-size: 17px;
+    color:#01d9cc 
+}
+.stats-hud-color{
+    color:#fff 
+}
+.top5-mass-color{
+    color:#bf00aa;
+}
+.top5-mass-bar-container{
+   position: relative;
+   display: flex;
+   background-color: #171717;
+   width: 100%;
+   height: 3px;
+}
+.top5-mass-bar-container .top5-mass-bar{
+   position: absolute;
+   height: 100%;
+   width: 0%;
+   transition: width 1s;
+}
+.team-top-menu{
+    font-size:65%;
+    font-weight:400;
+    opacity:.75 
+}
+.team-top-menu a.active,.team-top-menu a:hover{
+    font-weight:700 
+}
+
+.player-skin {
+   border-radius: 50%;
+   width: 30px;
+   height: 30px;
+   display: inline-block
+}
+#pause-hud{
+    color:red;
+    top:85px;
+    left:50%;
+    transform:translate(-50%,0);
+    display:none 
+}
+#stats-hud{
+    left:10px;
+    display:block 
+}
+#top5-hud{
+    font-size:100%;
+    top:55px;
+    left:10px;
+    min-width: 220px;
+    transform-origin: top left;
+    white-space:nowrap;
+}
+#top5-hud h5{
+    font-size:80%;
+    font-weight:inherit;
+    margin:6px 0 0 
+}
+#top5-hud a{
+    color:#01d9cc;
+    text-decoration:none;
+    pointer-events:auto 
+}
+#top5-hud a:hover{
+    color:#fff 
+}
+#top5-pos{
+    font-size: 15px;
+    list-style:none;
+    padding-left:6px 
+}
+#top5-pos .cell-counter{
+    width:1em;
+    height:1em;
+    display:inline-block;
+    background-color:#fff;
+    color:#000;
+    border-radius:50%;
+    font-weight:700;
+    text-align:center;
+    line-height:1em;
+    margin-right:.5em 
+}
+#leaderboard-hud,#minimap-hud,#time-hud{
+    width:200px;
+    right:10px 
+}
+#target-skin,#target-skin img{
+    width:3.5em;
+    height:3.5em;
+    border-radius:50% 
+}
+#btl-leaderboard-hud .hud-c,#leaderboard-data .lb-data,#leaderboard-hud,#leaderboard-positions span,#message-menu a,#messages li,#overlays-hud[data-gamemode=":battleroyale"] #btl-leaderboard-hud,#time-hud{
+    display:block 
+}
+#message,.toast-success{
+    background-color:rgba(0,0,0,.4) 
+}
+#top5-total{
+    font-size:15px;
+    padding:0 0 10px 5px 
+}
+#minimap-hud{
+    height:220px;
+    padding:0;
+    bottom:10px 
+}
+#minimap-sectors{
+    margin:0 0 0 9px;
+    opacity:.1 
+}
+#leaderboard-hud{
+    font-size:100%;
+    white-space:nowrap;
+    padding:0;
+    transform-origin: top right;
+    top:10px;
+}
+#leaderboard-hud h5{
+    font-size:20px;
+    font-weight:inherit;
+    text-transform:capitalize;
+    margin:6px;
+    font-weight: bold 
+}
+#leaderboard-positions{
+    font-size:17px;
+    padding:0 10px 6px 
+}
+/* the "xN" count of a collapsed bot row (lbHideBots) stays on its name's line: as a block it
+   made the row two lines tall and every data entry below sat one line above its name */
+#leaderboard-positions span.top5-mass-color{
+    display:inline
+}
+/* decorative names (stacked accents, tall scripts) drew into the rows above and below: each row
+   clips its text at its own top and bottom; long names still run out at the sides as before */
+#leaderboard-positions>span{
+    overflow-y:clip
+}
+#leaderboard-positions .me{
+    color:#bf00aa 
+}
+#leaderboard-positions .clan-color{
+    color:#018cf6 
+}
+#leaderboard-data{
+    font-size:17px;
+    text-align:right;
+    left:-5px;
+    transform:translate(-100%,0) 
+}
+#hotkeys-cfg .custom-key-in,#target-player,#target-summary,#time-hud{
+    text-align:center 
+}
+#time-hud{
+    font-size:75%;
+    padding:6px 0;
+    top:280px 
+}
+#target-hud{
+    font-size:80%;
+    display:none;
+    padding-top:20px;
+    padding-bottom:10px 
+}
+#target-nick,#target-skin{
+    display:none 
+}
+#target-skin{
+    display:inline-block;
+    margin-right:.25em 
+}
+#target-skin img{
+    border:none 
+}
+#target-summary{
+    font-size:80%;
+    display:none;
+    padding-top:2px 
+}
+#target-panel-hud{
+    font-size:60%;
+    display:block;
+    padding:0;
+    pointer-events:auto 
+}
+#target-panel-hud a{
+    color:#fff;
+    text-decoration:none;
+    padding:2px 5px 
+}
+#target-panel-hud a.active,#target-panel-hud a.lm-fullmap-requested,#target-panel-hud a:hover{
+    color:#01d9cc
+}
+#target-panel-hud a[data-lm-fullmap-status="pending"],#target-panel-hud a[data-lm-fullmap-status="connecting"]{
+    color:#f0ad4e
+}
+#target-panel-hud a[data-lm-fullmap-status="degraded"],#target-panel-hud a[data-lm-fullmap-status="failed"]{
+    color:#ff6b6b
+}
+#target-panel-hud a[data-lm-fullmap-status="active"]{
+    color:#01d9cc
+}
+/* #228 Team Target: the actions of the one entry (#lm-target-btn), a compact panel under the target box in the
+ * theme of the minimap's open row (ui-kit.js variables); app-targeting.js keeps it out of the toolbar's band */
+#lm-target-actions{
+    display:none;
+    width:max-content;
+    max-width:calc(100vw - 16px);
+    margin:6px auto 0;
+    padding:3px;
+    box-sizing:border-box;
+    font-size:110%;
+    text-align:left;
+    background:var(--lm-w-bg,var(--lm-pc,#00243e));
+    color:var(--lm-tc,#fff);
+    border:1px solid var(--lm-pc2,#002f52);
+    border-top:2px solid var(--lm-mc,#01d9cc);
+    border-radius:var(--lm-radius-s,4px);
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+    pointer-events:auto 
+}
+#lm-target-actions a{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+    padding:3px 10px;
+    white-space:nowrap;
+    border-radius:var(--lm-radius-s,4px) 
+}
+#lm-target-actions a+a{
+    border-top:1px solid rgba(255,255,255,.08) 
+}
+#lm-target-actions a.active,#lm-target-actions a:hover,#lm-target-actions a:focus-visible{
+    color:var(--lm-w-acc,var(--lm-mc,#01d9cc))
+}
+#lm-target-actions a[aria-disabled="true"]{
+    opacity:.45;
+    cursor:default 
+}
+@media (pointer:coarse){#lm-target-actions a{min-height:40px;line-height:34px}}
+#btl-hud{
+    font-size:80%;
+    bottom:10px;
+    left:50%;
+    transform:translate(-50%,0);
+    display:none 
+}
+#btl-leaderboard-hud{
+    display:none;
+    font-size:90%;
+    padding:0;
+    position:fixed;
+    top:58px;
+    right:10px 
+}
+#message-box{
+    width:350px;
+    height:auto;
+    display:none;
+    font-size:14px;
+    padding:10px;
+    overflow:visible;
+    position:fixed;
+    left:50%;
+    bottom:82px;
+    transform:translate(-50%,0);
+    z-index:220 
+}
+#message-menu{
+    width:100%;
+    padding:5px 
+}
+#message-menu a{
+    color:#01d9cc;
+    text-decoration:none;
+    margin-right:1em;
+    opacity:.5;
+    pointer-events:auto;
+    float:left 
+}
+#message-menu a.active,#message-menu a:hover{
+    text-decoration:none;
+    opacity:1 
+}
+#message-menu a.show-chat-emoticons{
+    float:right;
+    margin:0 
+}
+#message{
+    width:100%;
+    height:auto;
+    border:none;
+    border-radius:0;
+    color:#fff;
+    font-size:100%;
+    padding:10px 
+}
+#chat-emoticons{
+    width:100%;
+    height:auto;
+    display:none;
+    padding:5px 0 5px 5px 
+}
+#chat-emoticons .emoticon{
+    width:6%;
+    padding:.5% 
+}
+#chat-emoticons .emoticon:hover{
+    padding:0 
+}
+#toast-container{
+    width:280px;
+    font-size:14px 
+}
+#toast-container>div{
+    width:100%;
+    border-radius:0;
+    box-shadow:none;
+    font-size:100%;
+    padding:10px 10px 10px 50px;
+    opacity:1;
+    z-index:210 
+}
+#chat-box,#messages{
+    width:280px;
+    position:fixed;
+    left:10px 
+}
+#toast-container>:hover{
+    box-shadow:0 0 12px #999;
+    cursor:pointer 
+}
+#toast-container>.toast-success,#toast-container>.toast-warning{
+    background-image:none!important;
+    padding-left:10px 
+}
+.toast-bottom-left{
+    bottom:86px;
+    left:10px 
+}
+.toast-warning{
+    background-color:rgba(191,0,170,.9);
+    font-weight:700 
+}
+.toast-info{
+    background-color:#018cf6 
+}
+#chat-box,#messages li{
+    background-color:rgba(0,0,0,.4);
+    word-wrap:break-word 
+}
+#messages{
+    list-style-type:none;
+    font-size:14px;
+    padding:0;
+    margin:0;
+    bottom:86px;
+    z-index:209 
+}
+#messages li{
+    width:100%;
+    color:#fff;
+    border-radius:0;
+    font-size:100%;
+    padding:10px;
+    margin:0 0 6px 
+}
+#chat-box{
+    height:300px;
+    display:none;
+    font-size:14px;
+    padding:3px 0;
+    bottom:92px;
+    resize:both;
+    z-index:210 
+}
+#chat-box>div{
+    font-size:100% 
+}
+.emoticon{
+    width:1.25em;
+    height:auto 
+}
+.message{
+    padding:3px 12px 
+}
+.message-time{
+    color:#018cf6 
+}
+.message-nick{
+    color:#01d9cc;
+    font-weight:700 
+}
+.message-text{
+    color:#fff 
+}
+.command-time{
+    color:#bf00aa 
+}
+.command-nick,.command-text{
+    color:#fff;
+    font-weight:700 
+}
+/* a right-to-left nick (Arabic, Hebrew) or text keeps its place in the line: without it the numbers
+   at the start of the message joined the nick's right-to-left run and showed before the nick */
+.message-nick,.message-text,.command-nick,.command-text{
+    unicode-bidi:isolate
+}
+.user-list{
+    padding-left:14px 
+}
+.mute-user,.mute-user:hover{
+    color:#01d9cc;
+    text-decoration:none;
+    vertical-align:middle;
+    opacity:.5 
+}
+.mute-user:hover{
+    opacity:1 
+}
+.toast .mute-user{
+    color:#01d9cc;
+    display:none;
+    top:.1em;
+    right:.3em 
+}
+#exp-imp{
+    top:5%;
+    bottom:5%;
+    z-index:1000;
+    opacity:.96 
+}
+#exp-imp-menu,#exp-imp-settings{
+    position:absolute;
+    right:0 
+}
+.toast .mute-user:hover{
+    color:#01d9cc 
+}
+.toast:hover .mute-user{
+    display:block 
+}
+.toast-warning .mute-user,.toast-warning .mute-user:hover{
+    color:#fff 
+}
+#chat-box .message span,#messages span,.toast span{
+    -webkit-user-select:text!important;
+    -moz-user-select:text!important;
+    user-select:text!important 
+}
+#hotkeys-cfg .command-in,#hotkeys-cfg div.row:hover{
+    background-color:#002f52 
+}
+/* the Hotkeys tab (#197): compact rows in the menu panel; bold labels as before */
+#hotkeys-cfg{
+    font-weight:700 
+}
+#hotkeys-cfg .lm-hk-head[title]{
+    cursor:help 
+}
+/* the headings' instructions (bootstrap tooltip, hotkeysSetup.setHotkeysMenu): one line each */
+.lm-hk-tip .tooltip-inner{
+    white-space:pre-line;
+    text-align:left;
+    max-width:320px 
+}
+#hotkeys-cfg div{
+    display:inline-block 
+}
+#hotkeys-cfg div.row{
+    width:100%;
+    display:block;
+    border-bottom:1px solid #002f52;
+    margin:0;
+    padding:4px 0 
+}
+#hotkeys-cfg .key-label{
+    width:50%;
+    padding:0 2% 
+}
+#hotkeys-cfg .custom-key,#hotkeys-cfg .default-key{
+    width:18%;
+    text-align:center;
+    padding:0 1% 
+}
+#hotkeys-cfg .custom-key{
+    width:32% 
+}
+#hotkeys-cfg div.row input{
+    height:24px;
+    padding:2px 6px;
+    border-style:solid;
+    border-width:1px 
+}
+#hotkeys-cfg .command-in{
+    color:#fff;
+    border-color:#8096a7 
+}
+#exp-imp textarea{
+    width:100%;
+    box-sizing:border-box
+}
+#hotkeys-cfg .custom-key-in{
+    color:#fff;
+    background-color:#8d5fe6;
+    border-color:#8d5fe6;
+    border-radius:20px;
+    cursor:pointer 
+}
+.btn-hotkeys{
+    margin:5px 0 15px 
+}
+#exp-imp{
+    width:700px;
+    max-width:96vw;
+    box-sizing:border-box;
+    display:none;
+    background-color:#00243e;
+    color:#fff;
+    border-top:5px solid #01d9cc;
+    position:absolute;
+    left:50%;
+    transform:translate(-50%,0) 
+}
+#exp-imp-menu{
+    top:0;
+    z-index:1002;
+    padding:12px 
+}
+#exp-imp-menu .btn{
+    margin:0 
+}
+#exp-imp-settings{
+    padding-bottom:50px;
+    top:60px;
+    left:0;
+    bottom:12px;
+    z-index:1001 
+}
+#exp-imp-settings label{
+    width:auto;
+    font-size:12px;
+    font-weight:400;
+    margin:0;
+    padding:6px 12px 
+}
+#exp-imp-settings label .switchery,#exp-imp-settings label input{
+    float:none 
+}
+#exp-imp-settings label:hover{
+    background:0 0 
+}
+#exp-imp-settings h1{
+    color:#01d9cc;
+    border-bottom:1px solid #002f52;
+    font-size:20px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin:0;
+    padding:12px 
+}
+#exp-imp-settings h2{
+    font-size:14px;
+    margin:0;
+    padding:12px 
+}
+#exp-imp-settings textarea{
+    width:676px;
+    color:#8096a7;
+    background-color:#002f52;
+    border:none;
+    font-size:10px;
+    margin:12px;
+    -webkit-user-select:auto!important;
+    -moz-user-select:auto!important;
+    user-select:auto!important 
+}
+#export-settings-btn,#import-settings-btn,#import-settings-btn2{
+    width:676px;
+    margin:12px 
+}
+#adsBottom,#adsGameOver{
+    display:none!important 
+}
+.ps-scrollbar-y-rail{
+    width:6px 
+}
+.ps-scrollbar-y{
+    width:6px!important;
+    background-color:#01d9cc!important;
+    right:0!important 
+}
+.ps-scrollbar-y-rail{
+    background:0 0!important 
+}
+#chat-box .ps-scrollbar-y-rail{
+    right:6px!important 
+}
+.rangeslider__handle:after{
+    display:none 
+}
+.rangeslider__handle{
+    width:22px;
+    height:22px;
+    background-image:none;
+    border:none;
+    box-shadow:0 1px 3px rgba(0,0,0,.4) 
+}
+.rangeslider--horizontal{
+    height:4px 
+}
+.rangeslider__fill{
+    background-color:#01d9cc 
+}
+[id^=auxfield]{
+    display:none!important 
+}
+@media screen and (max-height:820px){
+    .submenu-panel{
+        max-height:550px 
+   }
+    #hotkeys .submenu-panel{
+        max-height:590px 
+   }
+}
+@media screen and (max-height:650px){
+    .submenu-panel{
+        max-height:450px 
+   }
+    #hotkeys .submenu-panel{
+        max-height:490px 
+   }
+}
+#pos-skin, #pos-skin img {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+#top5-pos li {
+    margin-top: 5px;
+    border-bottom: #fff solid 0px;
+    width: 280px;
+    height: 25px;
+}
+#pos-skin, #top5-pos .cell-counter {
+    margin-right: 5px;
+    height: 30px!important;
+    width: 30px!important;
+}
+#top5-pos {
+    padding-left: 0!important;
+}
+#bots-menu {
+    width: 280px !important;
+    height: 450px !important;
+}
+#botsInfo > a, #botsAuthor > a {
+    color: #3894F8;
+    text-decoration: none;
+}
+#botsAuthor {
+    margin-top: -15px;
+}
+#statusTextBots, #handleCaptchaBotsArea {
+    font-weight: bold;
+    position: relative;
+    left: 10px;
+    display: inline;
+}
+#aiTextBots{
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+    position: relative;
+    right: -30px;
+    display: inline;	
+}
+#userStatus, #botsAI {
+    color: #DA0A00;
+}
+#botsNameLM{
+    margin-top: 6px;
+    width: 186px;
+    padding: 8px;
+    outline: none;
+    margin-left: 10px;
+}
+#botsAmount {
+    margin-top: 6px;
+    width: 80px;
+    padding: 8px;
+    outline: none;
+    margin-left: 10px;
+
+}
+#captchaSpeed{
+    margin-top: 6px;
+    width: 165px;
+    padding: 8px;
+    outline: none;
+    margin-left: 10px;
+}
+#captchaErrors{
+    margin-top: 6px;
+    padding: 8px;
+    outline: none;
+    margin-left: 10px;
+}
+#botsNameLM:focus, #botsAmount:focus, #captchaSpeed:focus {
+    border-color: #7D7D7D;
+}
+#startBots, #stopBots, #captchaBots {
+    color: white;
+    border: none;
+    padding: 7px;
+    width: 94%;
+    font-size: 14px;
+    font-weight: bold;
+    outline: none;
+    margin-top: 6px;
+    margin-left: 10px;
+}
+#startBots, #captchaBots{
+    display: inline;
+    background-color: #00C02E;
+}
+#stopBots {
+    display: none;
+    background-color: #DA0A00;
+}
+#startBots:active {
+    background-color: #009A25;
+}
+#captchaBots:active {
+    background-color: #009A25;
+}
+#stopBots:active {
+    background-color: #9A1B00;
+}
+
+/* Profile tab, compact: the line breaks between the parts left large empty gaps */
+#profile .agario-profile-panel > br,
+#user-stats > br {
+   display: none;
+}
+#profile .agario-profile-panel > .clearfix:first-child {
+   margin-bottom: 6px !important;
+}
+#user-stats {
+   top: 4px !important;
+}
+/* Profile tab, logged out on official agar.io or Expanding Land (owner 2026-12-13): the account part at the top of the
+   profile panel (its first .clearfix: the login picture, the name with coins/DNA/trophies, the skin picture and the
+   player information of #user-stats) is hidden except the Daily Challenges entry. Only that block: the level bar,
+   boosts, quests, skins and potions below it stay. Logged in (#helloContainer[data-logged-in="1"], also set by a
+   server-confirmed login) or on another server (data-account-domain set by ws-client.ts on each connect) nothing is
+   hidden. #user-stats, where history-badges.ts puts the entry (made by switchMenuTabs as the tab opens), stays open. */
+#helloContainer:not([data-logged-in="1"])[data-account-domain="official"] #profile .agario-profile-panel:not(#exp-bar) > .clearfix:first-child > :not(#user-stats),
+#helloContainer:not([data-logged-in="1"])[data-account-domain="official"] #profile #user-stats > :not(#lm-daily-challenges),
+#helloContainer:not([data-logged-in="1"])[data-account-domain="expandingland"] #profile .agario-profile-panel:not(#exp-bar) > .clearfix:first-child > :not(#user-stats),
+#helloContainer:not([data-logged-in="1"])[data-account-domain="expandingland"] #profile #user-stats > :not(#lm-daily-challenges) {
+   display: none !important;
+}
+#helloContainer:not([data-logged-in="1"])[data-account-domain="official"] #profile .agario-profile-panel:not(#exp-bar) > .clearfix:first-child,
+#helloContainer:not([data-logged-in="1"])[data-account-domain="expandingland"] #profile .agario-profile-panel:not(#exp-bar) > .clearfix:first-child {
+   margin-bottom: 0 !important;
+}
+#helloContainer:not([data-logged-in="1"])[data-account-domain="official"] #profile #user-stats,
+#helloContainer:not([data-logged-in="1"])[data-account-domain="expandingland"] #profile #user-stats {
+   display: block !important;
+   top: 0 !important;
+}
+#profile #lm-extended-menu-btns {
+   margin: 6px 0 !important;
+}
+.agario-profile-panel .vanilla-skin-preview {
+   cursor: pointer;
+   float: right;
+   display: block;
+   width: 64px;
+   height: 64px;
+   border-radius: 5px;
+   border: 2px solid #CCC;
+   margin-right: 6px
+}
+#potions {
+   display: none !important;
+   width: 160px;
+   height: 80px;
+   margin: auto;
+   margin-top: 10px;
+}
+.potion {
+ text-align:center;
+ display:inline-block;
+ width:50px;
+ height:120px 
+}
+ 
+.potion img{
+ width:50px;
+ height:50px;
+ border-radius: 5px;
+ border-color: #CCC;
+ border-width: 3px;
+ border-style: solid
+}
+ 
+.potion div{
+ display:block;
+ height:30px;
+ border-radius: 5px;
+ border-color: #CCC;
+ border-width: 3px;
+ border-style: solid
+}
+
+
+
+#skins2 {
+    -border: 1px solid;
+    height: 180px;
+    width: 180px;
+    position: relative;
+    transform: translateX(-50%);
+    left: 50%;
+}
+#skin-preview2 {
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    overflow: hidden;
+}
+#skins > #skin-preview2 {
+    z-index: 100;
+    width: 200px;
+    height: 200px;
+}
+.thumb {
+    vertical-align: bottom;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.078);
+    -border: 0.5px solid;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    transition: transform 100ms;
+    overflow: hidden;
+}
+.thumb:hover {
+    z-index: 300 !important;
+    box-shadow: 0 0 0 1px red;
+}
+/* #193 YouTube chat/toast embed card + modernized shortcut HUD rows */
+.lm-chat-yt-box{display:block;width:100%;margin-top:4px}
+.lm-chat-yt-wrap{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:200px;background:#000;border-radius:4px;overflow:hidden}
+.lm-chat-yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lm-chat-yt-fallback{display:inline-block;margin-top:3px;color:#ff5b5b;text-decoration:underline;pointer-events:auto}
+/* #199 the minimap toolbar. The shortcut bar (#shortcuts-hud: speaker, microphone, Mini Scripts, commands, icons,
+ * YouTube) and the picture-in-picture button (hudhelpers.js) are on the sector label's line, the minimap's top
+ * band, to the left of the label: app-minimap.js writes the band's height (--lm-mm-band) and the room the label
+ * takes from the right edge (--lm-mm-lbl) on #minimap-hud, so neither covers it (square and circle). Buttons are
+ * --lm-tb high (the band, at least 20 px; 44 px on the screen for touch, the bar then reaches above the box), --lm-tb-w wide.
+ * One row at a time (ui/panel-toggles.js) opens just above the minimap, in the menu's theme (theme/ui-kit.js); its padding and
+ * border add to its height (MM-R07: its buttons are --lm-tb high too). A wrapped row (lm-tb-fit) has its width set by
+ * panel-toggles.js: a wrapping box would shrink to the minimap's width. */
+#minimap-hud{--lm-tb:max(20px,var(--lm-mm-band,22px));--lm-tb-w:calc(var(--lm-tb) + 4px)}
+/* MM-R01: a touch's button is 44 px high on the screen: divided by the minimap's scale (--lm-mm-s, ui/panel-toggles.js;
+ * the phones draw the minimap at 0.5, 34 px were 17 px there) */
+@media (pointer:coarse){#minimap-hud{--lm-tb:max(calc(44px / var(--lm-mm-s,1)),var(--lm-mm-band,22px))}}
+.lm-shortcut-row{width:auto;height:var(--lm-tb,22px);padding:0;pointer-events:auto;position:absolute;right:0;z-index:2;box-sizing:border-box;gap:1px;font-size:calc(var(--lm-tb,22px) * .6);line-height:1;border-radius:var(--lm-radius-s,4px);--lm-tb-acc:var(--lm-hud-mc,#01d9cc)}
+#shortcuts-hud.lm-shortcut-row{top:calc(var(--lm-mm-band,22px) - var(--lm-tb,22px));right:var(--lm-mm-lbl,calc(var(--lm-mm-band,22px) * 2 + 4px));background:transparent;border:0}
+#minimap-hud.lm-mm-pip>#shortcuts-hud.lm-shortcut-row{right:calc(var(--lm-mm-lbl,calc(var(--lm-mm-band,22px) * 2 + 4px)) + var(--lm-tb-w,26px) + 1px)}
+#minimap-hud.lm-mm-circle>#shortcuts-hud.lm-shortcut-row{background:var(--lm-hud-bg,rgba(0,0,0,.4))}
+#minimap-hud>.lm-tb-sub.lm-shortcut-row{top:auto;bottom:calc(100% + 2px + max(0px,var(--lm-tb,22px) - var(--lm-mm-band,22px)));right:var(--lm-tb-sx,0px);height:calc(var(--lm-tb,22px) + 5px);padding:1px;background:var(--lm-w-bg,var(--lm-pc,#00243e));color:var(--lm-tc,#fff);border:1px solid var(--lm-pc2,#002f52);border-top:2px solid var(--lm-mc,#01d9cc);box-shadow:0 4px 14px rgba(0,0,0,.4);--lm-tb-acc:var(--lm-w-acc,var(--lm-mc,#01d9cc))}
+/* MM-R02 (ui/panel-toggles.js fitToolbar): no room on the label's line (the screen's edge, a control left of the
+ * minimap on it): the bar and the picture-in-picture button above the minimap at its edge, raised by --lm-tb-lift;
+ * lm-tb-ltr: from its left edge, growing to the right; lm-tb-fit: wrapped to the room, its lines going up; the
+ * rows open --lm-tb-up above the minimap's box (above the bar and the button); --lm-tb-gx / --lm-tb-sx move the bar
+ * with the button / the open row along their line past what is in the way (MM-R07) */
+#minimap-hud.lm-tb-above>#shortcuts-hud.lm-shortcut-row{top:auto;bottom:calc(100% + var(--lm-tb-lift,0px));right:var(--lm-tb-gx,0px)}
+#minimap-hud.lm-tb-above.lm-mm-pip>#shortcuts-hud.lm-shortcut-row{right:calc(var(--lm-tb-w,26px) + 1px + var(--lm-tb-gx,0px))}
+#minimap-hud.lm-tb-above>#lm-pip-btn{top:auto;bottom:calc(100% + var(--lm-tb-lift,0px));right:var(--lm-tb-gx,0px)}
+#minimap-hud.lm-tb-above.lm-tb-ltr>#shortcuts-hud.lm-shortcut-row{right:auto;left:var(--lm-tb-gx,0px)}
+#minimap-hud.lm-tb-above.lm-tb-ltr.lm-mm-pip>#shortcuts-hud.lm-shortcut-row{right:auto;left:calc(var(--lm-tb-w,26px) + 1px + var(--lm-tb-gx,0px))}
+#minimap-hud.lm-tb-above.lm-tb-ltr>#lm-pip-btn{right:auto;left:var(--lm-tb-gx,0px)}
+#minimap-hud.lm-tb-ltr>.lm-tb-sub.lm-shortcut-row{right:auto;left:var(--lm-tb-sx,0px)}
+#minimap-hud.lm-tb-ltr>.lm-shortcut-row{justify-content:flex-start}
+.lm-shortcut-row.lm-tb-fit,#minimap-hud>.lm-tb-sub.lm-shortcut-row.lm-tb-fit{height:auto;flex-wrap:wrap;row-gap:1px}
+.lm-shortcut-row.lm-tb-fit>.btn-link{height:var(--lm-tb,22px)}
+#minimap-hud.lm-tb-up>.lm-tb-sub.lm-shortcut-row{bottom:calc(100% + 2px + var(--lm-tb-up,0px))}
+.lm-shortcut-row[style*="display: block"],.lm-shortcut-row[style*="display:block"],.lm-shortcut-row[style*="display: flex"]{display:flex !important;align-items:stretch;justify-content:flex-end}
+.lm-shortcut-row>.btn-link{flex:0 0 var(--lm-tb-w,26px) !important;width:var(--lm-tb-w,26px) !important;min-width:0;height:100%;padding:0;color:inherit;display:inline-flex;align-items:center;justify-content:center;opacity:.85;text-decoration:none;border:0;border-radius:var(--lm-radius-s,3px);transition:background-color 120ms ease,opacity 120ms ease;touch-action:manipulation}
+.lm-shortcut-row>.btn-link:hover,.lm-shortcut-row>.btn-link:focus-visible{opacity:1;color:inherit;outline:none;background-color:rgba(255,255,255,.12)}
+.lm-shortcut-row>.btn-link.active,.lm-shortcut-row>.btn-link[aria-pressed="true"]{opacity:1;color:inherit;background-color:rgba(255,255,255,.16);box-shadow:inset 0 -2px 0 var(--lm-tb-acc,#01d9cc)}
+.lm-shortcut-row>.btn-link:disabled,.lm-shortcut-row>.btn-link[aria-disabled="true"]{opacity:.35;cursor:default}
+.lm-shortcut-row>.btn-link>i{pointer-events:none}
+/* the tips of the minimap's button rows: their natural width (Bootstrap keeps them on the screen); at the
+   screen's edge the browser shrank the box to the little room left and the text stood one word a line */
+#minimap-hud .tooltip-inner{width:max-content;max-width:260px}
+/* #195 Mini Scripts: its row, its one panel (modules/ui/mini-scripts.js) and the Streamer Mode layer */
+#MiniScripts>i{pointer-events:none}
+#MiniScripts{position:relative}
+#MiniScripts.lm-mini-working::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#e74c3c;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.lm-mini-panel{display:none;position:fixed;z-index:2000;width:290px;max-width:calc(100vw - 16px);overflow-x:hidden;overflow-y:auto;box-sizing:border-box;padding:8px 10px;color:var(--lm-tc,#eee);font-size:var(--lm-w-fs,12px);line-height:1.35;background:var(--lm-w-bg,var(--lm-pc,#00243e));border:1px solid var(--lm-pc2,#002f52);border-top:2px solid var(--lm-mc,#01d9cc);border-radius:var(--lm-radius,6px);box-shadow:0 8px 32px rgba(0,0,0,.5);pointer-events:auto;text-align:left}
+.lm-mini-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;font-weight:700;font-size:13px}
+.lm-mini-x{background:none;border:0;color:inherit;font-size:18px;line-height:1;padding:0 4px;cursor:pointer;min-width:28px;min-height:28px}
+.lm-mini-note{margin:0 0 6px;opacity:.75}
+.lm-mini-note>summary{display:list-item;cursor:pointer}
+.lm-mini-note>div{margin-top:2px}
+.lm-mini-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
+.lm-mini-btn{min-height:26px;padding:2px 8px;color:var(--lm-tc,#fff);background:var(--lm-w-btn,rgba(255,255,255,.12));border:1px solid var(--lm-pc2,rgba(255,255,255,.2));border-radius:var(--lm-radius-s,4px)}
+.lm-mini-btn:hover,.lm-mini-btn:focus{color:var(--lm-tc,#fff);background:var(--lm-w-btn-h,rgba(255,255,255,.2))}
+.lm-mini-btn[disabled]{opacity:.4}
+.lm-mini-select{min-height:26px;max-width:80px;color:var(--lm-tc,#fff);background:var(--lm-w-field,var(--lm-pc2,#002f52));border:1px solid var(--lm-pc2,#002f52);border-radius:var(--lm-radius-s,4px)}
+.lm-mini-status{margin:0 0 6px;font-weight:700}
+.lm-mini-values{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-bottom:6px}
+.lm-mini-kv{display:flex;justify-content:space-between;gap:6px}
+.lm-mini-summary>div{margin-bottom:2px}
+.lm-mini-list{list-style:none;margin:0 0 6px;padding:0;max-height:180px;overflow-y:auto}
+.lm-mini-list>li{padding:1px 0;border-bottom:1px solid var(--lm-w-sep,rgba(255,255,255,.06));word-break:break-word}
+.lm-mini-time{opacity:.6;font-variant-numeric:tabular-nums}
+.lm-mini-report{width:100%;box-sizing:border-box;font:11px monospace;color:var(--lm-tc,#ddd);background:var(--lm-w-field,rgba(0,0,0,.22));border:1px solid var(--lm-pc2,#333);resize:vertical}
+@media (pointer:coarse){.lm-mini-btn,.lm-mini-select,.lm-mini-x{min-height:40px;min-width:40px}}
+#lm-streamer-status{display:none}
+html.lm-streamer-active #lm-streamer-status{display:inline-flex;position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:2001;align-items:center;gap:6px;max-width:calc(100vw - 16px);padding:3px 10px;font-size:12px;font-weight:700;color:#fff;background:rgba(170,30,30,.88);border:1px solid rgba(255,255,255,.35);border-radius:12px;cursor:pointer;pointer-events:auto}
+#lm-streamer-status:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lm-streamer-notice:not(:empty){font-weight:400}
+.lm-streamer-notice:not(:empty)::before{content:"\2014 "}
+html.lm-streamer-active #server-ws,html.lm-streamer-active #server-token,html.lm-streamer-active #party-token,html.lm-streamer-active .party-token,html.lm-streamer-active #searchInput,html.lm-streamer-active #searchLog,html.lm-streamer-active #searchLog *,html.lm-streamer-active #clantag,html.lm-streamer-active #nick,html.lm-streamer-active #skin,html.lm-streamer-active #UserProfileName1,html.lm-streamer-active #UserProfileUID1,html.lm-streamer-active #UserProfileUUID1,html.lm-streamer-active #UserProfileID2a,html.lm-streamer-active .agario-profile-name,html.lm-streamer-active .agario-profile-picture,html.lm-streamer-active #lm-room-name,html.lm-streamer-active #lm-room-code,html.lm-streamer-active #lm-room-cpass,html.lm-streamer-active #lm-room-jpass{visibility:hidden!important;pointer-events:none!important}
+/* #195 review MS-R01: the private room window's current room (name, code, link, QR), its copy / share / QR buttons and the owned room's code are hidden too (also when drawn again) */
+html.lm-streamer-active #lm-room-curname,html.lm-streamer-active #lm-room-curcode,html.lm-streamer-active #lm-room-link,html.lm-streamer-active #lm-room-qr,html.lm-streamer-active #lm-room-qr *,html.lm-streamer-active #lm-room-copy,html.lm-streamer-active #lm-room-copylink,html.lm-streamer-active #lm-room-share,html.lm-streamer-active #lm-room-qrbtn,html.lm-streamer-active #lm-room-ownname{visibility:hidden!important;pointer-events:none!important}
+html.lm-streamer-active #chat-box,html.lm-streamer-active #chat-box *,html.lm-streamer-active #message-box,html.lm-streamer-active #message-box *,html.lm-streamer-active #messages,html.lm-streamer-active #messages *,html.lm-streamer-active #toast-container .lm-private-toast,html.lm-streamer-active #toast-container .lm-private-toast *,html.lm-streamer-active #lm-notif-panel,html.lm-streamer-active #lm-notif-panel *{visibility:hidden!important;pointer-events:none!important}
+/* #200 compact rows of the Settings, Themes and Profile tabs with a mouse (owner decision 2026-12-12): less padding,
+   the same 12px text and controls; touch screens keep the larger rows (and Settings > Mobile / Touch its 44px) */
+@media (hover:hover) and (pointer:fine){
+#og-options label{padding:4px 12px}
+#og-settings .slider-box,#theme .slider-box{padding:4px 12px 10px}
+#og-settings .slider-box .box-label,#theme .slider-box .box-label{padding-bottom:8px}
+#theme .color-box,#theme .font-box,#theme .input-box,#theme .preset-box{padding:3px 0}
+#theme .title-box{padding-bottom:2px}
+}
+/* #200 the right-click team menus (context-menu.min.js, its "default" theme: only Legend Mod's own menus use it) in the
+   look of the other windows: the menu picture over the panel colour, theme text, accent icons, Rounded / Square HUD
+   corners; wide enough for its longest text. menu.: above the vendor stylesheet, which loads after this file */
+menu.context-menu-default{width:auto;min-width:180px;max-width:calc(100vw - 16px);padding:4px 0;background:var(--lm-w-bg,var(--lm-pc,#00243e));border:1px solid var(--lm-pc2,#002f52);border-top:2px solid var(--lm-mc,#01d9cc);border-radius:var(--lm-radius,6px);box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:2000}
+menu.context-menu-default .context-menu-default-btn{padding:6px 12px;color:var(--lm-tc,#fff);font-family:var(--lm-hud-font,'Ubuntu',sans-serif);font-size:var(--lm-w-fs,12px)}
+menu.context-menu-default .context-menu-default-icon{width:16px;text-align:center;font-size:14px;color:var(--lm-w-acc,var(--lm-mc,#01d9cc))}
+menu.context-menu-default .context-menu-default-text{font-size:inherit;margin-left:10px}
+/* #200 review UI200-R03: a label longer than the screen wraps beside its icon instead of running out of the box (the vendor sets nowrap); lmCtxPlace (gui-context-chat.js) keeps the box on screen */
+menu.context-menu-default .context-menu-default-item,menu.context-menu-default .context-menu-default-btn{white-space:normal;overflow-wrap:anywhere}
+menu.context-menu-default .context-menu-default-btn{display:flex;align-items:baseline}
+menu.context-menu-default .context-menu-default-item:hover>.context-menu-default-btn{background:var(--lm-w-btn-h,rgba(255,255,255,.14))}

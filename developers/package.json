@@ -1,0 +1,30 @@
+{
+  "name": "legend-mod-developers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Legend Mod developer tooling: strict JavaScript/TypeScript checking and deterministic classic-script generation.",
+  "scripts": {
+    "typecheck": "node tools/typecheck.js",
+    "build:ts": "node tools/build-typescript.js --write",
+    "check:ts-output": "node tools/build-typescript.js --check",
+    "build:node-ts": "node tools/build-node-typescript.js --write",
+    "check:node-ts-output": "node tools/build-node-typescript.js --check",
+    "doctor": "node tools/doctor.js",
+    "generated": "node tests/generated.js",
+    "verify:plan": "node tools/verify.js --changed --dry",
+    "check:arch": "node tools/verify.js architecture",
+    "build:loader": "node loader/build.js",
+    "check:loader": "node loader/build.js --check",
+    "package:extension": "node tools/packaging/extension-zip.js",
+    "package:bots": "node tools/packaging/bots-zip.js",
+    "knowledge-mcp": "node tools/knowledge/knowledge-mcp.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "pixi.js": "8.23.0",
+    "typescript": "5.7.3"
+  }
+}

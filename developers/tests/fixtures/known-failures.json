@@ -1,0 +1,4 @@
+{
+ "about": "Node tests that fail for a reason outside the change at hand, read by developers/tests/run.js --node and developers/tools/verify.js (developers/tests/lib/known-failures.ts). A listed failure is reported as KNOWN and does not fail the run; a failing test that is not listed is a FAIL. test: the test id (file name without extension). reason: why it fails. owner: who fixes it. expiry: YYYY-MM-DD, the last day it may fail; after it the run fails, failing or not. lines (optional): patterns that every 'FAIL ...' line of the test's output must match; a FAIL line outside them, or none at all, is a FAIL. A listed test that passes fails the run as a stale known failure: remove its entry then. Keep this list short; never list a failure your own change causes.",
+ "failures": []
+}

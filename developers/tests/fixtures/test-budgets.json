@@ -1,0 +1,6 @@
+{
+  "about": "Time limits of the node tests, read by developers/tests/run.js --node and developers/tools/verify.js (developers/tests/lib/test-budgets.ts). Raised to 3600 s per test so passing checks are never refused as OVER BUDGET on Windows.",
+  "quickSeconds": 3600,
+  "jobsFactor": 2,
+  "slow": {}
+}

@@ -1,0 +1,2419 @@
+{
+  "//": [
+    "Legend Mod persistence catalogue (#212): every localStorage / sessionStorage key, key family and IndexedDB database of the first-party code, with its owner and policy.",
+    "Checked by developers/tests/settings.js (S10): a storage access of a first-party source names a key or family listed here, or its file is in dynamicAccess with the reason; each entry's owner still names it;",
+    "export \"extras\" is exactly LM_EXPORT_KEYS, \"legend\" the legendSettings registry of settings-io.ts, sync exactly the two sync allowlists; a sensitive entry is never exported or synced.",
+    "Fields: owner (the one writer, its .ts source), domain, export (main: the export box sections; extras: LM_EXPORT_KEYS; legend: legendSettings; legend-import: imported from older files only; no),",
+    "sync (cross-site settings sync), sensitive (account, credential or session data), status (active by default; legacy: read once by a fold; cleanup: only removed), note. idb: names an IndexedDB database.",
+    "resets (#212): every reset and clear action a player can run, with the keys it removes or rewrites; nothing else is touched (no action clears a whole storage). S10 keeps the _lmResetStoredSettings lists equal to these and every key listed.",
+    "writers (#212): the keys more than one file writes, each writer and why no write loses another one's change (or the known limit). S10 checks each writer still names its key.",
+    "backends (#212): the other persistence APIs (extension chrome.storage.local, userscript manager GM storage, cookies) with schema, version and size; S10 checks that every first-party file using one is an owner or reader here.",
+    "contract (#212 review 7650921217): for the structured stores (domains gameplay, theme, controls, profiles, layout, collection, feature, content, history, recovery, sync-meta, cache, migration), the identifiers of the owner contract that define the value's shape, defaults, validation and bounds; the catalogue names them and does not copy them. A bare name is in the owner source, path#name in that file. S10 checks each still exists.",
+    "recovery: what protects a stored value of that store. lmBroken: a value its owner cannot use is copied once to <key>.lmBroken before it is replaced (lmUtil.lsKeepBroken), and a failed read never authorises an overwrite; guard: the failed-read guard only (a malformed value reads as the owner's defaults); validate: the owner drops entries it cannot use and keeps the rest; transaction: written with its coupled keys by one transaction with rollback (profiles, Multibox slots); alias: a second copy of a theme value (the theme holds the first, #212 F05); meta: bookkeeping its owner rebuilds (sync revision, adoption state); cache: rebuilt from its source; idb: an IndexedDB database whose owner checks each record; legacy: read once by a fold; scalar: one small string, an unusable value reads as the default. S10 checks every structured entry has both fields and that each lmBroken owner calls lsKeepBroken.",
+    "fixtures (#212): the fixture matrix of the persistence regression checks: each scenario of the issue with the stores it covers and the settings.js checks that run it on the real owner code. S10 checks that every named check exists.",
+    "backendOutputs: generated loaders and the loader source that owns their storage (developers/loader/build.js).",
+    "backendExternal: third-party bundles whose own storage code is not Legend Mod persistence, with the reason."
+  ],
+  "keys": [
+    {
+      "key": "_lmSyncMeta",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "sync-meta",
+      "export": "no",
+      "contract": [
+        "SYNC_META_KEY",
+        "readSyncUpdatedAt",
+        "touchSyncTimestamp"
+      ],
+      "recovery": "meta",
+      "note": "cross-site revision {updatedAt, origin}; written by settings-io.ts and the hub frame"
+    },
+    {
+      "key": "AdminClanSymbol",
+      "owner": "LMexpress/modules/admin/admin.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "AdminPassword",
+      "owner": "LMexpress/modules/admin/admin.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "status": "cleanup",
+      "note": "only removed"
+    },
+    {
+      "key": "agarioEncodedUID",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "removed on logout"
+    },
+    {
+      "key": "agarioID",
+      "owner": "LMexpress/engine/core/account/user-info.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true
+    },
+    {
+      "key": "agarioUID",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "removed on logout"
+    },
+    {
+      "key": "bannedUID",
+      "owner": "LMexpress/bannedUID.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "licence / ban state: never exported or synced"
+    },
+    {
+      "key": "canvasbimg",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "theme",
+      "export": "legend",
+      "contract": [
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudFold",
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudKeep",
+        "LMexpress/engine/core/settings/theme-presets.ts#LM_THEME_HUD_KEYS"
+      ],
+      "recovery": "alias",
+      "note": "HUD pictures and titles: also the theme value hudScreenImage of ogarioThemeSettings (#212 owner decision 2026-12-12, LM_THEME_HUD_KEYS): this key wins at the load when it holds another usable value and is written by a theme save of a changed value (settings-theme.ts); kept for older versions"
+    },
+    {
+      "key": "checkonlyonce",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "debug",
+      "owner": "LMexpress/addons/packet-sniffer/AgarPacketSniffer/socket.io_agar.js",
+      "domain": "external",
+      "export": "no",
+      "note": "socket.io debug flag (third-party)"
+    },
+    {
+      "key": "discord_oauth_nonce",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "login session: never exported or synced"
+    },
+    {
+      "key": "discwebhook1",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "sensitive",
+      "export": "legend-import",
+      "sensitive": true,
+      "note": "Discord webhooks: never exported or synced; an older export imports them after a question"
+    },
+    {
+      "key": "discwebhook2",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "sensitive",
+      "export": "legend-import",
+      "sensitive": true,
+      "note": "Discord webhooks: never exported or synced; an older export imports them after a question"
+    },
+    {
+      "key": "dyinglight1load",
+      "owner": "LMexpress/engine/core/boot/runtime-globals.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "EnvConfig.configVersion",
+      "owner": "LMexpress/engine/core/agar-config/agar-actions.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "EnvConfig.fb_app_id",
+      "owner": "LMexpress/engine/master/master-config.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "EnvConfig.google_client_id",
+      "owner": "LMexpress/engine/master/master-config.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "EnvConfig.master_url",
+      "owner": "LMexpress/engine/master/master-config.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "equippedSkinId",
+      "owner": "LMexpress/engine/core/account/user-settings.ts",
+      "domain": "account",
+      "export": "no",
+      "note": "Shop equipment: account state, not a setting (#209)"
+    },
+    {
+      "key": "equippedSkinImage",
+      "owner": "LMexpress/engine/core/account/user-settings.ts",
+      "domain": "account",
+      "export": "no",
+      "note": "Shop equipment: account state, not a setting (#209)"
+    },
+    {
+      "key": "expandingLandUID",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "removed on logout"
+    },
+    {
+      "key": "fnp",
+      "owner": "LMexpress/standby-server.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "historical keys removed at start"
+    },
+    {
+      "key": "fnp2",
+      "owner": "LMexpress/standby-server.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "historical keys removed at start"
+    },
+    {
+      "key": "gamemode",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "getLatestID",
+      "owner": "LMexpress/engine/core/agar-config/agar-actions.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "idb:LegendModSkinCache",
+      "owner": "LMexpress/engine/core/agar-config/agar-identity.ts",
+      "domain": "cache",
+      "export": "no",
+      "contract": [
+        "LegendModSkinCache"
+      ],
+      "recovery": "cache",
+      "note": "IndexedDB skin cache"
+    },
+    {
+      "key": "idb:lm_fake_detector",
+      "owner": "LMexpress/modules/ui/hud-logs.ts",
+      "domain": "cache",
+      "export": "no",
+      "contract": [
+        "FAKE_DB_NAME",
+        "openFakeDb"
+      ],
+      "recovery": "cache",
+      "note": "IndexedDB fake detector records"
+    },
+    {
+      "key": "idb:lmLiveTrophies",
+      "owner": "LMexpress/challenges/sdk/src/platform/browser/trophy-browser.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "openIndexedDbStore"
+      ],
+      "recovery": "idb",
+      "note": "IndexedDB trophy ledger"
+    },
+    {
+      "key": "idb:lmReplayStudio",
+      "owner": "LMexpress/modules/replaystudio.ts",
+      "domain": "content",
+      "export": "no",
+      "contract": [
+        "lmReplayStudio"
+      ],
+      "recovery": "idb",
+      "note": "IndexedDB replay library"
+    },
+    {
+      "key": "idb:lmSkinStudio",
+      "owner": "skins/skinchecker-page.ts",
+      "domain": "content",
+      "export": "no",
+      "contract": [
+        "lmSkinStudio"
+      ],
+      "recovery": "idb",
+      "note": "IndexedDB Skin Studio drafts"
+    },
+    {
+      "key": "imgHref",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "imgUrl",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "isActualUsingSpecialEffectsSkin",
+      "owner": "LMexpress/engine/core/ui/team-panels.ts",
+      "domain": "account",
+      "export": "extras",
+      "note": "Shop equipment (#209): the chosen special effect, exported with the settings (LM_EXPORT_KEYS, owner decision #212 2026-12-12); the use right is checked again when it is read"
+    },
+    {
+      "key": "lang",
+      "owner": "LMexpress/modules/voice/voice-chat.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "fitPrefix",
+        "fnConfigSave"
+      ],
+      "recovery": "scalar",
+      "note": "voice chat prefix and speech language"
+    },
+    {
+      "key": "languagemod",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "sync": true,
+      "note": "language choice (also read by the loaders)"
+    },
+    {
+      "key": "lastIP",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "leadbimg",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "theme",
+      "export": "legend",
+      "contract": [
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudFold",
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudKeep",
+        "LMexpress/engine/core/settings/theme-presets.ts#LM_THEME_HUD_KEYS"
+      ],
+      "recovery": "alias",
+      "note": "HUD pictures and titles: also the theme value hudLeaderboardImage of ogarioThemeSettings (#212 owner decision 2026-12-12, LM_THEME_HUD_KEYS): this key wins at the load when it holds another usable value and is written by a theme save of a changed value (settings-theme.ts); kept for older versions"
+    },
+    {
+      "key": "leadbtext",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "theme",
+      "export": "legend",
+      "contract": [
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudFold",
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudKeep",
+        "LMexpress/engine/core/settings/theme-presets.ts#LM_THEME_HUD_KEYS"
+      ],
+      "recovery": "alias",
+      "note": "HUD pictures and titles: also the theme value hudLeaderboardTitle of ogarioThemeSettings (#212 owner decision 2026-12-12, LM_THEME_HUD_KEYS): this key wins at the load when it holds another usable value and is written by a theme save of a changed value (settings-theme.ts); kept for older versions"
+    },
+    {
+      "key": "legendmod_discord",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "login session: never exported or synced"
+    },
+    {
+      "key": "legendmod_discord_profile",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "login session: never exported or synced"
+    },
+    {
+      "key": "legendmod_discord_session",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "login session: never exported or synced"
+    },
+    {
+      "key": "lm-director",
+      "owner": "LMexpress/modules/director.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "KEY_CFG",
+        "saveCfg"
+      ],
+      "recovery": "lmBroken",
+      "note": "read / write wrappers of director.ts"
+    },
+    {
+      "key": "lm-director-bookmarks",
+      "owner": "LMexpress/modules/director.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "KEY_MARKS",
+        "parseBookmarks",
+        "listMerge",
+        "saveMarks",
+        "MAX_BOOKMARKS"
+      ],
+      "recovery": "lmBroken",
+      "note": "read / write wrappers of director.ts"
+    },
+    {
+      "key": "lm-director-watch",
+      "owner": "LMexpress/modules/director.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "KEY_WATCH",
+        "parseWatch",
+        "listMerge",
+        "saveWatch",
+        "MAX_WATCH"
+      ],
+      "recovery": "lmBroken",
+      "note": "watch list: exported with the settings (LM_EXPORT_KEYS, owner decision #212 2026-12-12; lmWatchFits at the import)"
+    },
+    {
+      "key": "lm-launch-url",
+      "owner": "LMexpress/modules/boot/boot-state.ts",
+      "domain": "boot",
+      "export": "no"
+    },
+    {
+      "key": "lm-loader-owner",
+      "owner": "LMexpress/modules/boot/version.ts",
+      "domain": "boot",
+      "export": "no"
+    },
+    {
+      "key": "lm-mobile-layouts",
+      "owner": "LMmobile/LMmobile-editor.ts",
+      "domain": "controls",
+      "export": "extras",
+      "contract": [
+        "load",
+        "save",
+        "cleanStore",
+        "LMexpress/engine/core/settings/map-settings.ts#lmTouchLayoutsFit",
+        "LMexpress/engine/core/settings/map-settings.ts#LM_TOUCH_MAX_NAMED"
+      ],
+      "recovery": "lmBroken",
+      "note": "touch controls layouts (cleanStore; a failed read blocks the save, #212)"
+    },
+    {
+      "key": "lm-mobile-prefs",
+      "owner": "LMmobile/LMmobile.ts",
+      "domain": "controls",
+      "export": "extras",
+      "contract": [
+        "PREF_KEY",
+        "readPrefs",
+        "savePrefs",
+        "PREF_DEFAULTS"
+      ],
+      "recovery": "lmBroken",
+      "note": "touch controls preferences (readPrefs: each value checked; a failed read blocks the save, #212)"
+    },
+    {
+      "key": "lm_lastSeenMaxGameplayId",
+      "owner": "LMexpress/modules/shop/skin-discovery.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lm_monitor_auth",
+      "owner": "monitor/history.html",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "monitor pages (own origin page, not the game)"
+    },
+    {
+      "key": "lm_monitor_key",
+      "owner": "monitor/history.html",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "monitor pages (own origin page, not the game)"
+    },
+    {
+      "key": "LM_OVERLORD_VAULT_FINAL",
+      "owner": "LMexpress/addons/LmAddonForDelta.user.ts",
+      "domain": "addon",
+      "export": "no",
+      "note": "userscript for Delta, its own page"
+    },
+    {
+      "key": "LM_Private_Server",
+      "owner": "LMexpress/addons/LmAddonForDelta.user.ts",
+      "domain": "addon",
+      "export": "no",
+      "note": "userscript for Delta, its own page"
+    },
+    {
+      "key": "lm_ref_time",
+      "owner": "LMexpress/modules/boot/inline/referral-compat.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired (#216): the ?ref= invitation was written by the game page and the homepage and never read; neither writes it, the game page removes it at start"
+    },
+    {
+      "key": "lm_referrer",
+      "owner": "LMexpress/modules/boot/inline/referral-compat.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired (#216): the ?ref= invitation was written by the game page and the homepage and never read; neither writes it, the game page removes it at start"
+    },
+    {
+      "key": "LM_Server_History",
+      "owner": "LMexpress/addons/LmAddonForDelta.user.ts",
+      "domain": "addon",
+      "export": "no",
+      "note": "userscript for Delta, its own page"
+    },
+    {
+      "key": "lm_session_id",
+      "owner": "LMexpress/modules/server/snez-relay.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "lmAnalyticsGames",
+      "owner": "LMexpress/modules/analytics.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "KEY_GAMES",
+        "loadGames",
+        "parseStore",
+        "MAX_GAMES"
+      ],
+      "recovery": "lmBroken",
+      "note": "match records: device-local"
+    },
+    {
+      "key": "lmAnalyticsGoals",
+      "owner": "LMexpress/modules/analytics.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "KEY_GOALS",
+        "loadGoals",
+        "saveGoals",
+        "MAX_CUSTOM"
+      ],
+      "recovery": "lmBroken"
+    },
+    {
+      "key": "lmAnalyticsTracks",
+      "owner": "LMexpress/modules/analytics.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "KEY_TRACKS",
+        "loadTracks",
+        "parseStore",
+        "MAX_TRACKS"
+      ],
+      "recovery": "lmBroken",
+      "note": "match records: device-local"
+    },
+    {
+      "key": "lmAutoDiscord",
+      "owner": "LMexpress/addons/LmAddonForDelta.user.ts",
+      "domain": "addon",
+      "export": "no",
+      "note": "userscript for Delta, its own page"
+    },
+    {
+      "key": "lmBadges",
+      "owner": "LMexpress/engine/core/stats/history-badges.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "_lmBdgRead"
+      ],
+      "recovery": "guard",
+      "note": "legacy profile badges, read only since #223 B6 (never written again): device-local"
+    },
+    {
+      "key": "lmBleedingModAudio",
+      "owner": "LMexpress/addons/BleedingMod.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "lmBrStartPlayers",
+      "owner": "LMexpress/engine/core/ui/gui-context-chat.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "lmChatSentHist",
+      "owner": "LMexpress/engine/core/app/app-chat-state.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmCineProjects",
+      "owner": "LMexpress/modules/replaystudio/replaystudio-cine.ts",
+      "domain": "content",
+      "export": "no",
+      "contract": [
+        "STORAGE_KEY",
+        "loadStoredMap",
+        "saveProject",
+        "MAX_PROJECT_BYTES"
+      ],
+      "recovery": "validate"
+    },
+    {
+      "key": "lmClaimRemind",
+      "owner": "LMexpress/modules/economy/rewards.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmCloudSyncCode",
+      "owner": "LMexpress/modules/settings/cloud-settings.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "cloud copy code: never exported or synced"
+    },
+    {
+      "key": "lmCommandCentre",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmCompanionPrivacy",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmCustomMacros",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmDebugLogout",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "removed on logout"
+    },
+    {
+      "key": "lmDiscordSharePass",
+      "owner": "LMexpress/addons/LmAddonForDelta.user.ts",
+      "domain": "addon",
+      "export": "no",
+      "note": "userscript for Delta, its own page"
+    },
+    {
+      "key": "lmDiscover",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmExpressCacheRecoveryPending",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no"
+    },
+    {
+      "key": "lmExpressEnabled",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no"
+    },
+    {
+      "key": "lmExpressLeft",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no"
+    },
+    {
+      "key": "lmFakeDetectorCache",
+      "owner": "LMexpress/modules/ui/hud-logs.ts",
+      "domain": "cache",
+      "export": "no",
+      "contract": [
+        "FAKE_LS_KEY",
+        "loadFakeLocal",
+        "saveFakeLocal"
+      ],
+      "recovery": "cache"
+    },
+    {
+      "key": "lmGamepad",
+      "owner": "LMexpress/engine/gamepad.ts",
+      "domain": "controls",
+      "export": "extras",
+      "contract": [
+        "STORE_KEY",
+        "load",
+        "save",
+        "cleanConfig",
+        "cleanMap",
+        "cleanAction"
+      ],
+      "recovery": "lmBroken",
+      "note": "gamepad button map {v:1,map} (cleanConfig; a failed read blocks the save, #212)"
+    },
+    {
+      "key": "LMgamepad",
+      "owner": "LMexpress/modules/boot/post-boot.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "legacy"
+    },
+    {
+      "key": "lmGamepadPending",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "lmHkMouseMoved",
+      "owner": "LMexpress/engine/core/input/hotkeys-setup.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmHudAdopt",
+      "owner": "LMexpress/engine/core/app/app-menu.ts",
+      "domain": "migration",
+      "export": "no",
+      "contract": [
+        "lmHudAdopt"
+      ],
+      "recovery": "meta",
+      "note": "theme adoption state"
+    },
+    {
+      "key": "lmHudLayouts",
+      "owner": "LMexpress/modules/hudeditor.ts",
+      "domain": "layout",
+      "export": "extras",
+      "contract": [
+        "KEY",
+        "load",
+        "save",
+        "cleanStore",
+        "MAX_LAYOUTS"
+      ],
+      "recovery": "lmBroken"
+    },
+    {
+      "key": "lmLab",
+      "owner": "LMexpress/modules/lab.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmLangAsked",
+      "owner": "LMexpress/modules/i18n/i18n-bridge.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmLastPrivateServer",
+      "owner": "LMexpress/engine/core/boot/runtime-globals.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "lmLastRoom",
+      "owner": "LMexpress/engine/core/rooms/private-rooms.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "lmLastSeenOgVer",
+      "owner": "LMexpress/modules/boot/dom-setup.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmLegacyCheck",
+      "owner": "LMexpress/modules/boot/premium.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmMatchHistory",
+      "owner": "LMexpress/engine/core/stats/history-badges.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "_lmMatchHistory"
+      ],
+      "recovery": "lmBroken",
+      "note": "player records: device-local"
+    },
+    {
+      "key": "lmMbAccounts",
+      "owner": "LMexpress/engine/spect/mb-login.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "Multibox logins: never exported or synced"
+    },
+    {
+      "key": "lmMbProfileSlots",
+      "owner": "LMexpress/engine/core/settings/map-settings.ts",
+      "domain": "profiles",
+      "export": "extras",
+      "contract": [
+        "lmMbSlotsPack",
+        "LMexpress/engine/core/app/app-profiles.ts#_lmCommitProfileSelection"
+      ],
+      "recovery": "transaction",
+      "note": "lmMbSlotsPack: profile numbers of P1..P6 only"
+    },
+    {
+      "key": "lmMonTagHashes",
+      "owner": "monitor/history.html",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "monitor pages (own origin page, not the game)"
+    },
+    {
+      "key": "lmNetHistory",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired performance keys, only removed"
+    },
+    {
+      "key": "lmNewBadgesSeen",
+      "owner": "LMexpress/engine/core/app/app-menu-build.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmNotificationPrefs",
+      "owner": "LMexpress/modules/notifications.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "PREFS_KEY",
+        "parsePrefs",
+        "saveNow"
+      ],
+      "recovery": "lmBroken",
+      "note": "only 'muted' is exported; read mark and filter stay on the device"
+    },
+    {
+      "key": "lmNotifications",
+      "owner": "LMexpress/modules/notifications.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "STORE_KEY",
+        "parseStore",
+        "saveNow",
+        "MAX_ITEMS",
+        "MAX_BYTES"
+      ],
+      "recovery": "lmBroken"
+    },
+    {
+      "key": "lmPerfBackup",
+      "owner": "LMexpress/engine/core/settings/map-settings.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmPerfDiagPos",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired performance keys, only removed"
+    },
+    {
+      "key": "lmPersonalBests",
+      "owner": "LMexpress/engine/core/stats/history-badges.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "_lmPersonalBests"
+      ],
+      "recovery": "lmBroken",
+      "note": "player records: device-local"
+    },
+    {
+      "key": "lmPluginApproved",
+      "owner": "LMexpress/modules/plugins.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "plugin approvals: never exported or synced"
+    },
+    {
+      "key": "lmPracticeCfg",
+      "owner": "LMexpress/modules/practice.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "KEY_CFG",
+        "loadCfg",
+        "saveCfg",
+        "sanitizeConfig"
+      ],
+      "recovery": "lmBroken",
+      "note": "sanitizeConfig; a failed read blocks the save (#212)"
+    },
+    {
+      "key": "lmPracticeStore",
+      "owner": "LMexpress/modules/practice.ts",
+      "domain": "history",
+      "export": "extras",
+      "contract": [
+        "KEY_STORE",
+        "loadStore",
+        "saveStore",
+        "validateStore",
+        "LMexpress/engine/core/settings/map-settings.ts#lmPracticeBestsFit"
+      ],
+      "recovery": "lmBroken",
+      "note": "Practice bests: user records; their bests (v, best) exported with the settings (LM_EXPORT_KEYS only v/best, owner decision #212 2026-12-12; lmPracticeBestsFit at the import), the run history stays on the device (validateStore; a failed read blocks the save, #212)"
+    },
+    {
+      "key": "lmPresetUndo",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "recovery",
+      "export": "extras",
+      "contract": [
+        "lmPresetUndo"
+      ],
+      "recovery": "validate",
+      "note": "clear: true (an import without it clears it)"
+    },
+    {
+      "key": "lmQuickBeforeBR",
+      "owner": "LMexpress/engine/core/app/app-menu-panels.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "lmRadialMenu",
+      "owner": "LMexpress/modules/smalltools.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "RADIAL_KEY",
+        "radialItems",
+        "cleanRadial"
+      ],
+      "recovery": "lmBroken"
+    },
+    {
+      "key": "lmRecentParties",
+      "owner": "LMexpress/engine/core/app/app-ui-bindings.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmRecentServers",
+      "owner": "LMexpress/engine/core/app/app-ui-bindings.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmRenderer",
+      "owner": "LMexpress/engine/core/settings/render-backend-pref.ts",
+      "domain": "migration",
+      "export": "no",
+      "status": "legacy",
+      "contract": [
+        "lmRenderBackendPref"
+      ],
+      "recovery": "legacy",
+      "note": "read once into renderBackend (lmRenderBackendPref)"
+    },
+    {
+      "key": "lmReplayStudio",
+      "owner": "LMexpress/modules/replaystudio.ts",
+      "domain": "content",
+      "export": "no",
+      "contract": [
+        "lmReplayStudio"
+      ],
+      "recovery": "validate"
+    },
+    {
+      "key": "lmReplayStudioPos",
+      "owner": "LMexpress/modules/replaystudio/replaystudio-ui.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmRoomOwnerKeys",
+      "owner": "LMexpress/engine/core/rooms/private-rooms.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "room owner keys: never exported or synced"
+    },
+    {
+      "key": "LMscore",
+      "owner": "LMexpress/engine/core/agar-config/agar-auth.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "removed on logout"
+    },
+    {
+      "key": "lmServerBrowser",
+      "owner": "LMexpress/engine/core/ui/server-browser.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmServerHistory",
+      "owner": "LMexpress/engine/core/rooms/private-rooms.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "lmSessionStats",
+      "owner": "LMexpress/engine/core/stats/history-badges.ts",
+      "domain": "history",
+      "export": "no",
+      "contract": [
+        "_lmSessionStats"
+      ],
+      "recovery": "guard",
+      "note": "player records: device-local"
+    },
+    {
+      "key": "lmSettingsBackups",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "lmSettingsHistory",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "recovery",
+      "export": "no",
+      "contract": [
+        "HISTORY_KEY",
+        "readHistory",
+        "writeHistory",
+        "HISTORY_MAX"
+      ],
+      "recovery": "validate",
+      "note": "bounded settings history"
+    },
+    {
+      "key": "lmSettingsProfiles",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "lmSettingsProfilesLast",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "lmSettingsProfilesRules",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "lmSettingsProfilesUndo",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "lmSkinCheckerSaved",
+      "owner": "skins/skinchecker-page.ts",
+      "domain": "content",
+      "export": "no",
+      "contract": [
+        "KEY",
+        "loadList",
+        "storeList"
+      ],
+      "recovery": "validate",
+      "note": "Skin Studio page"
+    },
+    {
+      "key": "lmSkinCollections",
+      "owner": "LMexpress/engine/core/app/app-profiles.ts",
+      "domain": "migration",
+      "export": "extras",
+      "status": "legacy",
+      "contract": [
+        "lmMergeSkinCollections",
+        "_lmSkinCollectionsToProfiles"
+      ],
+      "recovery": "legacy",
+      "note": "importOnly: folded into the profiles (lmMergeSkinCollections), then removed"
+    },
+    {
+      "key": "lmSkinStudioStylesV1",
+      "owner": "skins/skinchecker-page.ts",
+      "domain": "content",
+      "export": "no",
+      "contract": [
+        "STYLE_KEY",
+        "readStyles",
+        "writeStyles"
+      ],
+      "recovery": "validate",
+      "note": "Skin Studio page"
+    },
+    {
+      "key": "lmSkipStatsByAutoResp",
+      "owner": "LMexpress/engine/core/app/app-respawn.ts",
+      "domain": "session",
+      "export": "no"
+    },
+    {
+      "key": "lmSmallTools",
+      "owner": "LMexpress/modules/smalltools.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "SHOT_KEY",
+        "shotOpts",
+        "saveShotOpts",
+        "cleanShotOpts"
+      ],
+      "recovery": "lmBroken"
+    },
+    {
+      "key": "lmThemeWorkshop",
+      "owner": "LMexpress/modules/themeworkshop.ts",
+      "domain": "collection",
+      "export": "extras",
+      "contract": [
+        "KEY_STORE",
+        "loadStore",
+        "saveStore",
+        "cleanStore",
+        "fitStore",
+        "MAX_THEMES",
+        "MAX_STORE_CHARS"
+      ],
+      "recovery": "lmBroken",
+      "note": "saved themes (cleanStore, fitStore; a failed read blocks the save, #212)"
+    },
+    {
+      "key": "lmUpdateNoticeShown",
+      "owner": "LMexpress/modules/boot/version.ts",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "lmVoiceDirectConsent",
+      "owner": "LMexpress/modules/voice/voice-room.ts",
+      "domain": "device",
+      "export": "no",
+      "note": "consent and microphone lease: device and session only"
+    },
+    {
+      "key": "lmVoiceMicLease",
+      "owner": "LMexpress/modules/voice/voice-room.ts",
+      "domain": "device",
+      "export": "no",
+      "note": "consent and microphone lease: device and session only"
+    },
+    {
+      "key": "lmVoiceTurnCfg",
+      "owner": "LMexpress/modules/voice/voice-room.ts",
+      "domain": "sensitive",
+      "export": "no",
+      "sensitive": true,
+      "note": "TURN credentials: never exported or synced"
+    },
+    {
+      "key": "lmx-boot",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-boot-resources",
+      "owner": "LMexpress/modules/boot/inline/boot-screen.ts",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-boot-retry",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-failed-release",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-late-noreload",
+      "owner": "LMexpress/LMexpress.user.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-legacy-sw-reloaded",
+      "owner": "LMexpress/modules/boot/inline/retire-old-service-worker.ts",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-recover",
+      "owner": "LMexpress/LMexpress.user.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmx-vanilla",
+      "owner": "LMexpress/extension/content.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmxUserCacheRecoveryPending",
+      "owner": "LMexpress/LMexpress.user.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "lmxUserCacheReload",
+      "owner": "LMexpress/LMexpress.user.js",
+      "domain": "boot",
+      "export": "no",
+      "note": "loader recovery state (sessionStorage / localStorage of the loaders)"
+    },
+    {
+      "key": "localStoredBotsAmount",
+      "owner": "LMexpress/bots/agario-bots2/free-agario-bots.vanilla.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "localStoredBotsName",
+      "owner": "LMexpress/bots/agario-bots2/free-agario-bots.vanilla.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "localstoredBotsRemoteIP",
+      "owner": "LMexpress/bots/agario-bots2/free-agario-bots.vanilla.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "location",
+      "owner": "LMexpress/engine/core/app/app-menu-panels.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "loginType",
+      "owner": "LMexpress/addons/LMTiny.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "MAINBTBtn",
+      "owner": "LMexpress/engine/core/settings/settings-theme.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "minimapbckimg",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "theme",
+      "export": "legend",
+      "contract": [
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudFold",
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudKeep",
+        "LMexpress/engine/core/settings/theme-presets.ts#LM_THEME_HUD_KEYS"
+      ],
+      "recovery": "alias",
+      "note": "HUD pictures and titles: also the theme value hudMinimapImage of ogarioThemeSettings (#212 owner decision 2026-12-12, LM_THEME_HUD_KEYS): this key wins at the load when it holds another usable value and is written by a theme save of a changed value (settings-theme.ts); kept for older versions"
+    },
+    {
+      "key": "nebula-hotkeys",
+      "owner": "LMexpress/bots/agario-bots2/free-agario-bots.vanilla.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "nebula-settings",
+      "owner": "LMexpress/bots/agario-bots2/free-agario-bots.vanilla.user.ts",
+      "domain": "addon",
+      "export": "no"
+    },
+    {
+      "key": "ogarioClientVersionString",
+      "owner": "LMexpress/engine/master/master-client.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "ogarioCommands",
+      "owner": "LMexpress/engine/core/input/hotkeys-setup.ts",
+      "domain": "controls",
+      "export": "main",
+      "sync": true,
+      "contract": [
+        "loadHotkeys",
+        "saveCommands"
+      ],
+      "recovery": "lmBroken",
+      "note": "custom chat commands"
+    },
+    {
+      "key": "ogarioHotkeys",
+      "owner": "LMexpress/engine/core/input/hotkeys-setup.ts",
+      "domain": "controls",
+      "export": "main",
+      "sync": true,
+      "contract": [
+        "loadHotkeys",
+        "_lmCommitBindings",
+        "resetHotkeys"
+      ],
+      "recovery": "lmBroken",
+      "note": "coupled with ogarioHotkeysKnown (written together, rolled back together)"
+    },
+    {
+      "key": "ogarioHotkeysKnown",
+      "owner": "LMexpress/engine/core/input/hotkeys-setup.ts",
+      "domain": "controls",
+      "export": "main",
+      "sync": true,
+      "contract": [
+        "loadHotkeys",
+        "addMissingDefaultHotkeys",
+        "_lmCommitBindings"
+      ],
+      "recovery": "lmBroken",
+      "note": "the commands the bindings were saved with (#146 LM-ORG-04)"
+    },
+    {
+      "key": "ogarioPlayerProfiles",
+      "owner": "LMexpress/engine/core/app/app-profiles.ts",
+      "domain": "profiles",
+      "export": "main",
+      "sync": true,
+      "contract": [
+        "loadProfiles",
+        "_lmFitProfiles",
+        "_lmCommitProfilePartition"
+      ],
+      "recovery": "transaction",
+      "note": "coupled with ogarioSettings.profileCount"
+    },
+    {
+      "key": "ogarioPlayerProfilesExtra",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "profiles",
+      "export": "main",
+      "contract": [
+        "saveSettings",
+        "LMexpress/engine/core/app/app-profiles.ts#_lmCommitProfilePartition"
+      ],
+      "recovery": "transaction",
+      "note": "profiles beyond the visible count; removed when an import brings ogarioPlayerProfiles"
+    },
+    {
+      "key": "ogarioProtocolVersion",
+      "owner": "LMexpress/engine/core/world/cell-model.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "ogarioSelectedOldProfile",
+      "owner": "LMexpress/engine/core/app/app-profiles.ts",
+      "domain": "profiles",
+      "export": "main",
+      "contract": [
+        "loadProfiles",
+        "_lmCommitProfileSelection"
+      ],
+      "recovery": "transaction",
+      "note": "P1 / P2 profile numbers older versions read; P1..P6 in lmMbProfileSlots"
+    },
+    {
+      "key": "ogarioSelectedProfile",
+      "owner": "LMexpress/engine/core/app/app-profiles.ts",
+      "domain": "profiles",
+      "export": "main",
+      "contract": [
+        "loadProfiles",
+        "_lmCommitProfileSelection"
+      ],
+      "recovery": "transaction",
+      "note": "P1 / P2 profile numbers older versions read; P1..P6 in lmMbProfileSlots"
+    },
+    {
+      "key": "ogarioSettings",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "gameplay",
+      "export": "main",
+      "sync": true,
+      "contract": [
+        "loadSettings",
+        "saveSettings",
+        "LMexpress/engine/core/settings/map-settings.ts#LM_SETTINGS_SCHEMA",
+        "LMexpress/engine/core/settings/map-settings.ts#LM_SETTINGS_DEFAULTS",
+        "LMexpress/engine/core/settings/map-settings.ts#lmSettingValue",
+        "LMexpress/engine/core/settings/map-settings.ts#lmBagText"
+      ],
+      "recovery": "lmBroken",
+      "note": "LM_SETTINGS_SCHEMA (map-settings.ts) through lmSettingSet / application.saveSettings; settingsAutoSync is the sync switch"
+    },
+    {
+      "key": "ogarioThemeSettings",
+      "owner": "LMexpress/engine/core/settings/settings-theme.ts",
+      "domain": "theme",
+      "export": "main",
+      "sync": true,
+      "contract": [
+        "loadThemeSettings",
+        "saveThemeSettings",
+        "LM_THEME_SCHEMA",
+        "LMexpress/engine/core/settings/map-settings.ts#lmBagText"
+      ],
+      "recovery": "lmBroken",
+      "note": "LM_THEME_SCHEMA (theme-presets.ts)"
+    },
+    {
+      "key": "ogarioXProtoVersion",
+      "owner": "LMexpress/engine/master/master-client.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "prefix",
+      "owner": "LMexpress/modules/voice/voice-chat.ts",
+      "domain": "feature",
+      "export": "extras",
+      "contract": [
+        "fitPrefix",
+        "fnConfigSave"
+      ],
+      "recovery": "scalar",
+      "note": "voice chat prefix and speech language"
+    },
+    {
+      "key": "PremiumLimitedDateStart",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "presentationLoaded",
+      "owner": "index.html",
+      "domain": "device",
+      "export": "no"
+    },
+    {
+      "key": "previousnickname",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "proLicenceUID",
+      "owner": "LMexpress/modules/boot/init.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "licence / ban state: never exported or synced"
+    },
+    {
+      "key": "ProLicenceUsersreason",
+      "owner": "LMexpress/shop/shop.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true,
+      "note": "licence / ban state: never exported or synced"
+    },
+    {
+      "key": "s/s",
+      "owner": "LMexpress/modules/boot/inline/storage-reset.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "historical keys removed at start"
+    },
+    {
+      "key": "scale_setting",
+      "owner": "LMexpress/engine/core/app/app-menu-panels.ts",
+      "domain": "general",
+      "export": "no",
+      "sync": true,
+      "note": "menu scale; synced across sites, not in the export"
+    },
+    {
+      "key": "SHOSHOBtn",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "migration",
+      "export": "legend",
+      "status": "legacy",
+      "contract": [
+        "lmFoldShortcutsRow"
+      ],
+      "recovery": "legacy",
+      "note": "folded once into showShortcuts (lmFoldShortcutsRow, #203); still exported for older versions"
+    },
+    {
+      "key": "showPlayer",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "showTK",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "storeObjectInfo",
+      "owner": "LMexpress/engine/master/master-oauth.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "teambimg",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "theme",
+      "export": "legend",
+      "contract": [
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudFold",
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudKeep",
+        "LMexpress/engine/core/settings/theme-presets.ts#LM_THEME_HUD_KEYS"
+      ],
+      "recovery": "alias",
+      "note": "HUD pictures and titles: also the theme value hudTeamboardImage of ogarioThemeSettings (#212 owner decision 2026-12-12, LM_THEME_HUD_KEYS): this key wins at the load when it holds another usable value and is written by a theme save of a changed value (settings-theme.ts); kept for older versions"
+    },
+    {
+      "key": "teambtext",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "theme",
+      "export": "legend",
+      "contract": [
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudFold",
+        "LMexpress/engine/core/settings/settings-theme.ts#_lmHudKeep",
+        "LMexpress/engine/core/settings/theme-presets.ts#LM_THEME_HUD_KEYS"
+      ],
+      "recovery": "alias",
+      "note": "HUD pictures and titles: also the theme value hudTeamboardTitle of ogarioThemeSettings (#212 owner decision 2026-12-12, LM_THEME_HUD_KEYS): this key wins at the load when it holds another usable value and is written by a theme save of a changed value (settings-theme.ts); kept for older versions"
+    },
+    {
+      "key": "TIMEcalBtn",
+      "owner": "LMexpress/engine/core/app/app-settings-storage.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired: read once (a fold) or only removed"
+    },
+    {
+      "key": "timesopened",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "domain": "general",
+      "export": "legend",
+      "note": "legendSettings (SIMPLE_KEYS / MAPPED_KEYS)"
+    },
+    {
+      "key": "totalPlayerMass",
+      "owner": "LMexpress/engine/core/agar-config/agar-actions.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "totalPlayerMassBigFFA",
+      "owner": "LMexpress/engine/core/loader/feature-loaders.ts",
+      "domain": "retired",
+      "export": "no",
+      "status": "cleanup",
+      "note": "retired, only removed"
+    },
+    {
+      "key": "url",
+      "owner": "LMexpress/modules/boot/boot-state.ts",
+      "domain": "session",
+      "export": "no",
+      "note": "launch address"
+    },
+    {
+      "key": "userData",
+      "owner": "LMexpress/engine/master/master-client.ts",
+      "domain": "protocol",
+      "export": "no",
+      "note": "Agar.io client / master configuration caches (vanilla compatible names)"
+    },
+    {
+      "key": "userfirstname",
+      "owner": "LMexpress/engine/core/account/user-info.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true
+    },
+    {
+      "key": "userid",
+      "owner": "LMexpress/modules/boot/dom-setup.ts",
+      "domain": "account",
+      "export": "no"
+    },
+    {
+      "key": "userlastname",
+      "owner": "LMexpress/engine/core/account/user-info.ts",
+      "domain": "account",
+      "export": "no",
+      "sensitive": true
+    }
+  ],
+  "families": [
+    {
+      "pattern": "^note[1-7]$",
+      "domain": "content",
+      "export": "legend",
+      "owner": "LMexpress/modules/boot/dom-setup.ts",
+      "note": "notes 1-7",
+      "sample": "note"
+    },
+    {
+      "pattern": "^(pic|yt)[1-6](urlimg|dataimg)$",
+      "domain": "content",
+      "export": "legend",
+      "owner": "LMexpress/modules/chat/chat-media.ts",
+      "note": "chat media shortcuts",
+      "sample": "urlimg"
+    },
+    {
+      "pattern": "^(Userscript|UserscriptEnabled|Userscripttexture|Userscripttext1)[1-5]$",
+      "domain": "content",
+      "export": "legend",
+      "owner": "LMexpress/modules/plugins.ts",
+      "note": "user scripts 1-5: imported scripts stay off until approved",
+      "sample": "UserscriptEnabled"
+    },
+    {
+      "pattern": "\\.lmBroken$",
+      "domain": "recovery",
+      "export": "no",
+      "sync": false,
+      "sensitive": false,
+      "owner": "LMexpress/modules/utils/_namespace.ts",
+      "note": "#212 lmUtil.lsKeepBroken: one raw copy {t, n, raw} of a stored value its owner could not parse or check, kept before the owner replaces it; raw at most 65536 characters, only the latest per key, never exported or synced, restored by hand. Owners: readLocalStorageJSON (ogarioSettings, ogarioThemeSettings, ogarioHotkeys, ogarioHotkeysKnown, ogarioCommands), the settings, theme, hotkeys and commands loads, gamepad, Practice configuration and bests, Theme Workshop, Director, analytics, small tools and radial menu, touch preferences and layouts, HUD layouts, notifications, personal bests, match history and badges",
+      "sample": ".lmBroken"
+    },
+    {
+      "pattern": "^lmPluginSettings\\.",
+      "domain": "feature",
+      "export": "no",
+      "owner": "LMexpress/modules/plugins.ts",
+      "note": "per plugin settings",
+      "sample": "lmPluginSettings."
+    }
+  ],
+  "dynamicAccess": {
+    "LMexpress/LMexpress.user.js": "the loader's own helpers over 'lmx-' + name keys (listed above)",
+    "LMexpress/extension/content.js": "the extension loader's helpers over its 'lmx-' / lmExpress keys",
+    "LMexpress/addons/LMTiny.user.ts": "userscript helper over its own keys",
+    "LMexpress/addons/LmAddonForDelta.user.ts": "discwebhook1-2 by index",
+    "LMexpress/addons/expanding-land.user.ts": "userscript helper over its own keys",
+    "LMexpress/utils/DiscordSIP.user.ts": "userscript helper",
+    "LMexpress/engine/core/agar-config/agar-auth.ts": "logout removes the cached account keys by name",
+    "LMexpress/engine/core/agar-config/agar-identity.ts": "identity cache helper",
+    "LMexpress/engine/core/app/app-menu.ts": "import transaction (_impSet / _impRemove) over the export sections and LM_EXPORT_KEYS",
+    "LMexpress/engine/core/app/app-profiles.ts": "profile keys of the profile transaction",
+    "LMexpress/engine/core/app/app-settings-storage.ts": "application.saveSettings(option, name) and the retired-key removals",
+    "LMexpress/engine/core/input/hotkeys-setup.ts": "coupled hotkey keys of the binding transaction",
+    "LMexpress/engine/core/loader/feature-loaders.ts": "retired-key removals (listed above)",
+    "LMexpress/engine/core/settings/map-settings.ts": "LM_EXPORT_KEYS entries (lmExportExtras / import)",
+    "LMexpress/engine/core/stats/history-badges.ts": "its KEYS list (lmPersonalBests, lmMatchHistory, lmBadges, lmSessionStats)",
+    "LMexpress/engine/master/master-oauth.ts": "OAuth helper over its own keys",
+    "LMexpress/modules/admin/ban-system.ts": "ban list cleanup by variable",
+    "LMexpress/modules/analytics.ts": "its key constants (lmAnalytics*)",
+    "LMexpress/modules/boot/boot-state.ts": "launch state helper (url, lm-launch-url)",
+    "LMexpress/modules/boot/dom-setup.ts": "notes 1-7 by element id, HUD pictures by field map",
+    "LMexpress/modules/boot/init.ts": "field map of legacy inputs, discwebhook1-2",
+    "LMexpress/modules/chat/chat-emphasis.ts": "discwebhook1-2 by field",
+    "LMexpress/modules/chat/chat-media.ts": "pic / yt families",
+    "LMexpress/modules/director.ts": "its read / write over KEY_CFG, KEY_MARKS, KEY_WATCH (lm-director*), failed reads guarded (#212)",
+    "LMexpress/modules/notifications.ts": "its two keys by variable",
+    "LMexpress/modules/plugins.ts": "Userscript families and lmPluginSettings.<id>",
+    "LMexpress/modules/settings/cloud-settings.ts": "export keys by list",
+    "LMexpress/modules/settings/settings-io.ts": "legendSettings registry, import transaction and sync allowlist",
+    "LMexpress/modules/settings/settings-sync-frame.ts": "its SYNC_KEYS allowlist",
+    "LMexpress/modules/theme/hud-bg.ts": "HUD picture and title keys (minimapbckimg, leadbimg, teambimg, canvasbimg, leadbtext, teambtext) by field",
+    "LMexpress/engine/core/settings/settings-theme.ts": "the own keys of the HUD pictures and titles (LM_THEME_HUD_KEYS of theme-presets.ts, #212)",
+    "LMexpress/modules/themeworkshop.ts": "readText / writeText helpers (lmThemeWorkshop, ogarioThemeSettings, hudLayout)",
+    "LMexpress/modules/userscripts/userscripts.ts": "Userscript families",
+    "LMexpress/modules/utils/_namespace.ts": "the shared helpers lsGet / lsSet / lsRead / lsWritable / lsKeepBroken (its <key>.lmBroken copy)",
+    "Lc/Lc.html": "standalone page helper",
+    "skinrotator.html": "standalone page helper (site.skinrotator.*)",
+    "skins/skinrotator-page.ts": "standalone page helper (site.skinrotator.*)",
+    "LMexpress/modules/smalltools.ts": "lsGet / lsSet wrappers over lmRadialMenu and lmSmallTools (listed), with the #212 read mark"
+  },
+  "resets": [
+    {
+      "action": "Settings tab: Restore (application.restoreSettings)",
+      "owner": "LMexpress/engine/core/app/app-menu.ts",
+      "call": "_lmResetStoredSettings",
+      "removes": [
+        "ogarioSettings",
+        "lmPresetUndo",
+        "dyinglight1load",
+        "lm-mobile-prefs"
+      ],
+      "keeps": "theme, hotkeys, commands, profiles, Multibox slots, touch layouts (lm-mobile-layouts), gamepad map, feature data, histories",
+      "note": "lm-mobile-prefs are the Settings > Mobile / Touch rows of the same tab (#198); with sync on the reset is stamped newest (syncNoteReset); all-or-nothing with rollback"
+    },
+    {
+      "action": "Theme tab: Restore (Settings.restoreThemeSettings)",
+      "owner": "LMexpress/engine/core/settings/settings-theme.ts",
+      "call": "_lmResetStoredSettings",
+      "removes": [
+        "ogarioThemeSettings",
+        "MAINBTBtn"
+      ],
+      "keeps": "HUD pictures and titles (legend keys), HUD layouts, Theme Workshop collection, gameplay settings",
+      "note": "MAINBTBtn is a retired record of the same tab"
+    },
+    {
+      "action": "Hotkeys tab: Restore (resetHotkeys)",
+      "owner": "LMexpress/engine/core/input/hotkeys-setup.ts",
+      "rewrites": [
+        "ogarioHotkeys",
+        "lmGamepad"
+      ],
+      "keeps": "custom command texts (ogarioCommands, written unchanged), ogarioHotkeysKnown, every other domain",
+      "note": "every input binding lives in the Hotkeys window: keyboard defaults and the default gamepad map"
+    },
+    {
+      "action": "Replays > Match history: Clear",
+      "owner": "LMexpress/engine/core/stats/history-badges.ts",
+      "removes": [
+        "lmMatchHistory"
+      ],
+      "keeps": "lmAnalyticsGames / lmAnalyticsTracks (full stats), lmPersonalBests, the account's server history"
+    },
+    {
+      "action": "Notifications: Clear all (clearAll)",
+      "owner": "LMexpress/modules/notifications.ts",
+      "rewrites": [
+        "lmNotifications",
+        "lmNotificationPrefs"
+      ],
+      "keeps": "muted categories and filters",
+      "note": "a clear mark (clearedId) and the read mark, merged with the other tabs' items"
+    },
+    {
+      "action": "Settings History: Clear (clearHistory)",
+      "owner": "LMexpress/modules/settings/settings-io.ts",
+      "removes": [
+        "lmSettingsHistory"
+      ],
+      "keeps": "the settings themselves"
+    },
+    {
+      "action": "Lab: Reset",
+      "owner": "LMexpress/modules/lab.ts",
+      "removes": [
+        "lmLab"
+      ],
+      "keeps": "everything else"
+    },
+    {
+      "action": "Fake detector: Clear history (clearFakeHistory)",
+      "owner": "LMexpress/modules/ui/hud-logs.ts",
+      "rewrites": [
+        "idb:lm_fake_detector",
+        "lmFakeDetectorCache"
+      ],
+      "keeps": "everything else",
+      "note": "a derived cache"
+    },
+    {
+      "action": "Skin Rotator page (skinrotator.html) on open",
+      "owner": "skins/skinrotator-page.ts",
+      "removes": [],
+      "keeps": "every cookie and stored key",
+      "note": "it expired every cookie of the site on open until #212"
+    }
+  ],
+  "writers": [
+    {
+      "key": "ogarioSettings",
+      "writers": [
+        {
+          "file": "LMexpress/engine/core/app/app-settings-storage.ts",
+          "how": "saveSettings: the whole user view (debounced 400 ms, flushed at pagehide); refused while the stored record was unreadable (_lmSettingsReadBlocked)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-profiles.ts",
+          "how": "profile count: profileNumber over the stored record (read in the same transaction), the other stored values kept until the next saveSettings, which writes the same profileNumber"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import transaction (backup, peer-change check, rollback) then reload; Restore removes it"
+        },
+        {
+          "file": "LMexpress/modules/settings/settings-io.ts",
+          "how": "Settings History restore and the cross-site sync pull: written, then loadSettings / saveSettings rebuild the view from it (a pending save reads the view when it runs, not a copy)"
+        },
+        {
+          "file": "LMexpress/modules/settings/settings-sync-frame.ts",
+          "how": "the hub frame: a push of another site, only while this site's own sync is on, coupled with the profiles"
+        }
+      ],
+      "verdict": "no lost update inside one page: every writer either writes the whole current view or changes a field the view already holds. Two tabs of one site: saveSettings writes the whole view only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and puts only the keys this tab changed since then over it (map-settings.ts lmBagText), so the last tab to change a key wins that key and keeps the other tab's (#212). ogarioThemeSettings (saveThemeSettings) and ogarioHotkeys (_lmCommitBindings, per command) save the same way. Keys this version does not know (a newer version's or an older one's) stay in the stored object, also on a save that writes the whole object, unless this tab's load retired them (#212 review); an explicit replacement (Reset, a preset, Undo, an import) is this tab's even where it equals what the tab had (lmBagTouch). The baseline is the exact text the load read (no second read), and a merged save's Settings History step counts from the stored copy it went over (lmBagHistory)."
+    },
+    {
+      "key": "ogarioCommands",
+      "writers": [
+        {
+          "file": "LMexpress/engine/core/input/hotkeys-setup.ts",
+          "how": "saveCommands: the chat commands as one object, with every hotkey save; refused while the stored commands were unreadable (_lmCommandsReadBlocked)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import transaction (backup, rollback), then _lmImportCommandsLive reads them into the running commands"
+        },
+        {
+          "file": "LMexpress/modules/settings/settings-io.ts",
+          "how": "Settings History restore and the cross-site sync pull: written, then _lmImportCommandsLive reads them"
+        },
+        {
+          "file": "LMexpress/modules/settings/settings-sync-frame.ts",
+          "how": "the hub frame: a push of another site, only while this site's own sync is on"
+        }
+      ],
+      "verdict": "no lost update inside one page: the other writers write the store and the running commands are read from it again. Two tabs of one site: saveCommands writes the whole object only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and puts only the commands this tab changed since then over it (map-settings.ts lmBagText, #212). A refused read or write writes nothing and notes nothing. Unknown keys and the baseline as ogarioSettings (#212 review). A hotkeys commit that fails puts a store back only while it still holds the text this commit wrote, so a newer write of another tab stays."
+    },
+    {
+      "key": "lmGamepad",
+      "writers": [
+        {
+          "file": "LMexpress/engine/gamepad.ts",
+          "how": "save: { v, map } with every button change, the Hotkeys window's commit and restore, the Gamepad window's Restore; nothing replaces a map whose read failed (lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras), then a reload"
+        }
+      ],
+      "verdict": "Two tabs of one site: save writes the whole object only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and puts only the buttons this tab changed since then over the stored map (lmBagText with gamepad.ts mergeMap, #212); a stored map that is gone or damaged gets this tab's whole map, as before. A command both tabs put on different buttons stays on both (both run it). The gamepad Restore and the Hotkeys window's reset are explicit: their whole map is this tab's (lmBagTouch, #212 review)."
+    },
+    {
+      "key": "lm-mobile-prefs",
+      "writers": [
+        {
+          "file": "LMmobile/LMmobile.ts",
+          "how": "savePrefs: the whole preferences object with each control change; nothing replaces preferences whose read failed (lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras), then MH.reloadPrefs; the Settings reset removes it"
+        }
+      ],
+      "verdict": "Two tabs of one site: savePrefs writes the whole object only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and puts only the preferences this tab changed since then over it (map-settings.ts lmBagText, #212). Unknown keys stay as for ogarioSettings (#212 review)."
+    },
+    {
+      "key": "lmPracticeCfg",
+      "writers": [
+        {
+          "file": "LMexpress/modules/practice.ts",
+          "how": "saveCfg: the configuration without the player's name and colour, with each change in the window and each start; nothing replaces a configuration whose read failed (lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras), then PR.reloadCfg"
+        }
+      ],
+      "verdict": "Two tabs of one site: saveCfg writes the whole object only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and puts only the fields this tab changed since then over it (map-settings.ts lmBagText, #212). A refused read or write writes nothing and notes nothing. Unknown keys stay as for ogarioSettings; the player's name and colour (not saved here) are retired at the load (#212 review)."
+    },
+    {
+      "key": "lmSmallTools",
+      "writers": [
+        {
+          "file": "LMexpress/modules/smalltools.ts",
+          "how": "setShotOpt / saveShotOpts: the screenshot option changed in its window, put over the options stored now (read again); nothing replaces options whose read failed (the read mark, lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras)"
+        }
+      ],
+      "verdict": "Two tabs of one site: each change reads the stored options again and changes only its own option (setShotOpt, #212), so another tab's change of the other option stays and the tab that changes an option last wins it; one tab writes the same bytes as before."
+    },
+    {
+      "key": "lmHudLayouts",
+      "writers": [
+        {
+          "file": "LMexpress/modules/hudeditor.ts",
+          "how": "save: the whole store { v, active, list, prefs } as this tab holds it (load() keeps it for the session), with each layout saved, applied or deleted, each pref change, and an old position adopted or a box placed by its own handle; nothing is written after a failed read (storeReadBlocked)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras), then HE._internal.reset() and the active layout applied again"
+        }
+      ],
+      "verdict": "Two tabs of one site: save writes the whole store only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and merges per layout (lmBagText with hudeditor.ts mergeStore and map-settings.ts lmBagMergeRows, #212): a layout this tab changed, added or deleted since then is its own, every other layout is the stored one (one this tab has unchanged and the store lacks was deleted in another tab and stays deleted), the active name and each pref by the same rule; a layout saved or chosen by an explicit action of that save is this tab's even when it equals what this tab had (a Save of the old content after another tab changed it); an active name whose layout is gone after the merge falls back to none, as a read does. A layout this tab deleted stays deleted when an older version's whole save brings it back unchanged (a tombstone in memory for the session, never stored); one changed or made again elsewhere since stays. A gone or damaged store gets this tab's whole store, as before. A refused read or write writes nothing and notes nothing. The tab keeps showing its own layouts until it reads the store again."
+    },
+    {
+      "key": "lm-mobile-layouts",
+      "writers": [
+        {
+          "file": "LMmobile/LMmobile-editor.ts",
+          "how": "save: the whole store { v, current, named, active, snap, barBottom } with each Save of the editor, named layout saved or deleted (deleteNamed), Snap and the bar position; nothing replaces layouts whose read failed (lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMmobile/LMmobile.ts",
+          "how": "the share code's import (Settings > Mobile / Touch, importFromBox): the decoded layouts, checked per entry by map-settings.ts lmTouchLayoutsFit (a failing code writes nothing), written over the stored ones with the device's named layouts kept (mergeShareLayouts: the code's named ones added first, its current layout, active name, snap and bar place applied; more named layouts together than the editor keeps, map-settings.ts lmTouchNamedKept over LM_TOUCH_MAX_NAMED, refuse the code with misc.editor.maxNamed and write nothing), then LMMobileEditor.reload"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras), then ME.reload"
+        }
+      ],
+      "verdict": "Two tabs of one site: save writes the whole store only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and merges per named layout (lmBagText with LMmobile-editor.ts mergeLayouts and map-settings.ts lmBagMergeRows, #212): a named layout this tab changed, added or deleted since then is its own, every other one the stored one (one deleted in another tab stays deleted); each orientation of the current layout, the active name, snap and barBottom by the same rule; a layout saved by name (saveNamed) is this tab's with the active name even when it equals what this tab had; an active name that names no layout after the merge falls back to none, as a read does. A layout this tab deleted stays deleted when an older version's whole save brings it back unchanged (a tombstone in memory for the session, never stored). A gone or damaged store gets this tab's whole store, as before. The share code's import and the settings import replace the store whole, as an import does."
+    },
+    {
+      "key": "lmThemeWorkshop",
+      "writers": [
+        {
+          "file": "LMexpress/modules/themeworkshop.ts",
+          "how": "saveStore: { v, themes } with each saved, renamed or deleted theme; nothing replaces themes whose read failed (lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import (LM_EXPORT_KEYS with lmTwThemesFit, lmImportExtras)"
+        }
+      ],
+      "verdict": "Two tabs of one site: saveStore writes the whole store only while the store still holds the text this tab last read or wrote; otherwise it reads the store again and merges per theme id (themeworkshop.ts mergeThemes with map-settings.ts lmBagMergeRows, #212 review): a theme this tab saved, changed or deleted since then is its own, every other one the stored one (one deleted in another tab stays deleted); this tab's new themes come first, then the stored order, at most MAX_THEMES (fitStore). An applied built-in theme or a kept preview marks its keys of the theme settings as this tab's (lmBagTouch). A refused read or write writes nothing."
+    },
+    {
+      "key": "lmPracticeStore",
+      "writers": [
+        {
+          "file": "LMexpress/modules/practice.ts",
+          "how": "saveStore: { v, runs, best } after each finished run; nothing replaces records whose read failed (lmUtil.lsWritable)"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import of the bests only (LM_EXPORT_KEYS v/best, lmPracticeBestsFit)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (lmImportExtras), then PR.reloadCfg"
+        }
+      ],
+      "verdict": "Two tabs of one site: a finished run reads the stored records again just before it adds itself (loadStore(true)), so a run another tab recorded since stays; the new best is counted against them. A save the browser refuses shows the storage-full warning instead of losing the run silently (#212 review)."
+    },
+    {
+      "key": "lm-director-bookmarks",
+      "writers": [
+        {
+          "file": "LMexpress/modules/director.ts",
+          "how": "write over KEY_MARKS: the bookmarks list with each added or removed bookmark"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import (LM_EXPORT_KEYS with lmMarksFit, lmImportExtras)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (lmImportExtras)"
+        }
+      ],
+      "verdict": "Two tabs of one site: a write puts the whole list only while the store still holds the text this tab last read or wrote; otherwise it reads the list again and merges per bookmark (director.ts listMerge with lmBagMergeRows, #212 review): one this tab added or removed is its own, the others the stored ones; the result is checked again by parseBookmarks."
+    },
+    {
+      "key": "lm-director-watch",
+      "writers": [
+        {
+          "file": "LMexpress/modules/director.ts",
+          "how": "write over KEY_WATCH: the watch list with each added or removed name"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import (LM_EXPORT_KEYS, lmWatchFits)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import (lmImportExtras)"
+        }
+      ],
+      "verdict": "As lm-director-bookmarks, merged per name (parseWatch checks the result). The Director configuration (lm-director) merges per field like lmPracticeCfg, unknown fields kept."
+    },
+    {
+      "key": "lmMbProfileSlots",
+      "writers": [
+        {
+          "file": "LMexpress/engine/core/app/app-profiles.ts",
+          "how": "the Multibox profile choice: the slots with ogarioSelectedProfile / ogarioSelectedOldProfile in one transaction (_lmCommitProfileSelection)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-settings-storage.ts",
+          "how": "the profile write guard (blocked during a pending import or a failed read)"
+        },
+        {
+          "file": "LMexpress/engine/core/app/app-menu.ts",
+          "how": "import, adopted after the profiles (adoptImportedSlots)"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import check (LM_EXPORT_KEYS with lmMbSlotsFit)"
+        }
+      ],
+      "verdict": "Whole save, kept on purpose (#212 review): the slots are one allocation (one profile per player, P1/P2 written with the legacy pair keys in the same transaction), so a per-slot merge of two tabs could give one profile to two players or split the pair from its slots. The last explicit choice wins whole, as one choice."
+    },
+    {
+      "key": "lmRadialMenu",
+      "writers": [
+        {
+          "file": "LMexpress/modules/smalltools.ts",
+          "how": "the radial menu editor's Save: { v, items } with the ring as the editor shows it (read from the store when the editor opens)"
+        },
+        {
+          "file": "LMexpress/engine/core/settings/map-settings.ts",
+          "how": "import (LM_EXPORT_KEYS, lmImportExtras)"
+        }
+      ],
+      "verdict": "Whole save, kept on purpose (#212): the ring is one ordered list written only by an explicit Save of the whole editor state, and its slots are not positions that can be merged one by one: cleanRadial drops empty slots and repeated commands, so a command's index moves when an earlier slot is emptied, and a per-slot merge of two tabs could place a command twice or move the others. The editor reads the stored ring when it opens, so only two editors open at the same time in two tabs can meet, and then the last Save is the ring the player chose last."
+    },
+    {
+      "key": "languagemod",
+      "writers": [
+        {
+          "file": "developers/i18n/runtime.ts",
+          "how": "LMi18n save: the chosen language number (a browser fallback is not saved)"
+        },
+        {
+          "file": "LMexpress/modules/i18n/i18n-bridge.ts",
+          "how": "only without LMi18n: the Choose Language value"
+        },
+        {
+          "file": "LMexpress/modules/settings/settings-io.ts",
+          "how": "legendSettings import and sync: through LMi18n (importLanguage)"
+        }
+      ],
+      "verdict": "one scalar, written whole from an explicit choice: no read-modify-write, the last choice wins (as intended); a refused read never saves a fallback"
+    },
+    {
+      "key": "equippedSkinId",
+      "writers": [
+        {
+          "file": "LMexpress/engine/core/account/user-settings.ts",
+          "how": "the server's settings packet: the id (an id change drops the old image)"
+        },
+        {
+          "file": "LMexpress/modules/shop/skin-equip.ts",
+          "how": "equipSkin and syncEquippedSkinFromServer: id and image as one pair, a failed pair write keeps the runtime id untrusted (#146 RA-17-05)"
+        }
+      ],
+      "verdict": "a cache of server state, not a setting: the server is the authority and every writer follows it; an id is never paired with another skin's image"
+    },
+    {
+      "key": "equippedSkinImage",
+      "writers": [
+        {
+          "file": "LMexpress/engine/core/account/user-settings.ts",
+          "how": "removed when the id changes or none is equipped"
+        },
+        {
+          "file": "LMexpress/modules/shop/skin-equip.ts",
+          "how": "written after its id"
+        }
+      ],
+      "verdict": "as equippedSkinId"
+    }
+  ],
+  "backends": [
+    {
+      "backend": "chrome.storage.local",
+      "key": "enabled",
+      "owner": "LMexpress/extension/popup.ts",
+      "readers": [
+        "LMexpress/extension/background.ts",
+        "developers/loader/extension-content.ts"
+      ],
+      "domain": "boot",
+      "schema": "boolean (missing: true)",
+      "version": "none",
+      "size": "a few bytes",
+      "export": "no",
+      "note": "the extension's on / off switch"
+    },
+    {
+      "backend": "chrome.storage.local",
+      "key": "languagemod",
+      "owner": "developers/loader/extension-content.ts",
+      "readers": [
+        "LMexpress/extension/popup.ts"
+      ],
+      "domain": "general",
+      "schema": "string \"1\"..\"16\" (the Choose Language number), copied from the page's localStorage languagemod",
+      "version": "none",
+      "size": "a few bytes",
+      "export": "no",
+      "note": "only for the popup's texts; never read back into the page"
+    },
+    {
+      "backend": "chrome.storage.local",
+      "key": "release-<page version>",
+      "sample": "release-",
+      "owner": "developers/loader/extension-content.ts",
+      "readers": [],
+      "domain": "cache",
+      "schema": "lmxMakeRelease record { format, page, release, length, sum, time, html } (developers/loader/shared.ts)",
+      "version": "format 2 (LMX_CACHE_FORMAT); keyed by the page version",
+      "size": "one play.html (about 120 KB)",
+      "export": "no",
+      "note": "checked by lmxUsableRelease, dropped by lmxDropRelease"
+    },
+    {
+      "backend": "GM storage (GM_setValue / GM.setValue; else localStorage \"lmx-\" + key)",
+      "key": "release-<page version>, release-<page version>:idx, release-<page version>:r:<sum>",
+      "sample": ":idx",
+      "owner": "developers/loader/userscript.ts",
+      "readers": [],
+      "domain": "cache",
+      "schema": "the index (up to 2 candidates with their sums) and the lmxMakeRelease records it names",
+      "version": "format 2 (LMX_CACHE_FORMAT); keyed by the page version",
+      "size": "up to 2 play.html copies (about 240 KB)",
+      "export": "no",
+      "note": "evicted candidates are removed with the index update"
+    },
+    {
+      "backend": "GM storage (GM_setValue / GM.setValue)",
+      "key": "io_nickname",
+      "owner": "LMexpress/addons/expanding-land.user.ts",
+      "readers": [],
+      "domain": "addon",
+      "schema": "string (the nickname)",
+      "version": "none",
+      "size": "up to a nickname",
+      "export": "no"
+    },
+    {
+      "backend": "cookie",
+      "key": "__cfduid",
+      "owner": "LMexpress/modules/server/snez-relay.ts",
+      "readers": [],
+      "domain": "session",
+      "schema": "string (set by Cloudflare, read only; retired by Cloudflare in 2021, so lm_session_id is used)",
+      "version": "none",
+      "size": "external",
+      "export": "no",
+      "sensitive": true,
+      "note": "read only: Legend Mod writes no cookie"
+    }
+  ],
+  "backendOutputs": {
+    "LMexpress/LMexpress.user.js": "developers/loader/userscript.ts",
+    "LMexpress/extension/content.js": "developers/loader/extension-content.ts"
+  },
+  "backendExternal": {
+    "LMexpress/addons/packet-sniffer/AgarPacketSniffer/socket.io_agar.js": "the bundled debug library of socket.io: its \"debug\" switch in chrome.storage.local when it runs in an extension, else localStorage (the external debug key)"
+  },
+  "fixtures": [
+    {
+      "scenario": "fresh install: nothing stored",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys"
+      ],
+      "checks": [
+        "#212 fixture matrix"
+      ]
+    },
+    {
+      "scenario": "older version store: legacy, removed and unknown future keys, explicit false / zero / empty values",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings"
+      ],
+      "checks": [
+        "#212 fixture matrix",
+        "#212 review: unknown keys stay"
+      ]
+    },
+    {
+      "scenario": "repeated load and reload: no duplication, no unintended default, no unnecessary write",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "theme HUD aliases"
+      ],
+      "checks": [
+        "#212 fixture matrix",
+        "#212 HUD pictures and titles in the theme"
+      ]
+    },
+    {
+      "scenario": "mixed versions: an older version's whole save over a newer one, and back",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "ogarioCommands",
+        "lmGamepad",
+        "lm-mobile-prefs",
+        "lmPracticeCfg",
+        "lmHudLayouts",
+        "lm-mobile-layouts",
+        "theme HUD aliases"
+      ],
+      "checks": [
+        "#212 two tabs",
+        "#212 HUD pictures and titles in the theme"
+      ]
+    },
+    {
+      "scenario": "failed read (missing vs blocked) never authorises an overwrite",
+      "stores": [
+        "lmPracticeCfg",
+        "lmPracticeStore",
+        "lmGamepad",
+        "lmThemeWorkshop",
+        "lm-mobile-prefs",
+        "lm-mobile-layouts",
+        "lm-director",
+        "lmAnalyticsGames",
+        "lmSmallTools",
+        "lmRadialMenu",
+        "lmNotifications",
+        "lmPersonalBests",
+        "lmBadges",
+        "theme HUD aliases",
+        "chat media",
+        "notes"
+      ],
+      "checks": [
+        "#212 failed reads"
+      ]
+    },
+    {
+      "scenario": "refused write or quota at each step, retry, rollback, no partial object",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "ogarioCommands",
+        "lmGamepad",
+        "lm-mobile-prefs",
+        "lmPracticeCfg",
+        "lmHudLayouts",
+        "lm-mobile-layouts",
+        "theme HUD aliases"
+      ],
+      "checks": [
+        "#212 two tabs",
+        "#212 HUD pictures and titles in the theme",
+        "#146 A05-1/A05-2 sync frame",
+        "#146 LM-ORG-07"
+      ]
+    },
+    {
+      "scenario": "malformed or unsupported stored value: one raw copy before the replacement",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "lmPracticeStore"
+      ],
+      "checks": [
+        "#212 raw backup"
+      ]
+    },
+    {
+      "scenario": "two tabs: different keys, the same key, a Restore elsewhere, explicit replacement",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "ogarioCommands",
+        "lmGamepad",
+        "lm-mobile-prefs",
+        "lmPracticeCfg",
+        "lmSmallTools",
+        "lmHudLayouts",
+        "lm-mobile-layouts",
+        "lmThemeWorkshop",
+        "lmPracticeStore",
+        "lm-director-bookmarks",
+        "lm-director-watch"
+      ],
+      "checks": [
+        "#212 two tabs",
+        "#212 review: unknown keys stay"
+      ]
+    },
+    {
+      "scenario": "import: per-key boundary, invalid entries refused before any write, old exports, portability",
+      "stores": [
+        "LM_EXPORT_KEYS extras"
+      ],
+      "checks": [
+        "#212 import boundary",
+        "#212 portability"
+      ]
+    },
+    {
+      "scenario": "import, sync pull or history restore against a pending or concurrent save",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "ogarioPlayerProfiles"
+      ],
+      "checks": [
+        "#210 SET-R12",
+        "#146 INT-RUNTIME-05",
+        "#212 review: a merged save"
+      ]
+    },
+    {
+      "scenario": "selective reset of one domain",
+      "stores": [
+        "ogarioSettings",
+        "lmPresetUndo",
+        "dyinglight1load",
+        "lm-mobile-prefs"
+      ],
+      "checks": [
+        "S10 storage resets",
+        "#210 SET-R06 reset",
+        "#210 SET-R15"
+      ]
+    },
+    {
+      "scenario": "cross-site sync policy and the hosting site's switch",
+      "stores": [
+        "ogarioSettings",
+        "ogarioThemeSettings",
+        "ogarioHotkeys",
+        "ogarioHotkeysKnown",
+        "ogarioPlayerProfiles",
+        "ogarioCommands",
+        "languagemod",
+        "scale_setting"
+      ],
+      "checks": [
+        "#212 sync frame",
+        "S10 storage policy"
+      ]
+    }
+  ]
+}

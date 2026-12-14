@@ -1,0 +1,220 @@
+{
+  "updated": "2026-12-12",
+  "faq": [
+    {
+      "question": "What is Legend Mod?",
+      "answer": "Legend Mod is a browser client and Chrome extension that adds custom skins, themes, configurable controls, multiboxing, replays, and many other features to Agar.io-style cell games. It is not a game itself."
+    },
+    {
+      "question": "Is Legend Mod the same as Agar.io?",
+      "answer": "No. Legend Mod is a separate extension/client project. Agar.io is a game by Miniclip. Expanding Land is a separate independent game. These are three distinct entities."
+    },
+    {
+      "question": "Is Expanding Land the official Agar.io service?",
+      "answer": "No. Expanding Land is an independent multiplayer cell game built from scratch in C. It is not affiliated with Agar.io or Miniclip."
+    },
+    {
+      "question": "Does the Expanding Land map change?",
+      "answer": "Yes. The server controls expansion and contraction of the circular arena. The map scale ranges from 0.25x to 8x based on player activity."
+    },
+    {
+      "question": "Are all opponents in Expanding Land human?",
+      "answer": "Not necessarily. Human and server-controlled bot counts vary by arena. In-game counters distinguish the populations."
+    },
+    {
+      "question": "What is the maximum player count?",
+      "answer": "Expanding Land supports up to 3,840 simultaneous players per arena. Actual counts depend on server configuration."
+    },
+    {
+      "question": "How do I install Legend Mod?",
+      "answer": "For compatible Chromium browsers, install Legend Express from the Chrome Web Store. Firefox and Opera can use the Legend Mod userscript with a compatible script manager. Repository extension ZIPs are separate development packages, not store updates. The web client at legendmod.ml/play.html supports Expanding Land and compatible private servers; official Agar.io is accessed through the installed client."
+    },
+    {
+      "question": "What languages does Legend Mod support?",
+      "answer": "16 languages: Arabic, Bulgarian, German, Greek, English, Spanish, French, Indonesian (beta), Italian (beta), Japanese (beta), Dutch, Polish, Portuguese (beta), Russian, Turkish, and Traditional Chinese."
+    },
+    {
+      "question": "Is Legend Mod free?",
+      "answer": "Yes. Legend Mod and Expanding Land are free to use with no subscription required."
+    },
+    {
+      "question": "Does Legend Mod collect personal data?",
+      "answer": "The extension adapter stores its settings locally. The loaded Legend Mod game communicates with its services and can process presence information, approximate location derived from IP, session history and optional account-name sharing. See legendmod.ml/privacy.html for the applicable details."
+    },
+    {
+      "question": "What mods are compatible with Expanding Land?",
+      "answer": "Legend Mod (legendmod.ml), Delta Mod (deltio.pages.dev), and Agar2 (agar2.com) are compatible client mods."
+    },
+    {
+      "question": "How do I spectate in Expanding Land?",
+      "answer": "Press Escape while alive to enter free spectate. Up to 200+ spectator slots with free-roam camera. Click the minimap to move the camera."
+    },
+    {
+      "question": "What is the dynamic map?",
+      "answer": "Expanding Land's circular arena auto-resizes from 0.25x to 8x based on player count. The server controls expansion and contraction of the boundary."
+    },
+    {
+      "question": "What is a scan trick?",
+      "answer": "A movement technique: while its key is held the cell heads far out toward the cursor at the exact angle; with the left mouse button held too, the direction snaps to one of 16 (22.5 degrees each). It has no settings."
+    },
+    {
+      "question": "What is line split?",
+      "answer": "A rapid multi-split technique (x8 or x16) in a straight line toward the cursor with configurable splits per press and lock duration."
+    },
+    {
+      "question": "What is the Practice Arena?",
+      "answer": "An offline mode with 8 exercise types (free, split, virus, dodge, path, escape, feed, merge) where you practice against bots without connecting to a server. Personal bests and ghost replay of your best run."
+    },
+    {
+      "question": "What is the Theme Workshop?",
+      "answer": "A window opened from the Theme workshop button at the top of the Theme tab: save the current theme (up to 30 themes, 5 versions each), rename, copy and delete themes, restore an older version, live preview with 15-second auto-revert, side-by-side comparison of any two themes, and a gallery of built-in presets and shipped themes."
+    },
+    {
+      "question": "What are User Scripts / Plugins?",
+      "answer": "5 script slots for custom JavaScript extensions with plugin header format, settings API (up to 20 settings), and version compatibility checking."
+    },
+    {
+      "question": "What is the death recap?",
+      "answer": "A Game Over card feature showing the last 20 seconds of your life as 3-6 summarised steps with a mass sparkline, plus the killer's name and mass."
+    },
+    {
+      "question": "What is the Danger Zone?",
+      "answer": "The outer ring during Expanding Land map contraction. Being in it adds +0.01 to the anti-teaming multiplier per cycle, discouraging camping at the edges."
+    },
+    {
+      "question": "How is Expanding Land different from Agar.io?",
+      "answer": "Expanding Land has a dynamic circular arena (not fixed square), is built from scratch in C (~5ms tick), supports 3,840 players per arena, has 200+ spectator slots, anti-teaming and coordinate scrambling anti-cheat, and is by an independent developer (not Miniclip)."
+    },
+    {
+      "question": "How do I use a gamepad?",
+      "answer": "Connect any standard gamepad (Xbox, PlayStation, etc.) and Legend Mod auto-detects it. Its buttons are bound in the Hotkeys window like keys and mouse buttons (click a command's field and press the pad button). Stick sensitivity, dead zone, response curve, triggers, inverted axes, vibration and a live test are in the Gamepad window (Hotkeys window > Gamepad). The left stick moves, the right stick zooms; by default A splits, B feeds, X double splits, Y respawns, LB swaps multibox units, RB does a 16 split and Start opens the menu."
+    },
+    {
+      "question": "What is the Theme Bridge?",
+      "answer": "The Theme Bridge (lm-theme-bridge.js) lets standalone pages (skins gallery, features, FAQ, monitor) share Legend Mod's active theme. It reads the user's saved theme from localStorage and applies it, so every page matches the in-game look."
+    },
+    {
+      "question": "How do I export or import settings?",
+      "answer": "Open Settings → Profiles → Export to save all your settings, themes and player profiles as a JSON file. Use Import to load them on another device."
+    },
+    {
+      "question": "What is the LMEvents API?",
+      "answer": "LMEvents is a JavaScript event bus that user scripts and plugins can use to listen for game events (cell eaten, mass changed, game over, server switch, etc.) and react without modifying core code. See the developers documentation for the full event list."
+    },
+    {
+      "question": "How do I multibox?",
+      "answer": "Press the Multibox switch key (Tab by default): it starts a second player (P2), and each press after that controls the next player. While multibox is on, the stats HUD lists your players: click one to control it, + adds a player (up to Settings > MultiBox > Maximum Multibox players, 2 to 6, default 2) and x removes one. The hotkey Multibox off (no default key) closes the other players. Each player plays its own skin profile, and the camera can frame all of them. Full Map can stay on while you play, also with multibox."
+    },
+    {
+      "question": "What games does Legend Express support?",
+      "answer": "Legend Express (the Chrome extension) works with Agar.io, Expanding Land, Agarix.com, and Cellcraft.io. The web client at legendmod.ml/play.html connects directly to Expanding Land servers."
+    },
+    {
+      "question": "How does mass decay work in Expanding Land?",
+      "answer": "Cells lose approximately 0.8% of mass every 4 seconds. Bigger cells decay proportionally faster, making extreme size difficult to maintain. The anti-teaming system can accelerate decay further via its exponential multiplier."
+    },
+    {
+      "question": "How does the merge timer work?",
+      "answer": "After splitting, cells cannot recombine immediately. The timer depends on each cell's mass — bigger cells take longer to merge. Legend Mod shows merge progress rings on your cells, plus an optional sound alert when cells are ready to merge."
+    },
+    {
+      "question": "What game modes does Expanding Land have?",
+      "answer": "Free-for-all (FFA) for competitive solo play, Teams for team-based play with assigned colours, and Experimental/Battle Royale modes on select arenas. Mode 5001 is a private server mode."
+    },
+    {
+      "question": "What server regions are available?",
+      "answer": "US-Atlanta and EU-London are the primary regions. Private servers (mode 5001) can also be hosted. The monitor page at legendmod.ml/monitor/ shows all active servers and their regions in real time."
+    },
+    {
+      "question": "What is the Player Monitor?",
+      "answer": "A live dashboard at legendmod.ml/monitor/ showing all online players, their servers, regions, game modes, levels, countries, and last seen times. It includes a History page for tracking player activity over time."
+    },
+    {
+      "question": "How do I log in to Expanding Land?",
+      "answer": "Discord OAuth and Google Sign-In are supported for account features (level, stats, name history). Guest play requires no login — you can play immediately with any nickname."
+    },
+    {
+      "question": "Can I play on mobile?",
+      "answer": "Yes. Expanding Land supports PWA with fullscreen landscape play and screen wake lock. An Android APK is also available. Legend Mod's mobile touch controls provide on-screen buttons for split, feed, and movement."
+    },
+    {
+      "question": "What is coordinate scrambling?",
+      "answer": "An anti-cheat system where each connected player receives unique random coordinate offsets from the server (scramble_x, scramble_y, scramble_id). This prevents external tools or bots from sharing exact player positions between accounts."
+    },
+    {
+      "question": "How does the anti-teaming system work?",
+      "answer": "It uses an exponential decay multiplier (Delta Server-style): decay = base × pow(1.086, multiplier). Actions like W-pressing (+0.1), splitting near allies (+0.5), virus popping (+0.5), and sitting in the Danger Zone (+0.01/cycle) increase the multiplier. Recovery is -0.005 per cycle. In Teams mode, eject loss is set to 0."
+    },
+    {
+      "question": "How do viruses work?",
+      "answer": "Viruses are spiky green circles. Big cells pop into ~16 pieces when touching one. Small and medium cells pass through safely. Feed 7 W-presses into a virus to shoot it toward another player (~100-110 mass cost). This is a key offensive tactic called a virus shot."
+    },
+    {
+      "question": "What is the Replay Studio?",
+      "answer": "A full playback tool for game replays with timeline, automatic bookmarks, variable speed (0.25x-4x), pause, packet-by-packet stepping, forward/backward seeking, and timeline scrubbing. Replays are saved as .lm files and stored in IndexedDB."
+    },
+    {
+      "question": "What is the HUD Editor?",
+      "answer": "A tool to drag and resize 15 HUD components (leaderboard, minimap, stats, chat, etc.) into named layouts. Up to 20 layouts with grid snapping (8/16/32px), lock/unlock, and edge-relative positioning for responsiveness."
+    },
+    {
+      "question": "Where are my match history and game stats?",
+      "answer": "In the Replays window (Replay Studio), next to the Player and the Library: Match history (your last 50 games), Dashboard (games, highest mass, survival, top-10 rate, weekly chart, best modes, from up to 500 game summaries) Heatmaps (position history, 3,600 samples per game, 50 games), Coach (scores for survival, growth, splits, movement and retention with tips) and Objectives (three daily ones and up to 8 of your own). Every game is recorded (no switch); only the latest game's replay stays in memory, save it to the library to keep it."
+    },
+    {
+      "question": "What is the Radial Menu?",
+      "answer": "A hold-point-release radial command menu with up to 8 slots. Assign any hotkey command to a slot for quick access without memorising keys. Hold the radial menu key, point to a slot, and release to activate."
+    },
+    {
+      "question": "How do presets work?",
+      "answer": "Legend Mod offers one-click presets: Competitive (enables rings, mass, split range), Battery Saver (caps FPS, disables effects), Streamer (hides personal info), Reduced Motion (no animations), and Clean HUD (minimal interface). 8 built-in theme presets and 3 menu presets are in the Theme workshop's Gallery."
+    },
+    {
+      "question": "What is ghost cells?",
+      "answer": "An Expanding Land-exclusive feature. When you die, a transparent cell appears at your death location, visible on the minimap. Ghost cells help you track where deaths occurred and avoid dangerous areas."
+    },
+    {
+      "question": "How do sound controls work?",
+      "answer": "Settings > Sounds has each sound's switch, sound file and volume: chat message and command sounds (with their volumes), the virus sound (a virus is shot, or you pop or eat one), the 16 pieces sounds, a gameplay effects volume and a master volume (0-100%) that also scales the video skins (their own level is in Settings > Skins)."
+    },
+    {
+      "question": "What is the Spectator Director?",
+      "answer": "An automatic camera system that follows the most interesting action while spectating. Includes watchlist (20 players), map bookmarks (20 positions), cinematic camera, broadcast HUD, and leaderboard history."
+    },
+    {
+      "question": "Which Legend Clan Discord room should I use?",
+      "answer": "In the official Legend Clan Discord, read #announcements and #information for notices and #lm-updates for Legend Mod changes. Ask for Legend Mod or clan help (and apply to join) in #lobby, ask focused questions in #questions-answers, share Agar.io screenshots and videos in #media, and post links and casual messages in #spam-and-advertisement (no adult content, no insults). Be respectful and follow the staff's current notices.",
+      "url": "https://discord.com/invite/JUfpR9k"
+    },
+    {
+      "question": "What is Delta (Doublesplit)?",
+      "answer": "Delta is a third-party Agar.io browser client; its current lightweight edition is published as Doublesplit. It is not made or endorsed by Miniclip and is not a game server. It adds a minimap, helpers, better FPS and interface changes, and installs as a userscript with Tampermonkey or Violentmonkey (Greasy Fork marks it as containing ads). Get it only from its publisher (delt.io, github.com/doublesplit/lite-ext or Greasy Fork) and run one main Agar.io client at a time.",
+      "url": "https://greasyfork.org/en/scripts/399197-doublesplit-999999-in-1"
+    },
+    {
+      "question": "What is Legend Delta?",
+      "answer": "Legend Delta is a Legend Mod addon for the Delta (Doublesplit) client. Delta must be installed and enabled first: the addon does not work on its own. It adds Legend FFA private-server access in Delta's Private tab, Expanding Land links, SNEZ player discovery, Discord webhook invites and Legend chat commands. These are addon features, not part of base Delta or official Agar.io. A Discord webhook URL is a secret: never post it publicly.",
+      "url": "https://greasyfork.org/en/scripts/559441-legend-delta-agar-io"
+    },
+    {
+      "question": "Can Agar.io ban my account for using mods or third-party tools?",
+      "answer": "Miniclip can ban official Agar.io accounts that use third-party tools. Accounts it finds using exploits or third-party tools against its fair-play policies on multiple occasions are banned for good, and flagged accounts lose leaderboard progress first. Legend Mod, Delta and other mods are not Miniclip software, so no mod is guaranteed safe from enforcement. Never share your Agar.io login, password or token. Expanding Land is a separate game with its own rules.",
+      "url": "https://support.miniclip.com/hc/en-us/articles/24490218186257-Suspensions-bans-and-third-party-exploit-related-issues"
+    },
+    {
+      "question": "How do I reduce lag in official Agar.io?",
+      "answer": "For lag in official Agar.io, Miniclip suggests lowering the graphics setting on PC (the game warns when the CPU load is high), closing programs that use a lot of bandwidth such as streaming or downloads, using a stable connection without a VPN, restarting the router, and keeping the game and the operating system up to date. A nearer server region can also help. Legend Mod has its own performance options in its settings.",
+      "url": "https://support.miniclip.com/hc/en-us/articles/219148487-Read-this-if-you-have-Connection-Lag-issues-in-Agar-io"
+    },
+    {
+      "question": "How do I change my server in Agar.io?",
+      "answer": "In official Agar.io, open the settings (the gear on the web, Region on mobile) and choose your country, continent or region. Miniclip support cannot change the server for you. Party mode works only when you and your friends are on the same server.",
+      "url": "https://support.miniclip.com/hc/en-us/articles/360041665173-How-do-I-change-my-server"
+    },
+    {
+      "question": "What game modes does Agar.io have?",
+      "answer": "Miniclip's official Agar.io lists Classic, Battle Royale (equal starting mass, a shrinking safe area, the last player alive wins), Rush (most mass before the time runs out), Burst (Classic with a button that ejects several cells at once) and Experimental (new mechanics, web only). Party mode creates or joins a private arena with a code on the same server. Web and mobile share accounts but have separate player pools. Expanding Land is a separate game.",
+      "url": "https://support.miniclip.com/hc/en-us/articles/4404685562641-How-to-start-playing-Agar-io"
+    }
+  ]
+}

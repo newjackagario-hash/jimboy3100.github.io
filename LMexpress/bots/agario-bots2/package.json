@@ -1,0 +1,19 @@
+{
+    "name": "free-agario-bots",
+    "version": "1.0.1",
+    "description": "Free open source agar.io bots",
+    "author": "Nel-Jimboy3100",
+    "license": "GNU General Public License (GPL)",
+    "dependencies": {
+        "colour": "^0.7.1",
+        "murmurhash-js": "^1.0.0",
+        "ws": "7.5.14"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://jimboy3100.github.io/LMexpress/bots/agario-bots2/"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}

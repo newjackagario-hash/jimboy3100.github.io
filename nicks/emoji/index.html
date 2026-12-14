@@ -1,15 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agar.io Emoji Picker — Copy Emojis for Your Nickname | Legend Mod</title>
+    <meta name="description" content="Pick and copy emojis for your agar.io nickname. Twemoji-powered emoji picker with search.">
+    <meta name="keywords" content="agario emoji picker, agar.io emojis, agario nickname emojis, twemoji picker, agario copy emojis, legend mod emoji">
+    <meta name="author" content="Jimboy3100 — ℄ Legend Clan">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="canonical" href="https://www.legendmod.ml/nicks/emoji/">
+    <link rel="alternate" hreflang="en" href="https://www.legendmod.ml/nicks/emoji/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.legendmod.ml/nicks/emoji/index.html">
+    <link rel="shortcut icon" href="https://www.legendmod.ml/LMexpress/assets/icons/icon32croped.ico.gif">
+    <meta property="og:title" content="Agar.io Emoji Picker — Copy Emojis for Your Nickname | Legend Mod">
+    <meta property="og:description" content="Pick and copy emojis for your agar.io nickname. Twemoji-powered emoji picker with search.">
+    <meta property="og:image" content="https://jimboy3100.github.io/LMexpress/assets/icons/agario1200x630.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Legend Mod Nickname Tools">
+    <meta property="og:url" content="https://www.legendmod.ml/nicks/emoji/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Legend Mod">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agar.io Emoji Picker — Copy Emojis for Your Nickname | Legend Mod">
+    <meta name="twitter:description" content="Pick and copy emojis for your agar.io nickname. Twemoji-powered emoji picker with search.">
+    <meta name="twitter:image" content="https://jimboy3100.github.io/LMexpress/assets/icons/agario1200x630.png">
+    <meta name="twitter:image:alt" content="Legend Mod Nickname Tools">
+    <link rel="schema.dcterms" href="https://purl.org/dc/terms/">
+    <meta name="dcterms.title" content="Agar.io Emoji Picker — Copy Emojis for Your Nickname | Legend Mod">
+    <meta name="dcterms.creator" content="Jimboy3100">
+    <meta name="dcterms.description" content="Pick and copy emojis for your agar.io nickname. Twemoji-powered emoji picker with search.">
+    <meta name="dcterms.publisher" content="℄ Legend Clan">
+    <meta name="dcterms.type" content="Text">
+    <meta name="dcterms.format" content="text/html">
+    <meta name="dcterms.language" content="en">
     <h4 id="title" class="modal-title">Generate Emojis</h4>
-    <link href="https://jimboy3100.github.io/nicks/emoji/emojis.css" rel="stylesheet" type="text/css">
+    <link href="https://www.legendmod.ml/nicks/emoji/emojis.css" rel="stylesheet" type="text/css">
     <style>
       body { background-color: #fafafa; }
       .container { margin: 150px auto; max-width: 960px; }
     </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "@id": "https://www.legendmod.ml/nicks/emoji/index.html",
+                "url": "https://www.legendmod.ml/nicks/emoji/index.html",
+                "name": "Agar.io Emoji Picker",
+                "description": "Pick and copy emojis for your agar.io nickname. Works with Legend Mod and all browsers.",
+                "applicationCategory": "UtilityApplication",
+                "operatingSystem": "Web Browser",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "isPartOf": {"@id": "https://www.legendmod.ml/#website"},
+                "inLanguage": "en"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Legend Mod", "item": "https://www.legendmod.ml/"},
+                    {"@type": "ListItem", "position": 2, "name": "Nicknames", "item": "https://www.legendmod.ml/nicks/"},
+                    {"@type": "ListItem", "position": 3, "name": "Emoji Picker", "item": "https://www.legendmod.ml/nicks/emoji/index.html"}
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
@@ -17,18 +77,37 @@
     <div id="emojis">
     </div>
 </div>
-<input id="jim" type="textarea"></input>
+<input id="jim" type="text" aria-label="Selected emojis"><!-- i18n-ok -->
 </body>
 
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-<script src="https://jimboy3100.github.io/nicks/emoji/DisMojiPicker[1].js"></script>
+<script src="https://code.jquery.com/jquery-3.8.0.js" integrity="sha384-gECogr3rqv+4uMxrLFXm45aPf5PITBOeJU3Y744Dp2XzLmYk7js5zDyM8O0KON0I" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" integrity="sha384-Y5xukbGJwykbHHkTbLJykYLcBPFxrwipTbEh0puxhkz9CZ90raTPGe2Ks4vCxsYU" crossorigin="anonymous"></script>
+<script src="https://www.legendmod.ml/LMexpress/vendor/DisMojiPicker.js"></script>
+<!-- lm-emoji-picker:start -->
 <script>
-
-
-    $("#emojis").disMojiPicker()
-    $("#emojis").picker(emoji => document.getElementById("jim").value += emoji);
-    twemoji.parse(document.body);
-
+// GENERATED by developers/tools/build-typescript.js from nicks/emoji/picker-page.ts
+/* Legacy public emoji picker page. Keep existing external plugin order:
+ * jQuery, twemoji and DisMojiPicker load before this script. */
+(function () {
+    var w = window;
+    if (typeof w.$ !== 'function')
+        return;
+    var container = w.$('#emojis');
+    if (!container || typeof container.disMojiPicker !== 'function' || typeof container.picker !== 'function')
+        return;
+    container.disMojiPicker();
+    container.picker(function (emoji) {
+        if (typeof emoji !== 'string' || !emoji.length)
+            return;
+        var target = document.getElementById('jim');
+        if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement))
+            throw Error('Emoji picker: missing input');
+        target.value += emoji;
+    });
+    if (w.twemoji && typeof w.twemoji.parse === 'function' && document.body) {
+        w.twemoji.parse(document.body);
+    }
+})();
 </script>
+<!-- lm-emoji-picker:end -->
 </html>

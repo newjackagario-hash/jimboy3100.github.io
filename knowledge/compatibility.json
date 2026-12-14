@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Legend Mod — Game Compatibility",
+  "description": "Which games and platforms Legend Mod supports, and what features work on each.",
+  "supportedGames": [
+    {
+      "name": "Agar.io",
+      "url": "https://agar.io/",
+      "status": "primary",
+      "support": "full",
+      "note": "Original target game. All features supported.",
+      "features": ["skins", "themes", "controls", "multibox", "replays", "chat", "gamepad", "performance"]
+    },
+    {
+      "name": "Expanding Land",
+      "url": "https://expanding.land/",
+      "status": "primary",
+      "support": "full",
+      "note": "Official partner game by the same developer. Full integration with Legend Mod client.",
+      "features": ["skins", "themes", "controls", "chat", "gamepad", "performance"],
+      "exclusiveFeatures": ["dynamic-circular-map", "ghost-cells", "server-status-bar"]
+    },
+    {
+      "name": "Sigmally",
+      "url": "https://sigmally.com/",
+      "status": "community",
+      "support": "partial",
+      "note": "Community-supported. Core features work but some game-specific features may not apply.",
+      "features": ["skins", "themes", "controls", "performance"]
+    },
+    {
+      "name": "Senpa.io",
+      "url": "https://senpa.io/",
+      "status": "community",
+      "support": "partial",
+      "note": "Community-supported.",
+      "features": ["skins", "themes", "controls", "performance"]
+    }
+  ],
+  "protocolAdapters": {
+    "note": "Client-side protocol adapters are implemented; current live interoperability is not independently verified for every provider. supportedGames and featureMatrix list only the per-game feature support that was checked; an adapter missing there has no separately verified feature list (no full compatibility is claimed for it).",
+    "implemented": [
+      "Agar.io",
+      "Expanding Land",
+      "Sigmally",
+      "Senpa.io",
+      "Garix",
+      "Imsolo",
+      "Agar2",
+      "delt.io",
+      "Raga (raga.pw)"
+    ]
+  },
+  "platforms": [
+    {
+      "name": "Chrome",
+      "type": "browser",
+      "support": "full",
+      "extensionAvailable": true,
+      "extensionName": "Legend Express",
+      "extensionManifest": "v3"
+    },
+    {
+      "name": "Edge",
+      "type": "browser",
+      "support": "full",
+      "extensionAvailable": true,
+      "note": "Uses Chrome extension via Chromium compatibility"
+    },
+    {
+      "name": "Opera",
+      "type": "browser",
+      "support": "full",
+      "extensionAvailable": true,
+      "note": "Uses Chrome extension via Chromium compatibility"
+    },
+    {
+      "name": "Brave",
+      "type": "browser",
+      "support": "full",
+      "extensionAvailable": true,
+      "note": "Uses Chrome extension via Chromium compatibility"
+    },
+    {
+      "name": "Firefox",
+      "type": "browser",
+      "support": "userscript",
+      "extensionAvailable": false,
+      "note": "Use via Tampermonkey/Greasemonkey userscript"
+    },
+    {
+      "name": "Android",
+      "type": "mobile",
+      "support": "app",
+      "note": "Legend Mod Android app supports Agar.io and Expanding Land",
+      "downloadUrl": "https://github.com/jimboy3100/jimboy3100.github.io/raw/refs/heads/master/LMexpress/mobileApp/LegendMod-Android.apk"
+    }
+  ],
+  "featureMatrix": {
+    "skins": {
+      "description": "Custom cell skins (image, animated, video)",
+      "games": ["agar.io", "expanding-land", "sigmally", "senpa.io"]
+    },
+    "themes": {
+      "description": "Full UI theming with 20+ presets",
+      "games": ["agar.io", "expanding-land", "sigmally", "senpa.io"]
+    },
+    "controls": {
+      "description": "Configurable hotkey bindings (knowledge/controls.json lists the commands)",
+      "games": ["agar.io", "expanding-land", "sigmally", "senpa.io"]
+    },
+    "multibox": {
+      "description": "2 to 6 players from one tab",
+      "games": ["agar.io"]
+    },
+    "replays": {
+      "description": "Record and replay gameplay",
+      "games": ["agar.io"]
+    },
+    "gamepad": {
+      "description": "Controller support with analog movement",
+      "games": ["agar.io", "expanding-land"]
+    },
+    "chat": {
+      "description": "In-game text chat",
+      "games": ["agar.io", "expanding-land"]
+    },
+    "performance": {
+      "description": "FPS optimization and anti-lag",
+      "games": ["agar.io", "expanding-land", "sigmally", "senpa.io"]
+    }
+  }
+}
